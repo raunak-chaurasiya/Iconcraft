@@ -1,16 +1,16 @@
 {
-  "name": "iconcraft-react",
-  "version": "1.0.0",
+  "name": "iconcraft-icons",
+  "version": "1.0.2",
   "description": "High-performance customizable React icon library and studio with 2,000+ icons, live styling, and SVG normalization",
-  "author": "IconCraft Team",
+  "author": "Raunak Chaurasiya",
   "license": "MIT",
-  "homepage": "https://github.com/iconcraft/iconcraft#readme",
+  "homepage": "https://github.com/raunak-chaurasiya/Iconcraft#readme",
   "repository": {
     "type": "git",
-    "url": "https://github.com/iconcraft/iconcraft.git"
+    "url": "https://github.com/raunak-chaurasiya/Iconcraft.git"
   },
   "bugs": {
-    "url": "https://github.com/iconcraft/iconcraft/issues"
+    "url": "https://github.com/raunak-chaurasiya/Iconcraft/issues"
   },
   "keywords": [
     "react",

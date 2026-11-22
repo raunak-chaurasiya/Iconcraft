@@ -1,13 +1,13 @@
 <div align="center">
 
-# ⚡ iconcraft-react
+# ⚡ iconcraft-icons
 
 ### A high-performance, fully customizable React icon suite & studio with 2,000+ vector icons.
 
-[![npm version](https://img.shields.io/npm/v/iconcraft-react.svg?style=flat-square&color=10B981)](https://[www.npmjs.com/package/iconcraft-react](https://www.npmjs.com/package/iconcraft-icons))
-[![npm downloads](https://img.shields.io/npm/dm/iconcraft-react.svg?style=flat-square&color=3B82F6)](https://www.npmjs.com/package/iconcraft-react)
-[![license](https://img.shields.io/npm/l/iconcraft-react.svg?style=flat-square&color=8B5CF6)](https://github.com/iconcraft/iconcraft/blob/main/LICENSE)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/iconcraft-react?style=flat-square&color=F59E0B)](https://bundlephobia.com/package/iconcraft-react)
+[![npm version](https://img.shields.io/npm/v/iconcraft-icons.svg?style=flat-square&color=10B981)](https://www.npmjs.com/package/iconcraft-icons)
+[![npm downloads](https://img.shields.io/npm/dm/iconcraft-icons.svg?style=flat-square&color=3B82F6)](https://www.npmjs.com/package/iconcraft-icons)
+[![license](https://img.shields.io/npm/l/iconcraft-icons.svg?style=flat-square&color=8B5CF6)](https://github.com/raunak-chaurasiya/Iconcraft/blob/main/LICENSE)
+[![bundle size](https://img.shields.io/bundlephobia/minzip/iconcraft-icons?style=flat-square&color=F59E0B)](https://bundlephobia.com/package/iconcraft-icons)
 [![TypeScript](https://img.shields.io/badge/TypeScript-100%25-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
 <p align="center">
@@ -39,16 +39,16 @@ Install via your preferred package manager:
 
 ```bash
 # Using npm
-npm install iconcraft-react
+npm install iconcraft-icons
 
 # Using pnpm
-pnpm add iconcraft-react
+pnpm add iconcraft-icons
 
 # Using yarn
-yarn add iconcraft-react
+yarn add iconcraft-icons
 
 # Using bun
-bun add iconcraft-react
+bun add iconcraft-icons
 ```
 
 ---
@@ -61,7 +61,7 @@ Import only what you need. Dead code elimination ensures unused icons are exclud
 
 ```tsx
 import React from 'react';
-import { Home, Sparkles, ShoppingBag, ArrowRight } from 'iconcraft-react';
+import { Home, Sparkles, ShoppingBag, ArrowRight } from 'iconcraft-icons';
 
 export function NavigationBar() {
   return (
@@ -90,7 +90,7 @@ Ideal for CMS-driven navigation, menus, or dynamic tables:
 
 ```tsx
 import React from 'react';
-import { Icon } from 'iconcraft-react';
+import { Icon } from 'iconcraft-icons';
 
 export function MenuItem({ title, iconName }: { title: string; iconName: string }) {
   return (
@@ -109,7 +109,7 @@ export function MenuItem({ title, iconName }: { title: string; iconName: string 
 Need a custom brand logo or vector from Figma that matches the rest of your icon set? Use the built-in `createIcon` factory:
 
 ```tsx
-import { createIcon } from 'iconcraft-react';
+import { createIcon } from 'iconcraft-icons';
 
 // Define vector nodes in standard viewBox="0 0 24 24" format
 export const BrandRocket = createIcon('BrandRocket', [
@@ -140,6 +140,21 @@ All components forward their root ref to `<svg>` and accept standard HTML SVG at
 
 ---
 
+## 🖥️ Interactive Web Studio
+
+This package includes a standalone web customizer with live sliders, In-UI mockups, and client-side SVG drag-and-drop:
+
+```bash
+git clone https://github.com/raunak-chaurasiya/Iconcraft.git
+cd Iconcraft
+npm install
+npm run dev
+```
+
+Open `http://localhost:5173` to test all 2,000+ icons in context!
+
+---
+
 ## 📄 License
 
-MIT © Open Source Community
+MIT © [Raunak Chaurasiya](https://github.com/raunak-chaurasiya)

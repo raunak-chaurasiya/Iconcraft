@@ -94,7 +94,7 @@ export const Header: React.FC = () => {
 
         {/* GitHub link */}
         <a
-          href="https://github.com/lucide-icons/lucide"
+          href="https://github.com/raunak-chaurasiya/Iconcraft"
           target="_blank"
           rel="noopener noreferrer"
           className="p-2 rounded-lg text-zinc-400 hover:text-zinc-100 hover:bg-zinc-900 transition-colors"

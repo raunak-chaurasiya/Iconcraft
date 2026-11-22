@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, Check, Copy, Download, Layers, Sparkles } from 'lucide-react';
+import { X, Check, Copy, Download, Layers } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import * as LucideIcons from 'lucide-react';
 
@@ -26,7 +26,6 @@ export const IconDetailModal: React.FC = () => {
   const IconComponent =
     (LucideIcons[inspectedIcon.componentName] as React.ElementType) || LucideIcons.HelpCircle;
 
-  // Code formats
   const codeSnippets: Record<string, string> = {
     tsx: `import { ${inspectedIcon.componentName} } from 'iconcraft-icons';
 
@@ -36,11 +35,11 @@ export const IconDetailModal: React.FC = () => {
   color="${settings.color === 'currentColor' ? 'currentColor' : settings.color}" 
 />`,
     jsx: `<${inspectedIcon.componentName} 
-  className="w-[${settings.size}px] h-[${settings.size}px] ${settings.color === 'currentColor' ? 'text-current' : ''}" 
+  className="w-[${settings.size}px] h-[${settings.size}px]" 
   strokeWidth={${settings.strokeWidth}} 
 />`,
     svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${settings.size}" height="${settings.size}" viewBox="0 0 24 24" fill="none" stroke="${settings.color}" stroke-width="${settings.strokeWidth}" stroke-linecap="${settings.strokeLinecap}" stroke-linejoin="round">
-  <!-- ${inspectedIcon.name} icon -->
+  <!-- ${inspectedIcon.name} -->
 </svg>`,
     import: `import { ${inspectedIcon.componentName} } from 'iconcraft-icons';`,
   };
@@ -51,9 +50,9 @@ export const IconDetailModal: React.FC = () => {
     try {
       await navigator.clipboard.writeText(currentCode);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+      setTimeout(() => setCopied(false), 1400);
     } catch (err) {
-      console.error('Failed to copy', err);
+      console.error(err);
     }
   };
 
@@ -74,7 +73,7 @@ export const IconDetailModal: React.FC = () => {
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 select-none">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 select-none">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -82,51 +81,46 @@ export const IconDetailModal: React.FC = () => {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
           onClick={() => setInspectedIcon(null)}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 bg-black/60 backdrop-blur-xs"
         />
 
-        {/* Modal Dialog */}
+        {/* Dialog */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.96, y: 10 }}
+          initial={{ opacity: 0, scale: 0.98, y: 4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 10 }}
-          transition={{ duration: 0.2, ease: 'easeOut' }}
-          className="relative w-full max-w-2xl bg-zinc-900 light:bg-white border border-zinc-800 light:border-zinc-200 rounded-2xl shadow-2xl overflow-hidden z-10 flex flex-col text-zinc-100 light:text-zinc-900"
+          exit={{ opacity: 0, scale: 0.98, y: 4 }}
+          transition={{ duration: 0.15, ease: 'easeOut' }}
+          className="relative w-full max-w-xl bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] rounded-xl shadow-xl overflow-hidden z-10 flex flex-col text-[#ededed] light:text-[#171717]"
         >
           {/* Header */}
-          <div className="flex items-center justify-between px-6 py-4 border-b border-zinc-800/80 light:border-zinc-200 bg-zinc-950/40 light:bg-zinc-50/60">
-            <div className="flex items-center gap-3">
-              <span className="font-semibold text-lg tracking-tight">
+          <div className="flex items-center justify-between px-5 h-12 border-b border-white/[0.08] light:border-black/[0.08] bg-[#141415] light:bg-[#f4f4f5]">
+            <div className="flex items-center gap-2.5">
+              <span className="font-medium text-sm tracking-tight">
                 {inspectedIcon.componentName}
               </span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-zinc-800 light:bg-zinc-200 text-zinc-400 light:text-zinc-600 border border-zinc-700/50 light:border-zinc-300">
+              <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#232325] light:bg-[#e4e4e7] text-[#85858b] light:text-[#737373]">
                 {inspectedIcon.category}
               </span>
-              {inspectedIcon.isCustom && (
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
-                  Custom SVG
-                </span>
-              )}
             </div>
 
             <button
               onClick={() => setInspectedIcon(null)}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-100 light:hover:text-zinc-900 hover:bg-zinc-800 light:hover:bg-zinc-200 transition-colors"
-              aria-label="Close modal"
+              className="p-1 rounded text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717] transition-colors cursor-pointer"
+              aria-label="Close"
             >
-              <X size={18} />
+              <X size={15} strokeWidth={1.5} />
             </button>
           </div>
 
-          {/* Body Content */}
-          <div className="p-6 grid grid-cols-1 md:grid-cols-5 gap-6">
-            {/* Left: Vector Visual Display */}
-            <div className="md:col-span-2 flex flex-col items-center justify-center p-6 rounded-xl bg-zinc-950/60 light:bg-zinc-100 border border-zinc-800/80 light:border-zinc-200/80 relative group">
+          {/* Body */}
+          <div className="p-5 grid grid-cols-1 md:grid-cols-5 gap-5">
+            {/* Left: Vector Display */}
+            <div className="md:col-span-2 flex flex-col items-center justify-center p-4 rounded-lg bg-[#141415] light:bg-[#f4f4f5] border border-white/[0.06] light:border-black/[0.06]">
               <div
-                className="w-28 h-28 flex items-center justify-center rounded-xl bg-zinc-900 light:bg-white border border-zinc-800 light:border-zinc-300 shadow-inner relative"
+                className="w-24 h-24 flex items-center justify-center rounded-md bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08]"
                 style={{
                   backgroundImage:
-                    'radial-gradient(circle, rgba(161,161,170,0.15) 1px, transparent 1px)',
+                    'radial-gradient(circle, rgba(161,161,170,0.12) 1px, transparent 1px)',
                   backgroundSize: '12px 12px',
                 }}
               >
@@ -144,7 +138,7 @@ export const IconDetailModal: React.FC = () => {
                   />
                 ) : (
                   <IconComponent
-                    size={Math.min(settings.size * 1.5, 56)}
+                    size={Math.min(settings.size * 1.5, 48)}
                     strokeWidth={settings.strokeWidth}
                     color={settings.color === 'currentColor' ? undefined : settings.color}
                     strokeLinecap={settings.strokeLinecap}
@@ -152,48 +146,47 @@ export const IconDetailModal: React.FC = () => {
                 )}
               </div>
 
-              <div className="mt-4 flex items-center gap-2 text-xs text-zinc-400 light:text-zinc-600 font-mono">
-                <span>{settings.size}x{settings.size}px</span>
+              <div className="mt-3 flex items-center gap-1.5 text-[11px] text-[#85858b] light:text-[#737373] font-mono tabular-nums">
+                <span>{settings.size}×{settings.size}px</span>
                 <span>•</span>
-                <span>{settings.strokeWidth}px stroke</span>
+                <span>{settings.strokeWidth}px</span>
               </div>
 
-              {/* Action buttons under preview */}
-              <div className="mt-4 flex flex-col w-full gap-2">
+              {/* Actions */}
+              <div className="mt-4 flex flex-col w-full gap-1.5">
                 <button
                   onClick={() => toggleTrayIcon(inspectedIcon)}
-                  className={`w-full py-2 px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 transition-all cursor-pointer ${
+                  className={`w-full h-8 px-3 rounded-md text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer border ${
                     isInTray
-                      ? 'bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 hover:bg-emerald-500/25'
-                      : 'bg-zinc-800 light:bg-zinc-200 border border-zinc-700 light:border-zinc-300 text-zinc-200 light:text-zinc-800 hover:bg-zinc-700 light:hover:bg-zinc-300'
+                      ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/30'
+                      : 'bg-[#232325] light:bg-[#ffffff] text-[#ededed] light:text-[#171717] border-white/[0.08] light:border-black/[0.08] hover:bg-[#2b2b2e]'
                   }`}
                 >
-                  <Layers size={14} />
-                  <span>{isInTray ? 'In Collection Tray ✓' : 'Add to Batch Tray'}</span>
+                  <Layers size={13} strokeWidth={1.5} />
+                  <span>{isInTray ? 'In tray' : 'Add to tray'}</span>
                 </button>
 
                 <button
                   onClick={handleDownloadSvg}
-                  className="w-full py-2 px-3 rounded-lg text-xs font-medium flex items-center justify-center gap-1.5 bg-zinc-800/60 light:bg-zinc-200/70 hover:bg-zinc-800 light:hover:bg-zinc-200 border border-zinc-700/60 light:border-zinc-300 text-zinc-300 light:text-zinc-700 transition-colors cursor-pointer"
+                  className="w-full h-8 px-3 rounded-md text-xs font-medium flex items-center justify-center gap-1.5 bg-[#232325] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] text-[#a1a1a6] light:text-[#525252] hover:text-[#ededed] light:hover:text-[#171717] transition-colors cursor-pointer"
                 >
-                  <Download size={14} />
+                  <Download size={13} strokeWidth={1.5} />
                   <span>Download SVG</span>
                 </button>
               </div>
             </div>
 
-            {/* Right: Code Generator Tabs */}
+            {/* Right: Code Tabs */}
             <div className="md:col-span-3 flex flex-col">
-              {/* Tabs */}
-              <div className="flex items-center gap-1 bg-zinc-950 light:bg-zinc-100 p-1 rounded-lg border border-zinc-800 light:border-zinc-200 text-xs mb-3">
+              <div className="flex items-center gap-1 bg-[#141415] light:bg-[#f4f4f5] p-1 rounded-md border border-white/[0.06] light:border-black/[0.06] text-xs mb-3">
                 {(['tsx', 'jsx', 'svg', 'import'] as const).map((tab) => (
                   <button
                     key={tab}
                     onClick={() => setActiveCodeTab(tab)}
-                    className={`flex-1 py-1.5 px-2 rounded-md font-medium capitalize transition-all cursor-pointer ${
+                    className={`flex-1 h-7 rounded text-xs font-medium transition-colors cursor-pointer ${
                       activeCodeTab === tab
-                        ? 'bg-zinc-800 light:bg-white text-zinc-100 light:text-zinc-900 shadow-sm border border-zinc-700 light:border-zinc-200'
-                        : 'text-zinc-400 light:text-zinc-600 hover:text-zinc-200'
+                        ? 'bg-[#232325] light:bg-[#ffffff] text-[#ededed] light:text-[#171717] border border-white/[0.08] light:border-black/[0.08]'
+                        : 'text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717]'
                     }`}
                   >
                     {tab === 'tsx' ? 'React TSX' : tab === 'jsx' ? 'Tailwind' : tab === 'svg' ? 'Raw SVG' : 'Import'}
@@ -202,33 +195,30 @@ export const IconDetailModal: React.FC = () => {
               </div>
 
               {/* Code Box */}
-              <div className="relative flex-1 bg-zinc-950 light:bg-zinc-50 border border-zinc-800 light:border-zinc-200 rounded-xl p-4 font-mono text-xs overflow-x-auto text-zinc-300 light:text-zinc-800">
+              <div className="relative flex-1 bg-[#141415] light:bg-[#f4f4f5] border border-white/[0.06] light:border-black/[0.06] rounded-md p-3.5 font-mono text-[11px] overflow-x-auto text-[#ededed] light:text-[#171717]">
                 <pre className="whitespace-pre-wrap leading-relaxed">{currentCode}</pre>
 
-                {/* Floating Copy Button */}
                 <button
                   onClick={handleCopy}
-                  className="absolute top-3 right-3 flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-800 light:bg-white hover:bg-zinc-700 light:hover:bg-zinc-100 border border-zinc-700 light:border-zinc-300 text-xs font-sans text-zinc-200 light:text-zinc-800 shadow-sm transition-all cursor-pointer"
+                  className="absolute top-2.5 right-2.5 flex items-center gap-1 h-7 px-2.5 rounded bg-[#232325] light:bg-[#ffffff] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.08] light:border-black/[0.08] text-xs text-[#ededed] light:text-[#171717] transition-colors cursor-pointer"
                 >
                   {copied ? (
                     <>
-                      <Check size={13} className="text-emerald-400" />
-                      <span className="text-emerald-400 font-medium">Copied!</span>
+                      <Check size={12} className="text-emerald-500" strokeWidth={2} />
+                      <span className="text-emerald-500 font-medium">Copied</span>
                     </>
                   ) : (
                     <>
-                      <Copy size={13} />
+                      <Copy size={12} strokeWidth={1.5} />
                       <span>Copy</span>
                     </>
                   )}
                 </button>
               </div>
 
-              {/* Quick tip */}
-              <p className="mt-3 text-[11px] text-zinc-500 light:text-zinc-600 flex items-center gap-1.5">
-                <Sparkles size={12} className="text-emerald-500" />
-                <span>Tip: Fully tree-shakeable. Only imported icons are included in your bundle.</span>
-              </p>
+              <div className="mt-3 text-[11px] text-[#85858b] light:text-[#737373] font-mono">
+                Tree-shakeable export. 0KB runtime overhead.
+              </div>
             </div>
           </div>
         </motion.div>

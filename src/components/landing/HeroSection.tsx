@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Copy, Check, ArrowRight, LayoutGrid, Terminal, Star } from 'lucide-react';
+import { Copy, Check, ArrowRight, LayoutGrid, Terminal } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import * as LucideIcons from 'lucide-react';
 
@@ -22,65 +22,43 @@ export const HeroSection: React.FC = () => {
     try {
       await navigator.clipboard.writeText(currentCmd);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1600);
+      setTimeout(() => setCopied(false), 1400);
     } catch (e) {
       console.error(e);
     }
   };
 
-  // 12 featured showcase icons
   const showcaseIcons = [
     'Layers', 'Sparkles', 'Code2', 'Cpu', 'Boxes', 'Flame',
     'ShieldCheck', 'Zap', 'Compass', 'Palette', 'Terminal', 'Wand2'
   ];
 
   return (
-    <section className="relative pt-12 pb-16 px-4 sm:px-6 max-w-6xl mx-auto flex flex-col items-center text-center">
-      {/* 1. Version Badge */}
-      <motion.div
-        initial={{ opacity: 0, y: -6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.2 }}
-        className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-zinc-900 light:bg-zinc-100 border border-zinc-800 light:border-zinc-300 text-xs font-mono text-zinc-400 light:text-zinc-600 mb-6 shadow-sm"
-      >
-        <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-        <span className="font-medium text-zinc-200 light:text-zinc-900">iconcraft-icons v1.0.3</span>
+    <section className="relative pt-20 sm:pt-24 pb-16 px-4 sm:px-6 max-w-5xl mx-auto flex flex-col items-center text-center">
+      {/* 1. News indicator */}
+      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] text-xs font-mono text-[#85858b] light:text-[#737373] mb-8">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
+        <span className="text-[#ededed] light:text-[#171717]">iconcraft-icons v1.0.3</span>
         <span>•</span>
-        <span>2,089+ Vectors</span>
-      </motion.div>
+        <span className="tabular-nums">2,089 icons</span>
+      </div>
 
-      {/* 2. Headline & Subtitle */}
-      <motion.h1
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, delay: 0.05 }}
-        className="text-4xl sm:text-6xl font-bold tracking-tight text-zinc-100 light:text-zinc-950 max-w-4xl leading-[1.12]"
-      >
-        The open-source icon suite & studio for{' '}
-        <span className="text-emerald-400 light:text-emerald-600">React developers</span>
-      </motion.h1>
+      {/* 2. Headline - Solid primary text, exact copy */}
+      <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#ededed] light:text-[#171717] max-w-3xl leading-[1.08]">
+        Vector icon suite and studio for React
+      </h1>
 
-      <motion.p
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, delay: 0.1 }}
-        className="mt-5 text-base sm:text-lg text-zinc-400 light:text-zinc-600 max-w-2xl leading-relaxed"
-      >
-        Over 2,000 clean, stroke-based SVG icons on a precise 24×24 grid. 
-        Zero runtime overhead, 100% tree-shakeable, with an interactive SVG normalizer.
-      </motion.p>
+      <p className="mt-4 text-base sm:text-lg text-[#a1a1a6] light:text-[#525252] max-w-xl leading-relaxed">
+        Over 2,000 stroke-based SVG icons on a 24×24 grid. Zero runtime overhead, 
+        tree-shakeable exports, and a live vector normalizer.
+      </p>
 
-      {/* 3. Interactive Package Manager Terminal */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.98 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ duration: 0.25, delay: 0.15 }}
-        className="mt-8 w-full max-w-md bg-zinc-900/90 light:bg-zinc-100 border border-zinc-800 light:border-zinc-300 rounded-xl overflow-hidden shadow-xl"
-      >
+      {/* 3. Package Terminal - Clean Graphite */}
+      <div className="mt-8 w-full max-w-md bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] rounded-xl overflow-hidden shadow-xs">
         {/* Terminal Header */}
-        <div className="flex items-center justify-between px-3 py-1.5 border-b border-zinc-800/80 light:border-zinc-300 bg-zinc-950/60 light:bg-zinc-200/50">
-          <div className="flex items-center gap-1.5 text-xs text-zinc-400 light:text-zinc-600">
-            <Terminal size={13} />
+        <div className="flex items-center justify-between px-3 h-8 border-b border-white/[0.06] light:border-black/[0.06] bg-[#141415] light:bg-[#f4f4f5]">
+          <div className="flex items-center gap-1.5 text-xs text-[#85858b] light:text-[#737373]">
+            <Terminal size={12} strokeWidth={1.5} />
             <span className="font-mono text-[11px]">Install</span>
           </div>
 
@@ -91,8 +69,8 @@ export const HeroSection: React.FC = () => {
                 onClick={() => setActivePm(pm)}
                 className={`px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
                   activePm === pm
-                    ? 'bg-zinc-800 light:bg-white text-zinc-100 light:text-zinc-900 border border-zinc-700/60 light:border-zinc-300 shadow-xs'
-                    : 'text-zinc-400 light:text-zinc-600 hover:text-zinc-200'
+                    ? 'bg-[#232325] light:bg-[#ffffff] text-[#ededed] light:text-[#171717] border border-white/[0.08] light:border-black/[0.08]'
+                    : 'text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717]'
                 }`}
               >
                 {pm}
@@ -101,82 +79,61 @@ export const HeroSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Command Body */}
-        <div className="flex items-center justify-between px-4 py-3 font-mono text-xs sm:text-sm text-zinc-200 light:text-zinc-900">
+        {/* Command Display */}
+        <div className="flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm text-[#ededed] light:text-[#171717]">
           <div className="flex items-center gap-2 overflow-x-auto">
-            <span className="text-emerald-400 light:text-emerald-600 select-none">$</span>
+            <span className="text-[#85858b] light:text-[#737373] select-none">$</span>
             <span>{currentCmd}</span>
           </div>
 
           <button
             onClick={handleCopy}
-            className="ml-3 p-1.5 rounded-lg bg-zinc-800 light:bg-white hover:bg-zinc-700 light:hover:bg-zinc-200 border border-zinc-700 light:border-zinc-300 text-zinc-300 light:text-zinc-800 transition-colors cursor-pointer shrink-0"
+            className="ml-3 p-1.5 rounded-lg bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.08] light:border-black/[0.08] text-[#a1a1a6] light:text-[#525252] hover:text-[#ededed] light:hover:text-[#171717] transition-colors cursor-pointer shrink-0"
             title="Copy command"
             aria-label="Copy install command"
           >
-            {copied ? <Check size={14} className="text-emerald-400" /> : <Copy size={14} />}
+            {copied ? <Check size={13} className="text-emerald-500" strokeWidth={2} /> : <Copy size={13} strokeWidth={1.5} />}
           </button>
         </div>
-      </motion.div>
+      </div>
 
-      {/* 4. Action CTAs */}
-      <motion.div
-        initial={{ opacity: 0, y: 6 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.25, delay: 0.2 }}
-        className="mt-6 flex flex-wrap items-center justify-center gap-3"
-      >
+      {/* 4. Actions: Primary & Secondary */}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <button
           onClick={() => {
             const el = document.getElementById('icon-explorer');
             el?.scrollIntoView({ behavior: 'smooth' });
           }}
-          className="px-5 py-2.5 rounded-xl bg-zinc-100 light:bg-zinc-950 text-zinc-900 light:text-zinc-100 font-medium text-xs sm:text-sm hover:bg-white light:hover:bg-black transition-all shadow-md flex items-center gap-2 cursor-pointer"
+          className="h-10 px-5 rounded-lg bg-[#ededed] light:bg-[#171717] text-[#141415] light:text-[#fafafa] font-medium text-xs sm:text-sm hover:bg-white light:hover:bg-black transition-colors flex items-center gap-2 cursor-pointer"
         >
-          <span>Explore 2,089+ Icons</span>
-          <ArrowRight size={14} />
+          <span>Explore 2,089 icons</span>
+          <ArrowRight size={13} strokeWidth={1.5} />
         </button>
 
         <button
           onClick={() => setShowStudioView(true)}
-          className="px-5 py-2.5 rounded-xl bg-zinc-900 light:bg-zinc-100 hover:bg-zinc-800 light:hover:bg-zinc-200 border border-zinc-800 light:border-zinc-300 text-zinc-200 light:text-zinc-900 font-medium text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
+          className="h-10 px-5 rounded-lg bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.08] light:border-black/[0.08] text-[#ededed] light:text-[#171717] font-medium text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
         >
-          <LayoutGrid size={14} />
-          <span>Open Full Studio</span>
+          <LayoutGrid size={13} strokeWidth={1.5} />
+          <span>Workbench mode</span>
         </button>
+      </div>
 
-        <a
-          href="https://github.com/raunak-chaurasiya/Iconcraft"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-4 py-2.5 rounded-xl bg-zinc-900/60 light:bg-zinc-100 border border-zinc-800 light:border-zinc-300 text-zinc-300 light:text-zinc-700 hover:text-zinc-100 light:hover:text-zinc-950 text-xs sm:text-sm font-medium transition-colors flex items-center gap-1.5"
-        >
-          <Star size={14} className="text-amber-400" />
-          <span>Star on GitHub</span>
-        </a>
-      </motion.div>
-
-      {/* 5. Clean Floating Micro-Icon Showcase */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.35, delay: 0.25 }}
-        className="mt-12 flex flex-wrap items-center justify-center gap-3 p-3 rounded-2xl bg-zinc-900/30 light:bg-zinc-100/70 border border-zinc-800/60 light:border-zinc-200 max-w-2xl"
-      >
+      {/* 5. Product Preview Grid - Real vector geometry */}
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-2.5 p-3 rounded-xl bg-[#19191b]/50 light:bg-[#ffffff]/80 border border-white/[0.08] light:border-black/[0.08] max-w-xl">
         {showcaseIcons.map((name) => {
           const Comp = (LucideIcons[name] as React.ElementType) || LucideIcons.Smile;
           return (
-            <motion.div
+            <div
               key={name}
-              whileHover={{ y: -3, scale: 1.08 }}
-              className="w-10 h-10 flex items-center justify-center rounded-xl bg-zinc-900 light:bg-white border border-zinc-800 light:border-zinc-200 text-zinc-400 light:text-zinc-600 hover:text-emerald-400 light:hover:text-emerald-600 hover:border-emerald-500/40 transition-colors shadow-xs cursor-pointer"
+              className="w-9 h-9 flex items-center justify-center rounded-lg bg-[#141415] light:bg-[#f4f4f5] border border-white/[0.06] light:border-black/[0.06] text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717] transition-colors"
               title={name}
             >
-              <Comp size={18} strokeWidth={1.75} />
-            </motion.div>
+              <Comp size={16} strokeWidth={1.5} />
+            </div>
           );
         })}
-      </motion.div>
+      </div>
     </section>
   );
 };

@@ -2,13 +2,15 @@
 
 @layer base {
   :root {
-    --bg-primary: #09090b;
-    --bg-surface: #121215;
-    --bg-elevated: #18181b;
-    --border-subtle: #27272a;
-    --text-primary: #fafafa;
-    --text-secondary: #a1a1aa;
-    --text-muted: #71717a;
+    /* Unslop Graphite Ramp (Dark) */
+    --surface-deep: #0f0f10;
+    --surface-page: #141415;
+    --surface-card: #19191b;
+    --surface-raised: #232325;
+    --border-hairline: rgba(237, 237, 237, 0.08);
+    --text-primary: #ededed;
+    --text-secondary: #a1a1a6;
+    --text-muted: #85858b;
     --accent: #10b981;
     --icon-stroke: 2px;
     --icon-size: 24px;
@@ -16,35 +18,42 @@
   }
 
   .light {
-    --bg-primary: #ffffff;
-    --bg-surface: #f8fafc;
-    --bg-elevated: #f1f5f9;
-    --border-subtle: #e2e8f0;
-    --text-primary: #0f172a;
-    --text-secondary: #475569;
-    --text-muted: #64748b;
+    /* Unslop Graphite Ramp (Light) */
+    --surface-deep: #f4f4f5;
+    --surface-page: #fafafa;
+    --surface-card: #ffffff;
+    --surface-raised: #f4f4f5;
+    --border-hairline: rgba(23, 23, 23, 0.08);
+    --text-primary: #171717;
+    --text-secondary: #525252;
+    --text-muted: #737373;
     --accent: #059669;
   }
 
   body {
-    background-color: var(--bg-primary);
+    background-color: var(--surface-page);
     color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
     overflow-x: hidden;
-    transition: background-color 0.2s ease, color 0.2s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
   }
 }
 
-/* Custom scrollbar */
+/* Tabular figures for numbers */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Quiet hairline scrollbar */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 5px;
+  height: 5px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--border-subtle);
+  background: var(--border-hairline);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {

@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { useStudioStore } from '../../store/useStudioStore';
 import {
   generateConsolidatedImport,
@@ -49,102 +48,90 @@ export const IconTray: React.FC = () => {
   };
 
   return (
-    <AnimatePresence>
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0, y: 20 }}
-        transition={{ duration: 0.2 }}
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-4xl w-[calc(100%-2rem)] select-none"
-      >
-        <div className="rounded-2xl bg-zinc-950/95 light:bg-white/95 backdrop-blur-xl border border-zinc-700/80 light:border-zinc-300 shadow-2xl p-3 text-zinc-100 light:text-zinc-900">
-          {/* Tray Header Bar */}
-          <div className="flex items-center justify-between pb-2 border-b border-zinc-800/80 light:border-zinc-200">
-            <div className="flex items-center gap-2">
-              <div className="flex items-center justify-center w-6 h-6 rounded-md bg-emerald-500/20 text-emerald-400 light:text-emerald-600">
-                <Layers size={13} />
-              </div>
-              <span className="text-xs font-bold">Icon Collection</span>
-              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 light:text-emerald-600 border border-emerald-500/30">
-                {trayIcons.length} {trayIcons.length === 1 ? 'icon' : 'icons'}
-              </span>
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-3xl w-[calc(100%-2rem)] select-none">
+      <div className="rounded-xl bg-[#19191b]/95 light:bg-[#ffffff]/95 backdrop-blur-md border border-white/[0.08] light:border-black/[0.08] shadow-xl p-3 text-[#ededed] light:text-[#171717]">
+        {/* Tray Header Bar */}
+        <div className="flex items-center justify-between pb-2 border-b border-white/[0.06] light:border-black/[0.06]">
+          <div className="flex items-center gap-2">
+            <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#232325] light:bg-[#f4f4f5] text-[#ededed] light:text-[#171717]">
+              <Layers size={13} strokeWidth={1.5} />
             </div>
-
-            <div className="flex items-center gap-2">
-              {/* Action Buttons */}
-              <button
-                onClick={handleCopyImports}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 light:bg-zinc-100 hover:bg-zinc-800 light:hover:bg-zinc-200 text-zinc-200 light:text-zinc-800 border border-zinc-700/60 light:border-zinc-300 text-xs font-medium transition-colors cursor-pointer"
-                title="Copy consolidated import statement"
-              >
-                <Copy size={12} className="text-emerald-400 light:text-emerald-600" />
-                <span>Copy Imports</span>
-              </button>
-
-              <button
-                onClick={handleCopyJsx}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-zinc-900 light:bg-zinc-100 hover:bg-zinc-800 light:hover:bg-zinc-200 text-zinc-200 light:text-zinc-800 border border-zinc-700/60 light:border-zinc-300 text-xs font-medium transition-colors cursor-pointer"
-                title="Copy all JSX tags"
-              >
-                <FileCode size={12} className="text-blue-400 light:text-blue-600" />
-                <span>Copy JSX</span>
-              </button>
-
-              <button
-                onClick={handleDownloadZip}
-                className="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-zinc-950 text-xs font-bold transition-colors shadow-xs cursor-pointer"
-                title="Download icons as a ZIP bundle"
-              >
-                <Download size={13} />
-                <span>Export ZIP</span>
-              </button>
-
-              <button
-                onClick={clearTray}
-                className="p-1.5 rounded-lg text-zinc-500 hover:text-rose-400 hover:bg-zinc-900 light:hover:bg-zinc-100 transition-colors cursor-pointer"
-                title="Clear all"
-              >
-                <Trash2 size={13} />
-              </button>
-
-              <button
-                onClick={() => setTrayOpen(!isTrayOpen)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-100 light:hover:text-zinc-900 hover:bg-zinc-900 light:hover:bg-zinc-100 transition-colors cursor-pointer"
-                title={isTrayOpen ? 'Collapse tray' : 'Expand tray'}
-              >
-                {isTrayOpen ? <ChevronDown size={14} /> : <ChevronUp size={14} />}
-              </button>
-            </div>
+            <span className="text-xs font-medium">Tray</span>
+            <span className="text-[11px] font-mono px-2 py-0.2 rounded bg-[#232325] light:bg-[#f4f4f5] text-[#85858b] light:text-[#737373] tabular-nums">
+              {trayIcons.length}
+            </span>
           </div>
 
-          {/* Tray Icon Thumbnails (Expandable) */}
-          {isTrayOpen && (
-            <div className="pt-2 flex items-center gap-2 overflow-x-auto py-1">
-              {trayIcons.map((icon) => {
-                const IconComp =
-                  (LucideIcons[icon.componentName] as React.ElementType) || LucideIcons.HelpCircle;
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={handleCopyImports}
+              className="h-7 px-2.5 rounded-md bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.06] light:border-black/[0.06] text-xs text-[#a1a1a6] light:text-[#525252] hover:text-[#ededed] light:hover:text-[#171717] transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <Copy size={11} strokeWidth={1.5} />
+              <span>Copy imports</span>
+            </button>
 
-                return (
-                  <div
-                    key={icon.id}
-                    className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-zinc-900 light:bg-zinc-100 border border-zinc-800 light:border-zinc-300 hover:border-zinc-700 shrink-0 transition-colors shadow-xs"
-                    title={icon.name}
-                  >
-                    <IconComp size={18} strokeWidth={settings.strokeWidth} />
+            <button
+              onClick={handleCopyJsx}
+              className="h-7 px-2.5 rounded-md bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.06] light:border-black/[0.06] text-xs text-[#a1a1a6] light:text-[#525252] hover:text-[#ededed] light:hover:text-[#171717] transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <FileCode size={11} strokeWidth={1.5} />
+              <span>Copy JSX</span>
+            </button>
 
-                    <button
-                      onClick={() => removeFromTray(icon.id)}
-                      className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-zinc-800 light:bg-zinc-300 text-zinc-400 hover:text-rose-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-sm cursor-pointer"
-                    >
-                      <X size={10} />
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          )}
+            <button
+              onClick={handleDownloadZip}
+              className="h-7 px-2.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-[#0f0f10] text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+              <Download size={11} strokeWidth={1.5} />
+              <span>Export ZIP</span>
+            </button>
+
+            <button
+              onClick={clearTray}
+              className="h-7 w-7 rounded-md flex items-center justify-center text-[#85858b] hover:text-rose-400 hover:bg-[#232325] light:hover:bg-[#f4f4f5] transition-colors cursor-pointer"
+              title="Clear all"
+            >
+              <Trash2 size={12} strokeWidth={1.5} />
+            </button>
+
+            <button
+              onClick={() => setTrayOpen(!isTrayOpen)}
+              className="h-7 w-7 rounded-md flex items-center justify-center text-[#85858b] hover:text-[#ededed] hover:bg-[#232325] light:hover:bg-[#f4f4f5] transition-colors cursor-pointer"
+              title={isTrayOpen ? 'Collapse' : 'Expand'}
+            >
+              {isTrayOpen ? <ChevronDown size={13} strokeWidth={1.5} /> : <ChevronUp size={13} strokeWidth={1.5} />}
+            </button>
+          </div>
         </div>
-      </motion.div>
-    </AnimatePresence>
+
+        {/* Tray Thumbnails */}
+        {isTrayOpen && (
+          <div className="pt-2 flex items-center gap-1.5 overflow-x-auto py-1">
+            {trayIcons.map((icon) => {
+              const IconComp =
+                (LucideIcons[icon.componentName] as React.ElementType) || LucideIcons.HelpCircle;
+
+              return (
+                <div
+                  key={icon.id}
+                  className="group relative flex items-center justify-center w-8 h-8 rounded-lg bg-[#141415] light:bg-[#f4f4f5] border border-white/[0.06] light:border-black/[0.06] shrink-0 text-[#a1a1a6] light:text-[#525252]"
+                  title={icon.name}
+                >
+                  <IconComp size={15} strokeWidth={settings.strokeWidth} />
+
+                  <button
+                    onClick={() => removeFromTray(icon.id)}
+                    className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#232325] text-[#85858b] hover:text-rose-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                  >
+                    <X size={8} strokeWidth={2} />
+                  </button>
+                </div>
+              );
+            })}
+          </div>
+        )}
+      </div>
+    </div>
   );
 };

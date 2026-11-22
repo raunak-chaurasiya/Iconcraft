@@ -4,7 +4,7 @@
 
 ### A high-performance, fully customizable React icon suite & studio with 2,000+ vector icons.
 
-[![npm version](https://img.shields.io/npm/v/iconcraft-react.svg?style=flat-square&color=10B981)](https://www.npmjs.com/package/iconcraft-react)
+[![npm version](https://img.shields.io/npm/v/iconcraft-react.svg?style=flat-square&color=10B981)](https://[www.npmjs.com/package/iconcraft-react](https://www.npmjs.com/package/iconcraft-icons))
 [![npm downloads](https://img.shields.io/npm/dm/iconcraft-react.svg?style=flat-square&color=3B82F6)](https://www.npmjs.com/package/iconcraft-react)
 [![license](https://img.shields.io/npm/l/iconcraft-react.svg?style=flat-square&color=8B5CF6)](https://github.com/iconcraft/iconcraft/blob/main/LICENSE)
 [![bundle size](https://img.shields.io/bundlephobia/minzip/iconcraft-react?style=flat-square&color=F59E0B)](https://bundlephobia.com/package/iconcraft-react)

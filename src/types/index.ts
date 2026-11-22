@@ -1,5 +1,9 @@
 export type ExportFormat = 'tsx' | 'svg' | 'jsx';
 
+export type ThemeMode = 'dark' | 'light';
+
+export type ActiveTab = 'icons' | 'docs' | 'faq' | 'contribute' | 'releases';
+
 export interface CustomizerSettings {
   strokeWidth: number;
   size: number;
@@ -22,4 +26,17 @@ export interface ToastState {
   id: string;
   title: string;
   codeSnippet: string;
+}
+
+export interface ReleaseItem {
+  version: string;
+  date: string;
+  tag: 'latest' | 'feature' | 'patch';
+  title: string;
+  description: string;
+  changes: {
+    type: 'feat' | 'fix' | 'perf' | 'docs';
+    text: string;
+  }[];
+  githubUrl: string;
 }

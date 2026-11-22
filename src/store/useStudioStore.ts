@@ -1,26 +1,34 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { CustomizerSettings, IconItem, ToastState, ExportFormat } from '../types';
+import type { CustomizerSettings, IconItem, ToastState, ExportFormat, ThemeMode, ActiveTab } from '../types';
 
 interface StudioState {
+  theme: ThemeMode;
+  activeTab: ActiveTab;
   searchQuery: string;
   activeCategory: string;
   settings: CustomizerSettings;
   customIcons: IconItem[];
   selectedIcon: IconItem | null;
+  inspectedIcon: IconItem | null;
   sidebarTab: 'controls' | 'preview';
   trayIcons: IconItem[];
   isTrayOpen: boolean;
   toast: ToastState | null;
   isUploadModalOpen: boolean;
+  showStudioView: boolean;
 
   // Actions
+  setTheme: (theme: ThemeMode) => void;
+  toggleTheme: () => void;
+  setActiveTab: (tab: ActiveTab) => void;
   setSearchQuery: (query: string) => void;
   setActiveCategory: (category: string) => void;
   updateSettings: (updates: Partial<CustomizerSettings>) => void;
   setExportFormat: (format: ExportFormat) => void;
   resetSettings: () => void;
   setSelectedIcon: (icon: IconItem | null) => void;
+  setInspectedIcon: (icon: IconItem | null) => void;
   setSidebarTab: (tab: 'controls' | 'preview') => void;
   toggleTrayIcon: (icon: IconItem) => void;
   removeFromTray: (id: string) => void;
@@ -32,6 +40,7 @@ interface StudioState {
   showToast: (title: string, codeSnippet: string) => void;
   clearToast: () => void;
   setUploadModalOpen: (open: boolean) => void;
+  setShowStudioView: (show: boolean) => void;
 }
 
 const DEFAULT_SETTINGS: CustomizerSettings = {
@@ -45,17 +54,24 @@ const DEFAULT_SETTINGS: CustomizerSettings = {
 export const useStudioStore = create<StudioState>()(
   persist(
     (set) => ({
+      theme: 'dark',
+      activeTab: 'icons',
       searchQuery: '',
       activeCategory: 'all',
       settings: DEFAULT_SETTINGS,
       customIcons: [],
       selectedIcon: null,
+      inspectedIcon: null,
       sidebarTab: 'controls',
       trayIcons: [],
       isTrayOpen: true,
       toast: null,
       isUploadModalOpen: false,
+      showStudioView: false,
 
+      setTheme: (theme) => set({ theme }),
+      toggleTheme: () => set((state) => ({ theme: state.theme === 'dark' ? 'light' : 'dark' })),
+      setActiveTab: (activeTab) => set({ activeTab }),
       setSearchQuery: (searchQuery) => set({ searchQuery }),
       setActiveCategory: (activeCategory) => set({ activeCategory }),
       updateSettings: (updates) =>
@@ -68,7 +84,9 @@ export const useStudioStore = create<StudioState>()(
         })),
       resetSettings: () => set({ settings: DEFAULT_SETTINGS }),
       setSelectedIcon: (selectedIcon) => set({ selectedIcon, sidebarTab: 'preview' }),
+      setInspectedIcon: (inspectedIcon) => set({ inspectedIcon }),
       setSidebarTab: (sidebarTab) => set({ sidebarTab }),
+      setShowStudioView: (showStudioView) => set({ showStudioView }),
 
       toggleTrayIcon: (icon) =>
         set((state) => {

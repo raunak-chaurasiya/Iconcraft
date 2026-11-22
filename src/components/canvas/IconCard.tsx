@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import type { IconItem } from '../../types';
 import { useStudioStore } from '../../store/useStudioStore';
 import { generateExportCode } from '../../engine/codegen';
 import * as LucideIcons from 'lucide-react';
-import { Check, Copy, Eye, Plus } from 'lucide-react';
+import { Check, Copy, Eye, Plus, Maximize2 } from 'lucide-react';
 
 interface IconCardProps {
   icon: IconItem;
@@ -17,6 +18,8 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
     selectedIcon,
     trayIcons,
     toggleTrayIcon,
+    setInspectedIcon,
+    theme,
   } = useStudioStore();
   const [copied, setCopied] = useState(false);
 
@@ -27,31 +30,30 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
   const isSelected = selectedIcon?.id === icon.id;
   const isInTray = trayIcons.some((i) => i.id === icon.id);
 
-  const handleClick = async (e: React.MouseEvent) => {
-    // If Shift is pressed, toggle into tray instead of single copy
+  const handleClick = (e: React.MouseEvent) => {
+    // If Shift is pressed, toggle into tray
     if (e.shiftKey) {
       e.preventDefault();
       toggleTrayIcon(icon);
       return;
     }
 
+    // Default action on click: Open detailed inspection modal (like Iconoir)
+    setInspectedIcon(icon);
+    setSelectedIcon(icon);
+  };
+
+  const handleQuickCopy = async (e: React.MouseEvent) => {
+    e.stopPropagation();
     const code = generateExportCode(icon, settings);
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
       showToast(`Copied ${icon.componentName}`, code);
-
-      setTimeout(() => {
-        setCopied(false);
-      }, 1500);
+      setTimeout(() => setCopied(false), 1400);
     } catch (err) {
-      console.error('Failed to copy to clipboard', err);
+      console.error('Failed to copy', err);
     }
-  };
-
-  const handleInspect = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    setSelectedIcon(icon);
   };
 
   const handleTrayToggle = (e: React.MouseEvent) => {
@@ -60,42 +62,53 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
   };
 
   return (
-    <div
+    <motion.div
       onClick={handleClick}
-      className={`group relative flex flex-col items-center justify-center p-4 rounded-xl border transition-all duration-150 cursor-pointer select-none aspect-square ${copied
-        ? 'bg-emerald-500/10 border-emerald-500/50 ring-2 ring-emerald-500/20 scale-95'
-        : isInTray
-          ? 'bg-zinc-900/90 border-emerald-500/60 ring-1 ring-emerald-500/40 shadow-sm'
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.98 }}
+      transition={{ duration: 0.15 }}
+      className={`group relative flex flex-col items-center justify-center p-4 rounded-xl border transition-colors cursor-pointer select-none aspect-square shadow-xs ${
+        copied
+          ? 'bg-emerald-500/10 border-emerald-500/50 ring-2 ring-emerald-500/20'
+          : isInTray
+          ? 'bg-zinc-900/90 light:bg-emerald-50/60 border-emerald-500/60 ring-1 ring-emerald-500/40'
           : isSelected
-            ? 'bg-zinc-900 border-zinc-600 ring-1 ring-zinc-500/30'
-            : 'bg-zinc-900/40 border-zinc-800/80 hover:bg-zinc-900 hover:border-zinc-700 hover:shadow-lg hover:shadow-black/40 hover:-translate-y-0.5'
-        }`}
+          ? 'bg-zinc-900 light:bg-zinc-100 border-zinc-600 light:border-zinc-400 ring-1 ring-zinc-500/30'
+          : 'bg-zinc-900/40 light:bg-white border-zinc-800/80 light:border-zinc-200/90 hover:bg-zinc-900 light:hover:bg-zinc-50 hover:border-zinc-700 light:hover:border-zinc-300'
+      }`}
     >
       {/* Top Left: Add to Tray Button */}
       <button
         onClick={handleTrayToggle}
         title={isInTray ? 'Remove from Tray' : 'Add to Collection Tray'}
-        className={`absolute top-2 left-2 p-1 rounded-md transition-all cursor-pointer ${isInTray
-          ? 'bg-emerald-500 text-zinc-950 shadow-sm opacity-100'
-          : 'bg-zinc-800/80 text-zinc-400 hover:text-emerald-400 hover:bg-zinc-700 opacity-0 group-hover:opacity-100'
-          }`}
+        className={`absolute top-2 left-2 p-1 rounded-md transition-all cursor-pointer ${
+          isInTray
+            ? 'bg-emerald-500 text-zinc-950 shadow-sm opacity-100'
+            : 'bg-zinc-800/80 light:bg-zinc-200 text-zinc-400 light:text-zinc-600 hover:text-emerald-400 hover:bg-zinc-700 opacity-0 group-hover:opacity-100'
+        }`}
       >
         {isInTray ? <Check size={11} strokeWidth={3} /> : <Plus size={11} strokeWidth={2.5} />}
       </button>
 
-      {/* Top Right: Actions & Format Badge on Hover */}
+      {/* Top Right: Quick Actions on Hover */}
       <div className="absolute top-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
         <button
-          onClick={handleInspect}
-          title="Inspect in UI mockups"
-          className="p-1 rounded bg-zinc-800/90 hover:bg-zinc-700 text-zinc-400 hover:text-emerald-400 border border-zinc-700/60 transition-colors cursor-pointer"
+          onClick={handleQuickCopy}
+          title="Quick Copy Code"
+          className="p-1 rounded bg-zinc-800/90 light:bg-zinc-100 hover:bg-zinc-700 light:hover:bg-zinc-200 text-zinc-400 light:text-zinc-600 hover:text-emerald-400 light:hover:text-emerald-600 border border-zinc-700/60 light:border-zinc-300 transition-colors cursor-pointer"
         >
-          <Eye size={10} />
+          <Copy size={10} />
         </button>
-        <div className="flex items-center gap-1 text-[10px] font-mono text-zinc-400 bg-zinc-800/90 border border-zinc-700/60 rounded px-1.5 py-0.5 shadow-sm">
-          <Copy size={9} />
-          <span className="uppercase">{settings.exportFormat}</span>
-        </div>
+        <button
+          onClick={(e) => {
+            e.stopPropagation();
+            setInspectedIcon(icon);
+          }}
+          title="Inspect Details"
+          className="p-1 rounded bg-zinc-800/90 light:bg-zinc-100 hover:bg-zinc-700 light:hover:bg-zinc-200 text-zinc-400 light:text-zinc-600 hover:text-emerald-400 light:hover:text-emerald-600 border border-zinc-700/60 light:border-zinc-300 transition-colors cursor-pointer"
+        >
+          <Maximize2 size={10} />
+        </button>
       </div>
 
       {/* Custom badge if user uploaded */}
@@ -113,11 +126,16 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
         style={{
           width: `${Math.max(settings.size, 32)}px`,
           height: `${Math.max(settings.size, 32)}px`,
-          color: settings.color === 'currentColor' ? '#f4f4f5' : settings.color,
+          color:
+            settings.color === 'currentColor'
+              ? theme === 'dark'
+                ? '#f4f4f5'
+                : '#18181b'
+              : settings.color,
         }}
       >
         {copied ? (
-          <Check size={28} className="text-emerald-400 animate-in zoom-in-50 duration-150" />
+          <Check size={28} className="text-emerald-400" />
         ) : icon.isCustom && icon.rawSvg ? (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -143,11 +161,14 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
 
       {/* Icon Name Label */}
       <span
-        className={`mt-3 text-[11px] font-mono tracking-tight text-center truncate max-w-full px-1 transition-colors ${copied ? 'text-emerald-400 font-semibold' : 'text-zinc-400 group-hover:text-zinc-200'
-          }`}
+        className={`mt-3 text-[11px] font-mono tracking-tight text-center truncate max-w-full px-1 transition-colors ${
+          copied
+            ? 'text-emerald-400 font-semibold'
+            : 'text-zinc-400 light:text-zinc-600 group-hover:text-zinc-200 light:group-hover:text-zinc-900'
+        }`}
       >
         {copied ? 'Copied!' : icon.name}
       </span>
-    </div>
+    </motion.div>
   );
 };

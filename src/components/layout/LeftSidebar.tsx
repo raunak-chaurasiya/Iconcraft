@@ -19,23 +19,23 @@ export const LeftSidebar: React.FC = () => {
   }, [customIcons]);
 
   return (
-    <aside className="w-64 border-r border-zinc-800/80 bg-zinc-950 flex flex-col h-[calc(100vh-3.5rem)] select-none shrink-0 overflow-y-auto">
+    <aside className="w-64 border-r border-zinc-800/80 light:border-zinc-200 bg-zinc-950 light:bg-white flex flex-col h-[calc(100vh-3.5rem)] select-none shrink-0 overflow-y-auto transition-colors">
       {/* Custom Uploads Pinned Header */}
       <div className="p-3">
         <div
           onClick={() => setActiveCategory('custom')}
           className={`flex items-center justify-between p-2.5 rounded-lg border transition-all cursor-pointer ${
             activeCategory === 'custom'
-              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-              : 'bg-zinc-900/60 border-zinc-800/80 text-zinc-300 hover:border-zinc-700'
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400 light:text-emerald-600'
+              : 'bg-zinc-900/60 light:bg-zinc-50 border-zinc-800/80 light:border-zinc-200 text-zinc-300 light:text-zinc-700 hover:border-zinc-700 light:hover:border-zinc-300'
           }`}
         >
           <div className="flex items-center gap-2">
-            <Sparkles size={16} className="text-emerald-400" />
+            <Sparkles size={16} className="text-emerald-400 light:text-emerald-600" />
             <span className="text-xs font-semibold">My Custom SVGs</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300">
+            <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded-full bg-zinc-800 light:bg-zinc-200 text-zinc-300 light:text-zinc-700">
               {customIcons.length}
             </span>
             {customIcons.length > 0 && (
@@ -47,7 +47,7 @@ export const LeftSidebar: React.FC = () => {
                   }
                 }}
                 title="Clear all"
-                className="p-1 hover:text-rose-400 text-zinc-500 transition-colors"
+                className="p-1 hover:text-rose-400 text-zinc-500 transition-colors cursor-pointer"
               >
                 <Trash2 size={12} />
               </button>
@@ -57,7 +57,7 @@ export const LeftSidebar: React.FC = () => {
       </div>
 
       <div className="px-3 pb-2 pt-1">
-        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 px-2 py-1 font-semibold">
+        <div className="text-[11px] font-mono uppercase tracking-wider text-zinc-500 light:text-zinc-500 px-2 py-1 font-semibold">
           Categories ({ALL_LUCIDE_ICONS.length} Icons)
         </div>
         <div className="space-y-0.5 mt-1">
@@ -75,12 +75,12 @@ export const LeftSidebar: React.FC = () => {
                 onClick={() => setActiveCategory(category.id)}
                 className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
                   isActive
-                    ? 'bg-zinc-800 text-zinc-100 font-semibold'
-                    : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-900/50'
+                    ? 'bg-zinc-800 light:bg-zinc-100 text-zinc-100 light:text-zinc-900 font-semibold'
+                    : 'text-zinc-400 light:text-zinc-600 hover:text-zinc-200 light:hover:text-zinc-900 hover:bg-zinc-900/50 light:hover:bg-zinc-100/60'
                 }`}
               >
                 <div className="flex items-center gap-2.5 truncate pr-1">
-                  <IconComponent size={15} className={isActive ? 'text-zinc-100' : 'text-zinc-500'} />
+                  <IconComponent size={15} className={isActive ? 'text-zinc-100 light:text-zinc-900' : 'text-zinc-500'} />
                   <span className="truncate">{category.name}</span>
                 </div>
                 <span className="text-[10px] font-mono text-zinc-500 shrink-0">
@@ -93,10 +93,10 @@ export const LeftSidebar: React.FC = () => {
       </div>
 
       {/* Footer Info */}
-      <div className="mt-auto p-3 border-t border-zinc-800/80 text-[11px] text-zinc-500">
+      <div className="mt-auto p-3 border-t border-zinc-800/80 light:border-zinc-200 text-[11px] text-zinc-500 light:text-zinc-600">
         <div className="flex items-center justify-between">
           <span>Active Library</span>
-          <span className="font-mono text-emerald-400 font-semibold">2,089 Icons</span>
+          <span className="font-mono text-emerald-400 light:text-emerald-600 font-semibold">2,089 Icons</span>
         </div>
       </div>
     </aside>

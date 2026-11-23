@@ -3,8 +3,17 @@ import { useStudioStore } from '../../store/useStudioStore';
 import { Layers, BookOpen, CheckCircle2 } from 'lucide-react';
 import type { ActiveTab } from '../../types';
 
-export const MobileBottomNav: React.FC = () => {
+interface MobileBottomNavProps {
+  onTabChange?: (tab: ActiveTab) => void;
+}
+
+export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onTabChange }) => {
   const { activeTab, setActiveTab } = useStudioStore();
+
+  const selectTab = (tab: ActiveTab) => {
+    if (onTabChange) onTabChange(tab);
+    else setActiveTab(tab);
+  };
 
   const tabs: { id: ActiveTab; label: string; icon: React.ElementType }[] = [
     { id: 'icons', label: 'Icons', icon: Layers },
@@ -21,7 +30,7 @@ export const MobileBottomNav: React.FC = () => {
         return (
           <button
             key={tab.id}
-            onClick={() => setActiveTab(tab.id)}
+            onClick={() => selectTab(tab.id)}
             className={`flex flex-col items-center justify-center gap-1 w-16 py-1 transition-colors cursor-pointer ${
               isActive
                 ? 'text-neutral-900 dark:text-white font-semibold'

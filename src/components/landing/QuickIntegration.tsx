@@ -1,13 +1,21 @@
 import React, { useState } from 'react';
-import { Copy, Check } from 'lucide-react';
+import {
+  CodeBlock,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockActions,
+  CodeBlockCopyButton,
+  CodeBlockContent,
+  CodeBlockFooter,
+} from '../ui/code-block';
 
 export const QuickIntegration: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'React' | 'Script' | 'Tailwind' | 'SVG'>('React');
-  const [copied, setCopied] = useState(false);
 
-  const snippets: Record<string, { filename: string; code: string }> = {
+  const snippets: Record<string, { filename: string; code: string; language: string }> = {
     React: {
       filename: 'App.jsx',
+      language: 'jsx',
       code: `import { Sparkles, Terminal } from 'iconcraft-icons/react';
 
 export default function App() {
@@ -21,6 +29,7 @@ export default function App() {
     },
     Script: {
       filename: 'index.html',
+      language: 'html',
       code: `<!-- Drop-in global SVG script -->
 <script src="https://unpkg.com/iconcraft-icons/dist/index.global.js"></script>
 
@@ -29,6 +38,7 @@ export default function App() {
     },
     Tailwind: {
       filename: 'Button.jsx',
+      language: 'jsx',
       code: `import { Sparkles } from 'iconcraft-icons';
 
 export default function Button() {
@@ -42,6 +52,7 @@ export default function Button() {
     },
     SVG: {
       filename: 'icon.svg',
+      language: 'svg',
       code: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
 </svg>`,
@@ -49,16 +60,6 @@ export default function Button() {
   };
 
   const current = snippets[activeTab];
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(current.code);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1500);
-    } catch (e) {
-      console.error(e);
-    }
-  };
 
   return (
     <section className="py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full">
@@ -91,46 +92,29 @@ export default function Button() {
         </div>
       </div>
 
-      {/* Dark Code Window */}
-      <div className="rounded-3xl bg-[#090d16] border border-neutral-800/80 shadow-xl overflow-hidden text-neutral-200">
-        {/* Window Bar */}
-        <div className="flex items-center justify-between px-5 h-11 border-b border-neutral-800/80 bg-[#070a12]">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-700/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-700/80" />
-              <span className="w-2.5 h-2.5 rounded-full bg-neutral-700/80" />
+      {/* Shadcn UI CodeBlock Component */}
+      <CodeBlock className="shadow-2xl border-neutral-800 bg-[#090d16] rounded-3xl">
+        <CodeBlockHeader className="border-neutral-800/80 bg-[#070a12]/80 px-5 py-3">
+          <CodeBlockTitle>
+            <div className="flex items-center gap-1.5 mr-2">
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
             </div>
-            <span className="ml-2 text-xs font-mono text-neutral-400">
-              {current.filename}
-            </span>
-          </div>
-
-          <button
-            onClick={handleCopy}
-            className="flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors cursor-pointer"
-          >
-            {copied ? (
-              <>
-                <Check size={12} className="text-emerald-400" />
-                <span className="text-emerald-400">Copied</span>
-              </>
-            ) : (
-              <>
-                <Copy size={12} strokeWidth={1.75} />
-                <span>Copy</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {/* Code Content */}
-        <div className="p-6 font-mono text-xs sm:text-sm overflow-x-auto leading-relaxed">
-          <pre className="text-neutral-300">
-            <code>{current.code}</code>
-          </pre>
-        </div>
-      </div>
+            <span>{current.filename}</span>
+          </CodeBlockTitle>
+          <CodeBlockActions>
+            <CodeBlockCopyButton value={current.code} />
+          </CodeBlockActions>
+        </CodeBlockHeader>
+        <CodeBlockContent className="p-6 text-xs text-neutral-200 font-mono">
+          {current.code}
+        </CodeBlockContent>
+        <CodeBlockFooter className="border-neutral-800/80 bg-[#070a12]/60 px-5 py-2.5">
+          <span className="text-[11px] font-mono text-neutral-400">{activeTab} Component</span>
+          <span className="text-[10px] font-mono text-neutral-500">100% Tree-Shakeable</span>
+        </CodeBlockFooter>
+      </CodeBlock>
     </section>
   );
 };

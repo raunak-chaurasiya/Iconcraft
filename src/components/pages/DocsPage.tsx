@@ -1,19 +1,25 @@
 import React, { useState } from 'react';
-import { Check, Copy, BookOpen, Terminal, Sparkles, Code2, ShieldCheck, Cpu, Layers } from 'lucide-react';
+import { BookOpen, Terminal, Sparkles, Code2, ShieldCheck, Cpu, Layers } from 'lucide-react';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../ui/breadcrumb';
+import {
+  CodeBlock,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockActions,
+  CodeBlockCopyButton,
+  CodeBlockContent,
+  CodeBlockFooter,
+} from '../ui/code-block';
 
 export const DocsPage: React.FC = () => {
-  const [copiedIndex, setCopiedIndex] = useState<string | null>(null);
   const [activePkgManager, setActivePkgManager] = useState<'npm' | 'pnpm' | 'yarn' | 'bun'>('npm');
-
-  const copyToClipboard = async (text: string, id: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedIndex(id);
-      setTimeout(() => setCopiedIndex(null), 1500);
-    } catch (e) {
-      console.error(e);
-    }
-  };
 
   const installCommands = {
     npm: 'npm install iconcraft-icons',
@@ -21,6 +27,50 @@ export const DocsPage: React.FC = () => {
     yarn: 'yarn add iconcraft-icons',
     bun: 'bun add iconcraft-icons',
   };
+
+  const reactBasicCode = `import { Heart, Sparkles, Compass } from 'iconcraft-icons';
+
+export default function App() {
+  return (
+    <div className="flex items-center gap-4">
+      {/* 1. Default 24px icon */}
+      <Heart />
+
+      {/* 2. Custom size, color & line thickness */}
+      <Sparkles size={28} strokeWidth={1.5} color="#10b981" />
+
+      {/* 3. Full Tailwind CSS integration */}
+      <Compass className="w-6 h-6 text-blue-500 hover:rotate-45 transition-transform" />
+    </div>
+  );
+}`;
+
+  const nextjsCode = `import { ShieldCheck, Zap, ArrowRight } from 'iconcraft-icons';
+
+export default async function DashboardPage() {
+  return (
+    <main className="p-8 max-w-2xl mx-auto space-y-6">
+      <div className="flex items-center gap-3">
+        <ShieldCheck size={20} className="text-emerald-500" />
+        <span className="font-semibold text-sm">Enterprise Security Enabled</span>
+      </div>
+      <button className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-full text-xs">
+        <span>Upgrade Plan</span>
+        <ArrowRight size={14} />
+      </button>
+    </main>
+  );
+}`;
+
+  const createIconCode = `import { createIcon } from 'iconcraft-icons';
+
+// Convert raw SVG paths from Figma into a first-class, typed React component:
+export const BrandMark = createIcon('BrandMark', [
+  ['polygon', { points: '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2', key: 'star-path' }]
+]);
+
+// Usage:
+// <BrandMark size={24} color="#f59e0b" className="hover:scale-110" />`;
 
   const propsData = [
     { name: 'size', type: 'number | string', default: '24', desc: 'Width and height of the icon in pixels (e.g. 16, 24, "1.5rem")' },
@@ -34,8 +84,25 @@ export const DocsPage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-4xl mx-auto py-12 px-4 sm:px-6">
-      {/* 1. Header Banner */}
+    <div className="max-w-4xl mx-auto py-10 px-4 sm:px-6">
+      {/* 1. Shadcn Breadcrumb Navigation */}
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink to="/">Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbLink to="/docs">Documentation</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Getting Started</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
+      {/* 2. Header Banner */}
       <div className="border-b border-neutral-200 dark:border-neutral-800 pb-8 mb-10">
         <div className="flex items-center gap-2 text-xs font-mono text-neutral-500 dark:text-neutral-400 mb-3">
           <BookOpen size={14} strokeWidth={1.75} />
@@ -49,7 +116,7 @@ export const DocsPage: React.FC = () => {
         </p>
       </div>
 
-      {/* 2. Installation Section */}
+      {/* 3. Installation Section with Shadcn CodeBlock */}
       <section className="space-y-4 mb-12">
         <div className="flex items-center justify-between">
           <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
@@ -75,34 +142,23 @@ export const DocsPage: React.FC = () => {
           </div>
         </div>
 
-        {/* Code Window */}
-        <div className="relative rounded-2xl bg-neutral-950 border border-neutral-800 p-4 font-mono text-xs text-neutral-200 shadow-sm">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <span className="text-neutral-500 select-none">$</span>
-              <span>{installCommands[activePkgManager]}</span>
-            </div>
-            <button
-              onClick={() => copyToClipboard(installCommands[activePkgManager], 'install')}
-              className="flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-neutral-800 hover:bg-neutral-700 text-neutral-300 text-[11px] transition-colors cursor-pointer"
-            >
-              {copiedIndex === 'install' ? (
-                <>
-                  <Check size={12} className="text-emerald-400" />
-                  <span className="text-emerald-400 font-medium">Copied</span>
-                </>
-              ) : (
-                <>
-                  <Copy size={12} />
-                  <span>Copy</span>
-                </>
-              )}
-            </button>
-          </div>
-        </div>
+        {/* Shadcn CodeBlock for Terminal */}
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>
+              <span>Terminal ({activePkgManager})</span>
+            </CodeBlockTitle>
+            <CodeBlockActions>
+              <CodeBlockCopyButton value={installCommands[activePkgManager]} />
+            </CodeBlockActions>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {installCommands[activePkgManager]}
+          </CodeBlockContent>
+        </CodeBlock>
       </section>
 
-      {/* 3. Basic React Usage */}
+      {/* 4. Basic React Usage with Shadcn CodeBlock */}
       <section className="space-y-4 mb-12">
         <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
           <Code2 size={18} className="text-neutral-600 dark:text-neutral-400" />
@@ -112,59 +168,24 @@ export const DocsPage: React.FC = () => {
           Import individual icons directly by name. Every icon accepts granular vector properties:
         </p>
 
-        <div className="relative rounded-2xl bg-neutral-950 border border-neutral-800 p-4 font-mono text-xs text-neutral-200 overflow-x-auto shadow-sm">
-          <div className="flex justify-between items-center pb-3 border-b border-neutral-800 text-neutral-400 text-[11px]">
-            <span>App.tsx</span>
-            <button
-              onClick={() =>
-                copyToClipboard(
-                  `import { Heart, Sparkles, Compass } from 'iconcraft-icons';
-
-export default function App() {
-  return (
-    <div className="flex items-center gap-4">
-      {/* 1. Default 24px icon */}
-      <Heart />
-
-      {/* 2. Custom size, color & line thickness */}
-      <Sparkles size={28} strokeWidth={1.5} color="#10b981" />
-
-      {/* 3. Full Tailwind CSS integration */}
-      <Compass className="w-6 h-6 text-blue-500 hover:rotate-45 transition-transform" />
-    </div>
-  );
-}`,
-                  'react-basic'
-                )
-              }
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors cursor-pointer"
-            >
-              {copiedIndex === 'react-basic' ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-              <span>{copiedIndex === 'react-basic' ? 'Copied' : 'Copy'}</span>
-            </button>
-          </div>
-          <pre className="pt-3 whitespace-pre leading-relaxed text-neutral-300">
-{`import { Heart, Sparkles, Compass } from 'iconcraft-icons';
-
-export default function App() {
-  return (
-    <div className="flex items-center gap-4">
-      {/* 1. Default 24px icon */}
-      <Heart />
-
-      {/* 2. Custom size, color & line thickness */}
-      <Sparkles size={28} strokeWidth={1.5} color="#10b981" />
-
-      {/* 3. Full Tailwind CSS integration */}
-      <Compass className="w-6 h-6 text-blue-500 hover:rotate-45 transition-transform" />
-    </div>
-  );
-}`}
-          </pre>
-        </div>
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>App.tsx</CodeBlockTitle>
+            <CodeBlockActions>
+              <CodeBlockCopyButton value={reactBasicCode} />
+            </CodeBlockActions>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {reactBasicCode}
+          </CodeBlockContent>
+          <CodeBlockFooter>
+            <span>React Component</span>
+            <span>TypeScript</span>
+          </CodeBlockFooter>
+        </CodeBlock>
       </section>
 
-      {/* 4. Next.js App Router (Server & Client Components) */}
+      {/* 5. Next.js App Router with Shadcn CodeBlock */}
       <section className="space-y-4 mb-12">
         <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
           <Sparkles size={18} className="text-neutral-600 dark:text-neutral-400" />
@@ -174,59 +195,24 @@ export default function App() {
           Iconcraft icons are pure SVG components with zero client state, making them 100% compatible with React Server Components (RSC) out of the box:
         </p>
 
-        <div className="relative rounded-2xl bg-neutral-950 border border-neutral-800 p-4 font-mono text-xs text-neutral-200 overflow-x-auto shadow-sm">
-          <div className="flex justify-between items-center pb-3 border-b border-neutral-800 text-neutral-400 text-[11px]">
-            <span>app/dashboard/page.tsx (Server Component)</span>
-            <button
-              onClick={() =>
-                copyToClipboard(
-                  `import { ShieldCheck, Zap, ArrowRight } from 'iconcraft-icons';
-
-export default async function DashboardPage() {
-  return (
-    <main className="p-8 max-w-2xl mx-auto space-y-6">
-      <div className="flex items-center gap-3">
-        <ShieldCheck size={20} className="text-emerald-500" />
-        <span className="font-semibold text-sm">Enterprise Security Enabled</span>
-      </div>
-      <button className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-full text-xs">
-        <span>Upgrade Plan</span>
-        <ArrowRight size={14} />
-      </button>
-    </main>
-  );
-}`,
-                  'nextjs'
-                )
-              }
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors cursor-pointer"
-            >
-              {copiedIndex === 'nextjs' ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-              <span>{copiedIndex === 'nextjs' ? 'Copied' : 'Copy'}</span>
-            </button>
-          </div>
-          <pre className="pt-3 whitespace-pre leading-relaxed text-neutral-300">
-{`import { ShieldCheck, Zap, ArrowRight } from 'iconcraft-icons';
-
-export default async function DashboardPage() {
-  return (
-    <main className="p-8 max-w-2xl mx-auto space-y-6">
-      <div className="flex items-center gap-3">
-        <ShieldCheck size={20} className="text-emerald-500" />
-        <span className="font-semibold text-sm">Enterprise Security Enabled</span>
-      </div>
-      <button className="flex items-center gap-2 px-4 py-2 bg-black text-white rounded-full text-xs">
-        <span>Upgrade Plan</span>
-        <ArrowRight size={14} />
-      </button>
-    </main>
-  );
-}`}
-          </pre>
-        </div>
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>app/dashboard/page.tsx (Server Component)</CodeBlockTitle>
+            <CodeBlockActions>
+              <CodeBlockCopyButton value={nextjsCode} />
+            </CodeBlockActions>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {nextjsCode}
+          </CodeBlockContent>
+          <CodeBlockFooter>
+            <span>RSC</span>
+            <span>React Server Component</span>
+          </CodeBlockFooter>
+        </CodeBlock>
       </section>
 
-      {/* 5. Custom SVG Factory: createIcon */}
+      {/* 6. Custom SVG Factory with Shadcn CodeBlock */}
       <section className="space-y-4 mb-12">
         <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
           <Layers size={18} className="text-neutral-600 dark:text-neutral-400" />
@@ -236,45 +222,24 @@ export default async function DashboardPage() {
           Need custom company logos or custom Figma icons with identical typing and props? Use the exported <code className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-xs text-neutral-900 dark:text-neutral-200">createIcon</code> helper:
         </p>
 
-        <div className="relative rounded-2xl bg-neutral-950 border border-neutral-800 p-4 font-mono text-xs text-neutral-200 overflow-x-auto shadow-sm">
-          <div className="flex justify-between items-center pb-3 border-b border-neutral-800 text-neutral-400 text-[11px]">
-            <span>CustomBrandIcon.tsx</span>
-            <button
-              onClick={() =>
-                copyToClipboard(
-                  `import { createIcon } from 'iconcraft-icons';
-
-// Convert raw SVG paths from Figma into a first-class, typed React component:
-export const BrandMark = createIcon('BrandMark', [
-  ['polygon', { points: '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2', key: 'star-path' }]
-]);
-
-// Use exactly like built-in icons:
-// <BrandMark size={24} color="#f59e0b" className="hover:scale-110" />`,
-                  'createIcon'
-                )
-              }
-              className="flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-800 hover:bg-neutral-700 text-neutral-300 transition-colors cursor-pointer"
-            >
-              {copiedIndex === 'createIcon' ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
-              <span>{copiedIndex === 'createIcon' ? 'Copied' : 'Copy'}</span>
-            </button>
-          </div>
-          <pre className="pt-3 whitespace-pre leading-relaxed text-neutral-300">
-{`import { createIcon } from 'iconcraft-icons';
-
-// Convert raw SVG paths from Figma into a first-class, typed React component:
-export const BrandMark = createIcon('BrandMark', [
-  ['polygon', { points: '12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2', key: 'star-path' }]
-]);
-
-// Usage:
-// <BrandMark size={24} color="#f59e0b" className="hover:scale-110" />`}
-          </pre>
-        </div>
+        <CodeBlock>
+          <CodeBlockHeader>
+            <CodeBlockTitle>CustomBrandIcon.tsx</CodeBlockTitle>
+            <CodeBlockActions>
+              <CodeBlockCopyButton value={createIconCode} />
+            </CodeBlockActions>
+          </CodeBlockHeader>
+          <CodeBlockContent>
+            {createIconCode}
+          </CodeBlockContent>
+          <CodeBlockFooter>
+            <span>SVG Factory</span>
+            <span>createIcon API</span>
+          </CodeBlockFooter>
+        </CodeBlock>
       </section>
 
-      {/* 6. Tree-Shaking & Performance */}
+      {/* 7. Tree-Shaking Architecture */}
       <section className="space-y-4 mb-12">
         <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
           <Cpu size={18} className="text-neutral-600 dark:text-neutral-400" />
@@ -304,7 +269,7 @@ export const BrandMark = createIcon('BrandMark', [
         </div>
       </section>
 
-      {/* 7. Comprehensive Props Reference */}
+      {/* 8. Comprehensive Props Reference */}
       <section className="space-y-4">
         <h2 className="text-lg font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
           <ShieldCheck size={18} className="text-neutral-600 dark:text-neutral-400" />

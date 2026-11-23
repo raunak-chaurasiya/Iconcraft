@@ -2,12 +2,21 @@ import React from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 import TechText from '../ui/TechText';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  onTabChange?: (tab: import('../../types').ActiveTab) => void;
+}
+
+export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
   const { setActiveTab, theme } = useStudioStore();
   const isDark = theme === 'dark';
 
+  const selectTab = (tab: import('../../types').ActiveTab) => {
+    if (onTabChange) onTabChange(tab);
+    else setActiveTab(tab);
+  };
+
   const scrollToCatalog = () => {
-    setActiveTab('icons');
+    selectTab('icons');
     setTimeout(() => {
       document.getElementById('icon-catalog-section')?.scrollIntoView({ behavior: 'smooth' });
     }, 50);
@@ -50,7 +59,7 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-xs text-neutral-500 dark:text-neutral-400">
               <li>
                 <button
-                  onClick={() => setActiveTab('docs')}
+                  onClick={() => selectTab('docs')}
                   className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
                 >
                   Documentation
@@ -66,7 +75,7 @@ export const Footer: React.FC = () => {
               </li>
               <li>
                 <button
-                  onClick={() => setActiveTab('releases')}
+                  onClick={() => selectTab('releases')}
                   className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
                 >
                   Changelog
@@ -143,19 +152,19 @@ export const Footer: React.FC = () => {
           </div>
           <div className="flex items-center gap-6">
             <button
-              onClick={() => setActiveTab('icons')}
+              onClick={() => selectTab('icons')}
               className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
             >
               Icons
             </button>
             <button
-              onClick={() => setActiveTab('docs')}
+              onClick={() => selectTab('docs')}
               className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
             >
               Docs
             </button>
             <button
-              onClick={() => setActiveTab('releases')}
+              onClick={() => selectTab('releases')}
               className="hover:text-black dark:hover:text-white transition-colors cursor-pointer"
             >
               Releases

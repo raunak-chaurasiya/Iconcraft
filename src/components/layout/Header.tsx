@@ -4,9 +4,18 @@ import { Menu, X, Sun, Moon, User } from 'lucide-react';
 import StickerPeel from '../ui/StickerPeel';
 import type { ActiveTab } from '../../types';
 
-export const Header: React.FC = () => {
+interface HeaderProps {
+  onTabChange?: (tab: ActiveTab) => void;
+}
+
+export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
   const { activeTab, setActiveTab, theme, toggleTheme } = useStudioStore();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const selectTab = (tab: ActiveTab) => {
+    if (onTabChange) onTabChange(tab);
+    else setActiveTab(tab);
+  };
 
   const navLinks: { id: ActiveTab; label: string }[] = [
     { id: 'icons', label: 'Icons' },
@@ -31,7 +40,7 @@ export const Header: React.FC = () => {
             />
           </div>
           <button
-            onClick={() => setActiveTab('icons')}
+            onClick={() => selectTab('icons')}
             className="font-bold text-lg tracking-tight text-neutral-900 dark:text-neutral-100 cursor-pointer hover:opacity-80 transition-opacity"
           >
             Iconcraft
@@ -43,7 +52,7 @@ export const Header: React.FC = () => {
           {navLinks.map((link) => (
             <button
               key={link.id}
-              onClick={() => setActiveTab(link.id)}
+              onClick={() => selectTab(link.id)}
               className={`text-xs font-medium transition-colors cursor-pointer ${
                 activeTab === link.id
                   ? 'text-neutral-900 dark:text-neutral-100 font-semibold'
@@ -103,7 +112,7 @@ export const Header: React.FC = () => {
             <button
               key={link.id}
               onClick={() => {
-                setActiveTab(link.id);
+                selectTab(link.id);
                 setMobileMenuOpen(false);
               }}
               className={`block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${

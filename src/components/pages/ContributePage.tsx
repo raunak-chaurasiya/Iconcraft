@@ -1,5 +1,21 @@
 import React from 'react';
 import { GitPullRequest, Terminal, CheckCircle2, ArrowUpRight } from 'lucide-react';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../ui/breadcrumb';
+import {
+  CodeBlock,
+  CodeBlockHeader,
+  CodeBlockTitle,
+  CodeBlockActions,
+  CodeBlockCopyButton,
+  CodeBlockContent,
+} from '../ui/code-block';
 
 export const ContributePage: React.FC = () => {
   const steps = [
@@ -39,17 +55,30 @@ export const ContributePage: React.FC = () => {
   ];
 
   return (
-    <div className="max-w-3xl mx-auto py-12 px-4 sm:px-6">
+    <div className="max-w-3xl mx-auto py-10 px-4 sm:px-6">
+      {/* Breadcrumb */}
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink to="/">Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Contribute</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
       {/* Title */}
-      <div className="border-b border-white/[0.08] light:border-black/[0.08] pb-6 mb-8">
-        <div className="flex items-center gap-1.5 text-xs font-mono text-[#85858b] light:text-[#737373] mb-2">
+      <div className="border-b border-neutral-200 dark:border-neutral-800 pb-6 mb-8">
+        <div className="flex items-center gap-1.5 text-xs font-mono text-neutral-500 dark:text-neutral-400 mb-2">
           <GitPullRequest size={13} strokeWidth={1.5} />
           <span>Contributor guide</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#ededed] light:text-[#171717]">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           Contributing to IconCraft
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-[#a1a1a6] light:text-[#525252]">
+        <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
           Guidelines for adding icons, optimizing paths, and submitting pull requests.
         </p>
 
@@ -66,49 +95,57 @@ export const ContributePage: React.FC = () => {
 
       {/* Steps */}
       <div className="space-y-6">
-        <h2 className="text-xs font-medium text-[#ededed] light:text-[#171717] flex items-center gap-2">
-          <Terminal size={14} strokeWidth={1.5} />
+        <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+          <Terminal size={15} strokeWidth={1.75} />
           <span>Workflow</span>
         </h2>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {steps.map((step) => (
             <div
               key={step.num}
-              className="p-4 rounded-xl bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] space-y-2"
+              className="p-5 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 space-y-3 shadow-2xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#85858b] light:text-[#737373]">
+                <span className="font-mono text-xs text-neutral-400 font-semibold">
                   {step.num}
                 </span>
-                <span className="text-xs font-medium text-[#ededed] light:text-[#171717]">
+                <span className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">
                   {step.title}
                 </span>
               </div>
-              <p className="text-xs text-[#a1a1a6] light:text-[#525252]">
+              <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 {step.desc}
               </p>
-              <div className="bg-[#141415] light:bg-[#f4f4f5] border border-white/[0.06] light:border-black/[0.06] rounded-md p-2.5 font-mono text-[11px] text-[#ededed] light:text-[#171717] overflow-x-auto">
-                <pre className="whitespace-pre">{step.cmd}</pre>
-              </div>
+              <CodeBlock className="text-[11px] rounded-xl">
+                <CodeBlockHeader className="py-1.5 px-3">
+                  <CodeBlockTitle>Step {step.num}</CodeBlockTitle>
+                  <CodeBlockActions>
+                    <CodeBlockCopyButton value={step.cmd} />
+                  </CodeBlockActions>
+                </CodeBlockHeader>
+                <CodeBlockContent className="p-3 text-[11px]">
+                  {step.cmd}
+                </CodeBlockContent>
+              </CodeBlock>
             </div>
           ))}
         </div>
 
         {/* Vector Rules */}
-        <div className="mt-6 p-5 rounded-xl bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] space-y-3">
-          <h2 className="text-xs font-medium text-[#ededed] light:text-[#171717] flex items-center gap-2">
-            <CheckCircle2 size={14} strokeWidth={1.5} className="text-emerald-500" />
+        <div className="mt-6 p-6 rounded-2xl bg-white dark:bg-neutral-900 border border-neutral-200/90 dark:border-neutral-800 space-y-3 shadow-2xs">
+          <h2 className="text-sm font-semibold text-neutral-900 dark:text-neutral-100 flex items-center gap-2">
+            <CheckCircle2 size={16} strokeWidth={1.75} className="text-emerald-500" />
             <span>Vector geometry specifications</span>
           </h2>
 
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             {guidelines.map((rule, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2 text-xs text-[#a1a1a6] light:text-[#525252]"
+                className="flex items-start gap-2 text-xs text-neutral-600 dark:text-neutral-400"
               >
-                <span className="w-1 h-1 rounded-full bg-emerald-500 mt-2 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-1.5 shrink-0" />
                 <span>{rule}</span>
               </li>
             ))}

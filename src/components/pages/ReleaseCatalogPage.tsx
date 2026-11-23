@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
 import { Tag, Calendar, GitCommit, ArrowUpRight } from 'lucide-react';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../ui/breadcrumb';
 import type { ReleaseItem } from '../../types';
 
 export const ReleaseCatalogPage: React.FC = () => {
@@ -61,6 +69,19 @@ export const ReleaseCatalogPage: React.FC = () => {
 
   return (
     <div className="max-w-3xl mx-auto py-12 px-4 sm:px-6">
+      {/* Breadcrumb */}
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink to="/">Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>Releases</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
       {/* Title */}
       <div className="border-b border-white/[0.08] light:border-black/[0.08] pb-6 mb-8">
         <div className="flex items-center gap-1.5 text-xs font-mono text-[#85858b] light:text-[#737373] mb-2">

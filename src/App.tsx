@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
@@ -19,15 +20,39 @@ import { FaqPage } from './components/pages/FaqPage';
 import { ContributePage } from './components/pages/ContributePage';
 import { ReleaseCatalogPage } from './components/pages/ReleaseCatalogPage';
 import { useStudioStore } from './store/useStudioStore';
+import type { ActiveTab } from './types';
 
 export const App: React.FC = () => {
   const {
     theme,
     activeTab,
+    setActiveTab,
     settings,
     showStudioView,
     setShowStudioView,
   } = useStudioStore();
+
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  // Sync React Router pathname with store activeTab
+  useEffect(() => {
+    const path = location.pathname.replace(/^\//, '').toLowerCase();
+    if (path === 'docs' && activeTab !== 'docs') setActiveTab('docs');
+    else if (path === 'releases' && activeTab !== 'releases') setActiveTab('releases');
+    else if (path === 'faq' && activeTab !== 'faq') setActiveTab('faq');
+    else if (path === 'contribute' && activeTab !== 'contribute') setActiveTab('contribute');
+    else if ((path === '' || path === 'icons') && activeTab !== 'icons') setActiveTab('icons');
+  }, [location.pathname]);
+
+  // Keep URL in sync when activeTab changes
+  const handleTabChange = (tab: ActiveTab) => {
+    setActiveTab(tab);
+    const targetPath = tab === 'icons' ? '/' : `/${tab}`;
+    if (location.pathname !== targetPath) {
+      navigate(targetPath);
+    }
+  };
 
   useEffect(() => {
     const root = document.documentElement;
@@ -58,7 +83,7 @@ export const App: React.FC = () => {
       }
     >
       {/* 1. Header */}
-      <Header />
+      <Header onTabChange={handleTabChange} />
 
       {/* 2. Main Content */}
       <main className="flex-1 flex flex-col pb-16 sm:pb-0">
@@ -88,18 +113,18 @@ export const App: React.FC = () => {
                 <RightSidebar />
               </div>
             ) : (
-              /* Landing Page Matching User's Design Reference */
+              /* Landing Page */
               <div className="flex flex-col">
-                {/* Hero Section */}
+                {/* Hero Section with free-flowing GradientASCII and bottom-left content */}
                 <HeroSection />
 
-                {/* 4 Stats Cards */}
+                {/* 4 Stats Cards with BorderGlow */}
                 <StatsCards />
 
                 {/* Icon Catalog Section */}
                 <IconCatalogSection />
 
-                {/* Quick Integration Terminal */}
+                {/* Quick Integration Terminal with shadcn CodeBlock */}
                 <QuickIntegration />
               </div>
             )}
@@ -113,10 +138,10 @@ export const App: React.FC = () => {
       </main>
 
       {/* 3. Footer */}
-      <Footer />
+      <Footer onTabChange={handleTabChange} />
 
       {/* 4. Mobile Bottom Navigation Dock */}
-      <MobileBottomNav />
+      <MobileBottomNav onTabChange={handleTabChange} />
 
       {/* 5. Floating Tray, Modals & Toast */}
       <IconTray />

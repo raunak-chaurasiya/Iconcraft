@@ -1,5 +1,13 @@
 import React, { useState } from 'react';
 import { ChevronDown, HelpCircle, Search } from 'lucide-react';
+import {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+} from '../ui/breadcrumb';
 
 export const FaqPage: React.FC = () => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -31,70 +39,77 @@ export const FaqPage: React.FC = () => {
   );
 
   return (
-    <div className="max-w-3xl mx-auto py-12 px-4 sm:px-6">
+    <div className="max-w-3xl mx-auto py-10 px-4 sm:px-6">
+      {/* Breadcrumb */}
+      <Breadcrumb className="mb-6">
+        <BreadcrumbList>
+          <BreadcrumbItem>
+            <BreadcrumbLink to="/">Home</BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
+          <BreadcrumbItem>
+            <BreadcrumbPage>FAQ</BreadcrumbPage>
+          </BreadcrumbItem>
+        </BreadcrumbList>
+      </Breadcrumb>
+
       {/* Title */}
-      <div className="border-b border-white/[0.08] light:border-black/[0.08] pb-6 mb-8 text-center">
-        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#85858b] light:text-[#737373] mb-2">
+      <div className="border-b border-neutral-200 dark:border-neutral-800 pb-6 mb-8 text-center">
+        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-neutral-500 dark:text-neutral-400 mb-2">
           <HelpCircle size={13} strokeWidth={1.5} />
           <span>Frequently asked questions</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#ededed] light:text-[#171717]">
+        <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-neutral-900 dark:text-neutral-100">
           Common questions
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-[#a1a1a6] light:text-[#525252]">
+        <p className="mt-2 text-xs sm:text-sm text-neutral-600 dark:text-neutral-400">
           Licensing, performance, tree-shaking, and vector compatibility.
         </p>
 
         {/* Search */}
         <div className="relative mt-6 max-w-sm mx-auto">
-          <Search size={13} strokeWidth={1.5} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#85858b] light:text-[#737373]" />
+          <Search size={14} strokeWidth={1.75} className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-400" />
           <input
             type="text"
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
             placeholder="Search questions"
-            className="w-full h-8 bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] rounded-md pl-8 pr-3 text-xs text-[#ededed] light:text-[#171717] placeholder-[#85858b] light:placeholder-[#737373] focus:outline-none focus:border-white/20 transition-colors"
+            className="w-full h-9 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 rounded-lg pl-9 pr-3 text-xs text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-600 transition-colors shadow-2xs"
           />
         </div>
       </div>
 
-      {/* Accordion List */}
-      <div className="space-y-2">
+      {/* FAQ Accordion List */}
+      <div className="space-y-3">
         {filteredFaqs.map((faq, index) => {
           const isOpen = openIndex === index;
+
           return (
             <div
-              key={faq.q}
-              className="rounded-lg border border-white/[0.08] light:border-black/[0.08] bg-[#19191b] light:bg-[#ffffff] overflow-hidden"
+              key={index}
+              className="rounded-2xl border border-neutral-200/90 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden transition-colors shadow-2xs"
             >
               <button
                 onClick={() => setOpenIndex(isOpen ? null : index)}
-                className="w-full px-4 py-3 flex items-center justify-between text-left text-xs font-medium text-[#ededed] light:text-[#171717] hover:bg-[#232325] light:hover:bg-[#f4f4f5] transition-colors cursor-pointer"
+                className="w-full px-5 py-4 flex items-center justify-between text-left text-xs font-semibold text-neutral-900 dark:text-neutral-100 cursor-pointer"
               >
                 <span>{faq.q}</span>
                 <ChevronDown
                   size={14}
-                  strokeWidth={1.5}
-                  className={`text-[#85858b] light:text-[#737373] transition-transform duration-150 shrink-0 ml-2 ${
+                  strokeWidth={2}
+                  className={`text-neutral-400 transition-transform duration-200 shrink-0 ml-3 ${
                     isOpen ? 'rotate-180' : ''
                   }`}
                 />
               </button>
-
               {isOpen && (
-                <div className="px-4 pb-3.5 text-xs text-[#a1a1a6] light:text-[#525252] leading-relaxed border-t border-white/[0.04] light:border-black/[0.04] pt-2.5">
+                <div className="px-5 pb-4 text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed border-t border-neutral-100 dark:border-neutral-800/80 pt-3">
                   {faq.a}
                 </div>
               )}
             </div>
           );
         })}
-
-        {filteredFaqs.length === 0 && (
-          <p className="text-center text-xs text-[#85858b] light:text-[#737373] py-8 font-mono">
-            No matching questions found for "{filterQuery}".
-          </p>
-        )}
       </div>
     </div>
   );

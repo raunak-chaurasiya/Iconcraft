@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
-import { Menu, X, Sun, Moon, User } from 'lucide-react';
-import StickerPeel from '../ui/StickerPeel';
+import { Menu, X, Sun, Moon } from 'lucide-react';
+import EyeTracker from '../ui/EyeTracker';
 import type { ActiveTab } from '../../types';
 
 interface HeaderProps {
@@ -26,17 +26,14 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 dark:border-neutral-800/80 bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md select-none transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-        {/* 1. Left: Brand Mark & Name with StickerPeel */}
+        {/* 1. Left: Brand Mark & Name with EyeTracker */}
         <div className="flex items-center gap-3">
-          <div className="relative w-8 h-8 flex items-center justify-center">
-            <StickerPeel
-              imageSrc="/iconcraft-sticker.svg"
-              width={34}
-              finish="holo"
-              peelBackHoverPct={35}
-              peelBackActivePct={55}
-              draggable={false}
-              curlRadius={10}
+          <div className="logo-test relative flex items-center justify-center">
+            <EyeTracker
+              size={32}
+              shape="Cube"
+              eyes="Slant"
+              within="body"
             />
           </div>
           <button

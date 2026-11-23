@@ -1,24 +1,11 @@
 @import "tailwindcss";
 
+@custom-variant light (&:where(.light, .light *));
+@custom-variant dark (&:where(.dark, .dark *));
+
 @layer base {
   :root {
-    /* Unslop Graphite Ramp (Dark) */
-    --surface-deep: #0f0f10;
-    --surface-page: #141415;
-    --surface-card: #19191b;
-    --surface-raised: #232325;
-    --border-hairline: rgba(237, 237, 237, 0.08);
-    --text-primary: #ededed;
-    --text-secondary: #a1a1a6;
-    --text-muted: #85858b;
-    --accent: #10b981;
-    --icon-stroke: 2px;
-    --icon-size: 24px;
-    --icon-color: currentColor;
-  }
-
-  .light {
-    /* Unslop Graphite Ramp (Light) */
+    /* Clean Light Mode Ramp */
     --surface-deep: #f4f4f5;
     --surface-page: #fafafa;
     --surface-card: #ffffff;
@@ -28,6 +15,22 @@
     --text-secondary: #525252;
     --text-muted: #737373;
     --accent: #059669;
+    --icon-stroke: 2px;
+    --icon-size: 24px;
+    --icon-color: currentColor;
+  }
+
+  .dark {
+    /* Unslop Dark Ramp */
+    --surface-deep: #0a0a0b;
+    --surface-page: #0f0f10;
+    --surface-card: #141415;
+    --surface-raised: #1f1f22;
+    --border-hairline: rgba(255, 255, 255, 0.08);
+    --text-primary: #ededed;
+    --text-secondary: #a1a1a6;
+    --text-muted: #71717a;
+    --accent: #10b981;
   }
 
   body {

@@ -1,8 +1,10 @@
 import React from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
+import TechText from '../ui/TechText';
 
 export const Footer: React.FC = () => {
-  const { setActiveTab } = useStudioStore();
+  const { setActiveTab, theme } = useStudioStore();
+  const isDark = theme === 'dark';
 
   const scrollToCatalog = () => {
     setActiveTab('icons');
@@ -12,10 +14,10 @@ export const Footer: React.FC = () => {
   };
 
   return (
-    <footer className="relative bg-white dark:bg-neutral-950 border-t border-neutral-200/80 dark:border-neutral-800/80 pt-16 pb-12 overflow-hidden select-none transition-colors">
+    <footer className="relative bg-white dark:bg-neutral-950 border-t border-neutral-200/80 dark:border-neutral-800/80 pt-16 pb-8 overflow-hidden select-none transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Top 3-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-16">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12">
           {/* Brand Info (Spans 3 cols on desktop) */}
           <div className="md:col-span-3 space-y-4 max-w-sm">
             <div className="flex items-center gap-2.5">
@@ -113,8 +115,29 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
+        {/* Interactive TechText Watermark Canvas */}
+        <div className="w-full h-40 sm:h-56 relative my-2 overflow-hidden flex items-center justify-center">
+          <TechText
+            text="ICONCRAFT"
+            fontSize={120}
+            fontWeight={900}
+            letterSpacing={-0.03}
+            color={isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)'}
+            accentColor={isDark ? '#10b981' : '#059669'}
+            reach={220}
+            softness={0.7}
+            dashLength={5}
+            dashGap={3}
+            strokeWidth={1.5}
+            lineStyle="dashed"
+            scanline={true}
+            glow={1}
+            className="w-full h-full"
+          />
+        </div>
+
         {/* Bottom Sub-bar */}
-        <div className="pt-8 border-t border-neutral-100 dark:border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-400 dark:text-neutral-500">
+        <div className="pt-6 border-t border-neutral-100 dark:border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-400 dark:text-neutral-500">
           <div>
             © 2025 Iconcraft. Open-source MIT License.
           </div>
@@ -139,16 +162,6 @@ export const Footer: React.FC = () => {
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Giant Watermark Background */}
-      <div
-        className="pointer-events-none absolute -bottom-8 left-0 right-0 flex justify-center overflow-hidden opacity-35 dark:opacity-10 select-none"
-        aria-hidden="true"
-      >
-        <span className="text-[18vw] font-black tracking-widest text-neutral-200 dark:text-neutral-800 leading-none">
-          ICONCRAFT
-        </span>
       </div>
     </footer>
   );

@@ -1,11 +1,13 @@
 import React, { useState } from 'react';
 import { Copy, Check, ArrowDown } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
+import SpecularButton from '../ui/SpecularButton';
 
 export const HeroSection: React.FC = () => {
-  const { setActiveTab } = useStudioStore();
+  const { setActiveTab, theme } = useStudioStore();
   const [copied, setCopied] = useState(false);
   const installCmd = 'npm i iconcraft-icons';
+  const isDark = theme === 'dark';
 
   const handleCopy = async () => {
     try {
@@ -25,8 +27,8 @@ export const HeroSection: React.FC = () => {
   return (
     <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 max-w-4xl mx-auto flex flex-col items-center text-center">
       {/* 1. Top Version & License Badge */}
-      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 mb-6 shadow-2xs">
-        <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-500" />
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 mb-6 shadow-2xs">
+        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
         <span className="font-semibold text-neutral-900 dark:text-neutral-200">v1.4.0</span>
         <span className="text-neutral-300 dark:text-neutral-700">•</span>
         <span className="font-medium tracking-wide">FREE</span>
@@ -35,24 +37,39 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* 2. Main Title */}
-      <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white max-w-2xl leading-[1.08]">
+      <h1 className="text-4xl sm:text-6xl md:text-[64px] font-extrabold tracking-tight text-neutral-900 dark:text-neutral-50 max-w-3xl leading-[1.08] sm:leading-[1.05]">
         Say hello to your new crafted icon library
       </h1>
 
       {/* 3. Subtitle */}
-      <p className="mt-5 text-sm sm:text-base text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
-        A high-performance collection of clean, scalable SVG icons designed for modern developers and designers. Available in React, Vue, Svelte, and Tailwind CSS.
+      <p className="mt-5 text-sm sm:text-base text-neutral-600 dark:text-neutral-400 max-w-xl leading-relaxed font-normal">
+        A distilled collection of 2,000+ clean, scalable SVG vector icons engineered for modern product design. Tree-shakeable, zero runtime bloat, and plug-and-play for React, Next.js, and Tailwind CSS.
       </p>
 
-      {/* 4. Desktop Action Group (Buttons + Code Snippet in line) */}
+      {/* 4. Desktop Action Group (SpecularButton + Docs + Code Snippet) */}
       <div className="mt-8 hidden sm:flex items-center justify-center gap-3 w-full">
-        <button
+        <SpecularButton
+          size="md"
+          radius={9999}
+          tint={isDark ? '#ffffff' : '#171717'}
+          tintOpacity={isDark ? 0.08 : 0.96}
+          textColor="#ffffff"
+          lineColor="#ffffff"
+          baseColor={isDark ? '#525252' : '#262626'}
+          intensity={1.2}
+          idleIntensity={0.35}
+          shineSize={12}
+          shineFade={36}
+          thickness={1.3}
+          glow={1.1}
+          followMouse={true}
+          proximity={240}
           onClick={scrollToCatalog}
-          className="h-11 px-6 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold text-xs tracking-tight hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
+          className="h-11 px-6 font-semibold text-xs tracking-tight shadow-sm flex items-center gap-2 cursor-pointer"
         >
           <span>Explore 2,000+ Icons</span>
           <ArrowDown size={14} strokeWidth={2} />
-        </button>
+        </SpecularButton>
 
         <button
           onClick={() => setActiveTab('docs')}
@@ -85,7 +102,7 @@ export const HeroSection: React.FC = () => {
         </div>
       </div>
 
-      {/* 4. Mobile Action Group (Code on top, then stacked buttons) */}
+      {/* 5. Mobile Action Group */}
       <div className="mt-7 flex sm:hidden flex-col gap-3 w-full max-w-sm">
         {/* Code Box on Mobile */}
         <div className="flex items-center justify-between h-11 px-4 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-xs font-mono text-neutral-700 dark:text-neutral-300">
@@ -112,13 +129,26 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Explore Button on Mobile */}
-        <button
+        <SpecularButton
+          size="md"
+          radius={9999}
+          tint={isDark ? '#ffffff' : '#171717'}
+          tintOpacity={isDark ? 0.08 : 0.96}
+          textColor="#ffffff"
+          lineColor="#ffffff"
+          baseColor={isDark ? '#525252' : '#262626'}
+          intensity={1.2}
+          idleIntensity={0.35}
+          thickness={1.3}
+          glow={1.1}
+          followMouse={true}
+          proximity={240}
           onClick={scrollToCatalog}
-          className="w-full h-12 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold text-xs tracking-tight hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
+          className="w-full h-12 rounded-full font-semibold text-xs tracking-tight shadow-sm flex items-center justify-center gap-2 cursor-pointer"
         >
           <span>Explore 2,000+ Icons</span>
           <ArrowDown size={14} strokeWidth={2} />
-        </button>
+        </SpecularButton>
 
         {/* Docs Button on Mobile */}
         <button

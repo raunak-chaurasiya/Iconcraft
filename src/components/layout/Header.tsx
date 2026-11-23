@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { Menu, X, Sun, Moon, User } from 'lucide-react';
+import StickerPeel from '../ui/StickerPeel';
 import type { ActiveTab } from '../../types';
 
 export const Header: React.FC = () => {
@@ -16,22 +17,26 @@ export const Header: React.FC = () => {
   return (
     <header className="sticky top-0 z-40 w-full border-b border-neutral-200/80 dark:border-neutral-800/80 bg-white/80 dark:bg-neutral-950/80 backdrop-blur-md select-none transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex items-center justify-between">
-        {/* 1. Left: Brand Mark & Name */}
-        <button
-          onClick={() => setActiveTab('icons')}
-          className="flex items-center gap-2.5 cursor-pointer text-left group"
-        >
-          {/* 2x2 Square Grid Glyph */}
-          <div className="w-6 h-6 grid grid-cols-2 gap-1 p-0.5">
-            <div className="bg-black dark:bg-white rounded-xs" />
-            <div className="bg-black dark:bg-white rounded-xs" />
-            <div className="bg-black dark:bg-white rounded-xs" />
-            <div className="bg-black dark:bg-white rounded-xs" />
+        {/* 1. Left: Brand Mark & Name with StickerPeel */}
+        <div className="flex items-center gap-3">
+          <div className="relative w-8 h-8 flex items-center justify-center">
+            <StickerPeel
+              imageSrc="/iconcraft-sticker.svg"
+              width={34}
+              finish="holo"
+              peelBackHoverPct={35}
+              peelBackActivePct={55}
+              draggable={false}
+              curlRadius={10}
+            />
           </div>
-          <span className="font-bold text-lg tracking-tight text-neutral-900 dark:text-neutral-100">
+          <button
+            onClick={() => setActiveTab('icons')}
+            className="font-bold text-lg tracking-tight text-neutral-900 dark:text-neutral-100 cursor-pointer hover:opacity-80 transition-opacity"
+          >
             Iconcraft
-          </span>
-        </button>
+          </button>
+        </div>
 
         {/* 2. Center: Navigation Links (Desktop) */}
         <nav className="hidden md:flex items-center gap-8">
@@ -101,10 +106,10 @@ export const Header: React.FC = () => {
                 setActiveTab(link.id);
                 setMobileMenuOpen(false);
               }}
-              className={`w-full text-left py-2 px-3 rounded-lg text-sm font-medium transition-colors ${
+              className={`block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
                 activeTab === link.id
                   ? 'bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-semibold'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900/60'
+                  : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900/50'
               }`}
             >
               {link.label}

@@ -1,21 +1,15 @@
 import React, { useState } from 'react';
-import {
-  CodeBlock,
-  CodeBlockHeader,
-  CodeBlockTitle,
-  CodeBlockActions,
-  CodeBlockCopyButton,
-  CodeBlockContent,
-  CodeBlockFooter,
-} from '../ui/code-block';
+import { FileCode } from 'lucide-react';
+import { HighlightedCodeBlock } from '../ui/code-block';
 
 export const QuickIntegration: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'React' | 'Script' | 'Tailwind' | 'SVG'>('React');
 
-  const snippets: Record<string, { filename: string; code: string; language: string }> = {
+  const snippets = {
     React: {
-      filename: 'App.jsx',
-      language: 'jsx',
+      filename: 'src/App.tsx',
+      language: 'tsx',
+      highlightLine: 4,
       code: `import { Sparkles, Terminal } from 'iconcraft-icons/react';
 
 export default function App() {
@@ -28,8 +22,9 @@ export default function App() {
 }`,
     },
     Script: {
-      filename: 'index.html',
+      filename: 'public/index.html',
       language: 'html',
+      highlightLine: 2,
       code: `<!-- Drop-in global SVG script -->
 <script src="https://unpkg.com/iconcraft-icons/dist/index.global.js"></script>
 
@@ -37,8 +32,9 @@ export default function App() {
 <i data-iconcraft="terminal" data-size="20"></i>`,
     },
     Tailwind: {
-      filename: 'Button.jsx',
-      language: 'jsx',
+      filename: 'src/components/Button.tsx',
+      language: 'tsx',
+      highlightLine: 4,
       code: `import { Sparkles } from 'iconcraft-icons';
 
 export default function Button() {
@@ -51,8 +47,9 @@ export default function Button() {
 }`,
     },
     SVG: {
-      filename: 'icon.svg',
-      language: 'svg',
+      filename: 'assets/sparkles.svg',
+      language: 'html',
+      highlightLine: 1,
       code: `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
   <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
 </svg>`,
@@ -62,7 +59,7 @@ export default function Button() {
   const current = snippets[activeTab];
 
   return (
-    <section className="py-12 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+    <section className="py-12 px-4 sm:px-6 max-w-5xl mx-auto w-full">
       {/* Header & Framework Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
@@ -92,29 +89,26 @@ export default function Button() {
         </div>
       </div>
 
-      {/* Shadcn UI CodeBlock Component */}
-      <CodeBlock className="shadow-2xl border-neutral-800 bg-[#090d16] rounded-3xl">
-        <CodeBlockHeader className="border-neutral-800/80 bg-[#070a12]/80 px-5 py-3">
-          <CodeBlockTitle>
-            <div className="flex items-center gap-1.5 mr-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ff5f56]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#27c93f]" />
-            </div>
-            <span>{current.filename}</span>
-          </CodeBlockTitle>
-          <CodeBlockActions>
-            <CodeBlockCopyButton value={current.code} />
-          </CodeBlockActions>
-        </CodeBlockHeader>
-        <CodeBlockContent className="p-6 text-xs text-neutral-200 font-mono">
-          {current.code}
-        </CodeBlockContent>
-        <CodeBlockFooter className="border-neutral-800/80 bg-[#070a12]/60 px-5 py-2.5">
-          <span className="text-[11px] font-mono text-neutral-400">{activeTab} Component</span>
-          <span className="text-[10px] font-mono text-neutral-500">100% Tree-Shakeable</span>
-        </CodeBlockFooter>
-      </CodeBlock>
+      {/* Official Shadcn UI CodeBlock with Shiki light & dark syntax highlighting */}
+      <HighlightedCodeBlock
+        key={activeTab}
+        code={current.code}
+        language={current.language}
+        filename={current.filename}
+        icon={<FileCode className="size-4" />}
+        lineNumbers={true}
+        highlightLine={current.highlightLine}
+        footerLeft={
+          <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400">
+            {activeTab} Component
+          </span>
+        }
+        footerRight={
+          <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-500">
+            100% Tree-Shakeable
+          </span>
+        }
+      />
     </section>
   );
 };

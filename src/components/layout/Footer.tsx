@@ -47,7 +47,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
             </p>
 
             <div className="text-[11px] font-mono text-neutral-400 dark:text-neutral-500 pt-2">
-              © 2025 Iconcraft Open Source. MIT License.
+              © 2026 Iconcraft Open Source. MIT License.
             </div>
           </div>
 
@@ -128,7 +128,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
         <div className="w-full h-40 sm:h-56 relative my-2 overflow-hidden flex items-center justify-center">
           <TechText
             text="ICONCRAFT"
-            fontSize={120}
+            fontSize={150}
             fontWeight={900}
             letterSpacing={-0.03}
             color={isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(0, 0, 0, 0.08)'}
@@ -148,7 +148,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
         {/* Bottom Sub-bar */}
         <div className="pt-6 border-t border-neutral-100 dark:border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-neutral-400 dark:text-neutral-500">
           <div>
-            © 2025 Iconcraft. Open-source MIT License.
+            © 2026 Iconcraft. Open-source MIT License.
           </div>
           <div className="flex items-center gap-6">
             <button

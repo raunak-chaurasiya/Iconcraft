@@ -15,6 +15,7 @@ import {
   CodeBlockActions,
   CodeBlockCopyButton,
   CodeBlockContent,
+  HighlightedCodeBlock,
 } from '../ui/code-block';
 
 export const ContributePage: React.FC = () => {
@@ -117,17 +118,14 @@ export const ContributePage: React.FC = () => {
               <p className="text-xs text-neutral-500 dark:text-neutral-400">
                 {step.desc}
               </p>
-              <CodeBlock className="text-[11px] rounded-xl">
-                <CodeBlockHeader className="py-1.5 px-3">
-                  <CodeBlockTitle>Step {step.num}</CodeBlockTitle>
-                  <CodeBlockActions>
-                    <CodeBlockCopyButton value={step.cmd} />
-                  </CodeBlockActions>
-                </CodeBlockHeader>
-                <CodeBlockContent className="p-3 text-[11px]">
-                  {step.cmd}
-                </CodeBlockContent>
-              </CodeBlock>
+              <HighlightedCodeBlock
+                code={step.cmd}
+                language="bash"
+                filename={`Step ${step.num}`}
+                icon={<Terminal size={13} />}
+                lineNumbers={false}
+                className="rounded-xl"
+              />
             </div>
           ))}
         </div>

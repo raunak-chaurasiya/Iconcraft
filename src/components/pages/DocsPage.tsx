@@ -16,6 +16,7 @@ import {
   CodeBlockCopyButton,
   CodeBlockContent,
   CodeBlockFooter,
+  HighlightedCodeBlock,
 } from '../ui/code-block';
 
 export const DocsPage: React.FC = () => {
@@ -143,19 +144,13 @@ export const BrandMark = createIcon('BrandMark', [
         </div>
 
         {/* Shadcn CodeBlock for Terminal */}
-        <CodeBlock>
-          <CodeBlockHeader>
-            <CodeBlockTitle>
-              <span>Terminal ({activePkgManager})</span>
-            </CodeBlockTitle>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={installCommands[activePkgManager]} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
-          <CodeBlockContent>
-            {installCommands[activePkgManager]}
-          </CodeBlockContent>
-        </CodeBlock>
+        <HighlightedCodeBlock
+          code={installCommands[activePkgManager]}
+          language="bash"
+          filename={`Terminal (${activePkgManager})`}
+          icon={<Terminal size={14} />}
+          lineNumbers={false}
+        />
       </section>
 
       {/* 4. Basic React Usage with Shadcn CodeBlock */}
@@ -168,21 +163,16 @@ export const BrandMark = createIcon('BrandMark', [
           Import individual icons directly by name. Every icon accepts granular vector properties:
         </p>
 
-        <CodeBlock>
-          <CodeBlockHeader>
-            <CodeBlockTitle>App.tsx</CodeBlockTitle>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={reactBasicCode} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
-          <CodeBlockContent>
-            {reactBasicCode}
-          </CodeBlockContent>
-          <CodeBlockFooter>
-            <span>React Component</span>
-            <span>TypeScript</span>
-          </CodeBlockFooter>
-        </CodeBlock>
+        <HighlightedCodeBlock
+          code={reactBasicCode}
+          language="tsx"
+          filename="src/App.tsx"
+          icon={<Code2 size={14} />}
+          lineNumbers={true}
+          highlightLine={4}
+          footerLeft={<span>React Component</span>}
+          footerRight={<span>TypeScript</span>}
+        />
       </section>
 
       {/* 5. Next.js App Router with Shadcn CodeBlock */}
@@ -195,21 +185,16 @@ export const BrandMark = createIcon('BrandMark', [
           Iconcraft icons are pure SVG components with zero client state, making them 100% compatible with React Server Components (RSC) out of the box:
         </p>
 
-        <CodeBlock>
-          <CodeBlockHeader>
-            <CodeBlockTitle>app/dashboard/page.tsx (Server Component)</CodeBlockTitle>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={nextjsCode} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
-          <CodeBlockContent>
-            {nextjsCode}
-          </CodeBlockContent>
-          <CodeBlockFooter>
-            <span>RSC</span>
-            <span>React Server Component</span>
-          </CodeBlockFooter>
-        </CodeBlock>
+        <HighlightedCodeBlock
+          code={nextjsCode}
+          language="tsx"
+          filename="app/dashboard/page.tsx"
+          icon={<Sparkles size={14} />}
+          lineNumbers={true}
+          highlightLine={2}
+          footerLeft={<span>RSC</span>}
+          footerRight={<span>React Server Component</span>}
+        />
       </section>
 
       {/* 6. Custom SVG Factory with Shadcn CodeBlock */}
@@ -222,21 +207,16 @@ export const BrandMark = createIcon('BrandMark', [
           Need custom company logos or custom Figma icons with identical typing and props? Use the exported <code className="px-1.5 py-0.5 rounded bg-neutral-100 dark:bg-neutral-800 font-mono text-xs text-neutral-900 dark:text-neutral-200">createIcon</code> helper:
         </p>
 
-        <CodeBlock>
-          <CodeBlockHeader>
-            <CodeBlockTitle>CustomBrandIcon.tsx</CodeBlockTitle>
-            <CodeBlockActions>
-              <CodeBlockCopyButton value={createIconCode} />
-            </CodeBlockActions>
-          </CodeBlockHeader>
-          <CodeBlockContent>
-            {createIconCode}
-          </CodeBlockContent>
-          <CodeBlockFooter>
-            <span>SVG Factory</span>
-            <span>createIcon API</span>
-          </CodeBlockFooter>
-        </CodeBlock>
+        <HighlightedCodeBlock
+          code={createIconCode}
+          language="tsx"
+          filename="src/components/CustomBrandIcon.tsx"
+          icon={<Layers size={14} />}
+          lineNumbers={true}
+          highlightLine={2}
+          footerLeft={<span>SVG Factory</span>}
+          footerRight={<span>createIcon API</span>}
+        />
       </section>
 
       {/* 7. Tree-Shaking Architecture */}

@@ -53,11 +53,10 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
             <button
               key={link.id}
               onClick={() => selectTab(link.id)}
-              className={`text-xs font-medium transition-colors cursor-pointer ${
-                activeTab === link.id
+              className={`text-xs font-medium transition-colors cursor-pointer ${activeTab === link.id
                   ? 'text-neutral-900 dark:text-neutral-100 font-semibold'
                   : 'text-neutral-500 dark:text-neutral-400 hover:text-neutral-900 dark:hover:text-neutral-100'
-              }`}
+                }`}
             >
               {link.label}
             </button>
@@ -89,11 +88,6 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
             {theme === 'dark' ? <Sun size={14} strokeWidth={1.75} /> : <Moon size={14} strokeWidth={1.75} />}
           </button>
 
-          {/* User Profile Circle Pill */}
-          <div className="w-8 h-8 rounded-full bg-neutral-900 dark:bg-white text-white dark:text-neutral-900 flex items-center justify-center shadow-xs">
-            <User size={14} strokeWidth={2} />
-          </div>
-
           {/* Mobile Menu Hamburger (Visible on small screens) */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -115,11 +109,10 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
                 selectTab(link.id);
                 setMobileMenuOpen(false);
               }}
-              className={`block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${
-                activeTab === link.id
+              className={`block w-full text-left px-3 py-2 rounded-lg text-sm transition-colors ${activeTab === link.id
                   ? 'bg-neutral-100 dark:bg-neutral-900 text-neutral-900 dark:text-neutral-100 font-semibold'
                   : 'text-neutral-600 dark:text-neutral-400 hover:bg-neutral-50 dark:hover:bg-neutral-900/50'
-              }`}
+                }`}
             >
               {link.label}
             </button>

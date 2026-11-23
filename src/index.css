@@ -62,3 +62,32 @@
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
 }
+
+/* Shadcn CodeBlock Dual-Theme (Shiki tokens) & Line Numbers */
+[data-slot="code-block"] span[style*="--shiki-light"] {
+  color: var(--shiki-light);
+}
+.dark [data-slot="code-block"] span[style*="--shiki-dark"] {
+  color: var(--shiki-dark) !important;
+}
+
+pre[data-numbered] {
+  counter-reset: line var(--start-line, 0);
+}
+pre[data-numbered] [data-slot="code-block-line"] {
+  display: grid;
+  grid-template-columns: 2.25rem 1fr;
+  column-gap: 0.75rem;
+  counter-increment: line;
+}
+pre[data-numbered] [data-slot="code-block-line"]::before {
+  content: counter(line);
+  text-align: right;
+  color: #94a3b8;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+.dark pre[data-numbered] [data-slot="code-block-line"]::before {
+  color: #64748b;
+}

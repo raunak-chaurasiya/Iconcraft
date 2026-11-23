@@ -1,138 +1,132 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Copy, Check, ArrowRight, LayoutGrid, Terminal } from 'lucide-react';
+import { Copy, Check, ArrowDown } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
-import * as LucideIcons from 'lucide-react';
 
 export const HeroSection: React.FC = () => {
-  const { setShowStudioView } = useStudioStore();
-  const [activePm, setActivePm] = useState<'npm' | 'pnpm' | 'yarn' | 'bun'>('npm');
+  const { setActiveTab } = useStudioStore();
   const [copied, setCopied] = useState(false);
-
-  const installCommands = {
-    npm: 'npm i iconcraft-icons',
-    pnpm: 'pnpm add iconcraft-icons',
-    yarn: 'yarn add iconcraft-icons',
-    bun: 'bun add iconcraft-icons',
-  };
-
-  const currentCmd = installCommands[activePm];
+  const installCmd = 'npm i iconcraft-icons';
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(currentCmd);
+      await navigator.clipboard.writeText(installCmd);
       setCopied(true);
-      setTimeout(() => setCopied(false), 1400);
+      setTimeout(() => setCopied(false), 1500);
     } catch (e) {
       console.error(e);
     }
   };
 
-  const showcaseIcons = [
-    'Layers', 'Sparkles', 'Code2', 'Cpu', 'Boxes', 'Flame',
-    'ShieldCheck', 'Zap', 'Compass', 'Palette', 'Terminal', 'Wand2'
-  ];
+  const scrollToCatalog = () => {
+    const el = document.getElementById('icon-catalog-section');
+    el?.scrollIntoView({ behavior: 'smooth' });
+  };
 
   return (
-    <section className="relative pt-20 sm:pt-24 pb-16 px-4 sm:px-6 max-w-5xl mx-auto flex flex-col items-center text-center">
-      {/* 1. News indicator */}
-      <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] text-xs font-mono text-[#85858b] light:text-[#737373] mb-8">
-        <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />
-        <span className="text-[#ededed] light:text-[#171717]">iconcraft-icons v1.0.3</span>
-        <span>•</span>
-        <span className="tabular-nums">2,089 icons</span>
+    <section className="pt-16 pb-12 sm:pt-20 sm:pb-16 px-4 sm:px-6 max-w-4xl mx-auto flex flex-col items-center text-center">
+      {/* 1. Top Version & License Badge */}
+      <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/70 dark:border-neutral-800 text-[11px] font-mono text-neutral-600 dark:text-neutral-400 mb-6 shadow-2xs">
+        <span className="w-1.5 h-1.5 rounded-full bg-neutral-400 dark:bg-neutral-500" />
+        <span className="font-semibold text-neutral-900 dark:text-neutral-200">v1.4.0</span>
+        <span className="text-neutral-300 dark:text-neutral-700">•</span>
+        <span className="font-medium tracking-wide">FREE</span>
+        <span className="text-neutral-300 dark:text-neutral-700">•</span>
+        <span className="font-medium tracking-wide">MIT</span>
       </div>
 
-      {/* 2. Headline - Solid primary text, exact copy */}
-      <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight text-[#ededed] light:text-[#171717] max-w-3xl leading-[1.08]">
-        Vector icon suite and studio for React
+      {/* 2. Main Title */}
+      <h1 className="text-4xl sm:text-6xl font-bold tracking-tight text-neutral-900 dark:text-white max-w-2xl leading-[1.08]">
+        Say hello to your new crafted icon library
       </h1>
 
-      <p className="mt-4 text-base sm:text-lg text-[#a1a1a6] light:text-[#525252] max-w-xl leading-relaxed">
-        Over 2,000 stroke-based SVG icons on a 24×24 grid. Zero runtime overhead, 
-        tree-shakeable exports, and a live vector normalizer.
+      {/* 3. Subtitle */}
+      <p className="mt-5 text-sm sm:text-base text-neutral-500 dark:text-neutral-400 max-w-xl leading-relaxed">
+        A high-performance collection of clean, scalable SVG icons designed for modern developers and designers. Available in React, Vue, Svelte, and Tailwind CSS.
       </p>
 
-      {/* 3. Package Terminal - Clean Graphite */}
-      <div className="mt-8 w-full max-w-md bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] rounded-xl overflow-hidden shadow-xs">
-        {/* Terminal Header */}
-        <div className="flex items-center justify-between px-3 h-8 border-b border-white/[0.06] light:border-black/[0.06] bg-[#141415] light:bg-[#f4f4f5]">
-          <div className="flex items-center gap-1.5 text-xs text-[#85858b] light:text-[#737373]">
-            <Terminal size={12} strokeWidth={1.5} />
-            <span className="font-mono text-[11px]">Install</span>
-          </div>
+      {/* 4. Desktop Action Group (Buttons + Code Snippet in line) */}
+      <div className="mt-8 hidden sm:flex items-center justify-center gap-3 w-full">
+        <button
+          onClick={scrollToCatalog}
+          className="h-11 px-6 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold text-xs tracking-tight hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors flex items-center gap-2 cursor-pointer shadow-sm"
+        >
+          <span>Explore 2,000+ Icons</span>
+          <ArrowDown size={14} strokeWidth={2} />
+        </button>
 
-          <div className="flex items-center gap-1">
-            {(['npm', 'pnpm', 'yarn', 'bun'] as const).map((pm) => (
-              <button
-                key={pm}
-                onClick={() => setActivePm(pm)}
-                className={`px-2 py-0.5 rounded text-[10px] font-mono transition-colors cursor-pointer ${
-                  activePm === pm
-                    ? 'bg-[#232325] light:bg-[#ffffff] text-[#ededed] light:text-[#171717] border border-white/[0.08] light:border-black/[0.08]'
-                    : 'text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717]'
-                }`}
-              >
-                {pm}
-              </button>
-            ))}
-          </div>
-        </div>
+        <button
+          onClick={() => setActiveTab('docs')}
+          className="h-11 px-6 rounded-full bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200/80 dark:hover:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium text-xs transition-colors cursor-pointer"
+        >
+          Docs
+        </button>
 
-        {/* Command Display */}
-        <div className="flex items-center justify-between px-3.5 py-2.5 font-mono text-xs sm:text-sm text-[#ededed] light:text-[#171717]">
-          <div className="flex items-center gap-2 overflow-x-auto">
-            <span className="text-[#85858b] light:text-[#737373] select-none">$</span>
-            <span>{currentCmd}</span>
-          </div>
-
+        {/* Code Snippet Box */}
+        <div className="flex items-center gap-2 h-11 px-4 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-xs font-mono text-neutral-700 dark:text-neutral-300 shadow-2xs">
+          <span className="text-neutral-400 select-none">$</span>
+          <span>npm i iconcraft-icons</span>
           <button
             onClick={handleCopy}
-            className="ml-3 p-1.5 rounded-lg bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.08] light:border-black/[0.08] text-[#a1a1a6] light:text-[#525252] hover:text-[#ededed] light:hover:text-[#171717] transition-colors cursor-pointer shrink-0"
+            className="ml-2 flex items-center gap-1 text-[11px] font-sans font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
             title="Copy command"
-            aria-label="Copy install command"
           >
-            {copied ? <Check size={13} className="text-emerald-500" strokeWidth={2} /> : <Copy size={13} strokeWidth={1.5} />}
+            {copied ? (
+              <>
+                <Check size={12} className="text-emerald-500" />
+                <span className="text-emerald-600 dark:text-emerald-400 font-semibold">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy size={12} strokeWidth={1.75} />
+                <span>Copy</span>
+              </>
+            )}
           </button>
         </div>
       </div>
 
-      {/* 4. Actions: Primary & Secondary */}
-      <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+      {/* 4. Mobile Action Group (Code on top, then stacked buttons) */}
+      <div className="mt-7 flex sm:hidden flex-col gap-3 w-full max-w-sm">
+        {/* Code Box on Mobile */}
+        <div className="flex items-center justify-between h-11 px-4 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-xs font-mono text-neutral-700 dark:text-neutral-300">
+          <div className="flex items-center gap-2">
+            <span className="text-neutral-400 select-none">$</span>
+            <span className="truncate">npm i iconcraft-icons</span>
+          </div>
+          <button
+            onClick={handleCopy}
+            className="flex items-center gap-1 text-[11px] font-sans font-medium text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors cursor-pointer shrink-0 ml-2"
+          >
+            {copied ? (
+              <>
+                <Check size={12} className="text-emerald-500" />
+                <span className="text-emerald-600 dark:text-emerald-400">Copied</span>
+              </>
+            ) : (
+              <>
+                <Copy size={12} strokeWidth={1.75} />
+                <span>Copy</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {/* Explore Button on Mobile */}
         <button
-          onClick={() => {
-            const el = document.getElementById('icon-explorer');
-            el?.scrollIntoView({ behavior: 'smooth' });
-          }}
-          className="h-10 px-5 rounded-lg bg-[#ededed] light:bg-[#171717] text-[#141415] light:text-[#fafafa] font-medium text-xs sm:text-sm hover:bg-white light:hover:bg-black transition-colors flex items-center gap-2 cursor-pointer"
+          onClick={scrollToCatalog}
+          className="w-full h-12 rounded-full bg-black dark:bg-white text-white dark:text-black font-semibold text-xs tracking-tight hover:bg-neutral-800 dark:hover:bg-neutral-100 transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-sm"
         >
-          <span>Explore 2,089 icons</span>
-          <ArrowRight size={13} strokeWidth={1.5} />
+          <span>Explore 2,000+ Icons</span>
+          <ArrowDown size={14} strokeWidth={2} />
         </button>
 
+        {/* Docs Button on Mobile */}
         <button
-          onClick={() => setShowStudioView(true)}
-          className="h-10 px-5 rounded-lg bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.08] light:border-black/[0.08] text-[#ededed] light:text-[#171717] font-medium text-xs sm:text-sm transition-colors flex items-center gap-2 cursor-pointer"
+          onClick={() => setActiveTab('docs')}
+          className="w-full h-11 rounded-full bg-neutral-100 dark:bg-neutral-900 hover:bg-neutral-200/80 dark:hover:bg-neutral-800 border border-neutral-200/80 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 font-medium text-xs transition-colors cursor-pointer"
         >
-          <LayoutGrid size={13} strokeWidth={1.5} />
-          <span>Workbench mode</span>
+          Docs
         </button>
-      </div>
-
-      {/* 5. Product Preview Grid - Real vector geometry */}
-      <div className="mt-12 flex flex-wrap items-center justify-center gap-2.5 p-3 rounded-xl bg-[#19191b]/50 light:bg-[#ffffff]/80 border border-white/[0.08] light:border-black/[0.08] max-w-xl">
-        {showcaseIcons.map((name) => {
-          const Comp = (LucideIcons[name] as React.ElementType) || LucideIcons.Smile;
-          return (
-            <div
-              key={name}
-              className="w-9 h-9 flex items-center justify-center rounded-lg bg-[#141415] light:bg-[#f4f4f5] border border-white/[0.06] light:border-black/[0.06] text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717] transition-colors"
-              title={name}
-            >
-              <Comp size={16} strokeWidth={1.5} />
-            </div>
-          );
-        })}
       </div>
     </section>
   );

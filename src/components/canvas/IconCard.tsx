@@ -3,7 +3,7 @@ import type { IconItem } from '../../types';
 import { useStudioStore } from '../../store/useStudioStore';
 import { generateExportCode } from '../../engine/codegen';
 import * as LucideIcons from 'lucide-react';
-import { Check, Copy, Plus, Maximize2 } from 'lucide-react';
+import { Check, Copy, Plus } from 'lucide-react';
 
 interface IconCardProps {
   icon: IconItem;
@@ -22,25 +22,20 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
   } = useStudioStore();
   const [copied, setCopied] = useState(false);
 
-  // Dynamic Lucide component resolution
   const IconComponent =
     (LucideIcons[icon.componentName] as React.ElementType) || LucideIcons.HelpCircle;
 
   const isSelected = selectedIcon?.id === icon.id;
   const isInTray = trayIcons.some((i) => i.id === icon.id);
 
-  const handleClick = (e: React.MouseEvent) => {
+  const handleClick = async (e: React.MouseEvent) => {
     if (e.shiftKey) {
       e.preventDefault();
       toggleTrayIcon(icon);
       return;
     }
-    setInspectedIcon(icon);
-    setSelectedIcon(icon);
-  };
 
-  const handleQuickCopy = async (e: React.MouseEvent) => {
-    e.stopPropagation();
+    // Quick copy SVG / JSX code
     const code = generateExportCode(icon, settings);
     try {
       await navigator.clipboard.writeText(code);
@@ -48,8 +43,17 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
       showToast(`Copied ${icon.componentName}`, code);
       setTimeout(() => setCopied(false), 1400);
     } catch (err) {
-      console.error('Failed to copy', err);
+      console.error(err);
     }
+
+    // Also select for preview/detail
+    setSelectedIcon(icon);
+  };
+
+  const handleInspect = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setInspectedIcon(icon);
+    setSelectedIcon(icon);
   };
 
   const handleTrayToggle = (e: React.MouseEvent) => {
@@ -60,75 +64,55 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
   return (
     <div
       onClick={handleClick}
-      className={`group relative flex flex-col items-center justify-center p-4 rounded-xl border transition-colors duration-150 cursor-pointer select-none aspect-square ${
+      onDoubleClick={handleInspect}
+      className={`group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl sm:rounded-3xl border transition-all duration-150 cursor-pointer select-none aspect-square shadow-2xs ${
         copied
-          ? 'bg-emerald-500/10 border-emerald-500/50'
+          ? 'bg-emerald-500/10 border-emerald-500/50 ring-2 ring-emerald-500/20'
           : isInTray
-          ? 'bg-[#232325] light:bg-[#f4f4f5] border-emerald-500/50'
+          ? 'bg-neutral-100 dark:bg-neutral-800 border-neutral-400 dark:border-neutral-600'
           : isSelected
-          ? 'bg-[#232325] light:bg-[#f4f4f5] border-white/20 light:border-black/20'
-          : 'bg-[#19191b] light:bg-[#ffffff] border-white/[0.08] light:border-black/[0.08] hover:bg-[#232325] light:hover:bg-[#f4f4f5] hover:border-white/[0.16] light:hover:border-black/[0.16]'
+          ? 'bg-neutral-50 dark:bg-neutral-900 border-black dark:border-white ring-1 ring-black/10 dark:ring-white/10'
+          : 'bg-white dark:bg-neutral-900 border-neutral-200/80 dark:border-neutral-800 hover:border-neutral-400 dark:hover:border-neutral-600 hover:shadow-xs'
       }`}
     >
-      {/* Top Left: Tray toggle */}
+      {/* Top Left: Tray toggle button */}
       <button
         onClick={handleTrayToggle}
-        title={isInTray ? 'Remove from tray' : 'Add to tray'}
-        className={`absolute top-2 left-2 w-6 h-6 rounded flex items-center justify-center transition-colors cursor-pointer ${
+        title={isInTray ? 'Remove from tray' : 'Add to batch tray'}
+        className={`absolute top-2 left-2 w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${
           isInTray
-            ? 'bg-emerald-500 text-[#0f0f10] opacity-100'
-            : 'bg-[#232325] light:bg-[#f4f4f5] text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717] opacity-0 group-hover:opacity-100'
+            ? 'bg-black dark:bg-white text-white dark:text-black opacity-100'
+            : 'bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-black dark:hover:text-white opacity-0 group-hover:opacity-100'
         }`}
       >
-        {isInTray ? <Check size={12} strokeWidth={2.5} /> : <Plus size={12} strokeWidth={2} />}
+        {isInTray ? <Check size={10} strokeWidth={2.5} /> : <Plus size={10} strokeWidth={2} />}
       </button>
 
-      {/* Top Right: Actions on hover */}
-      <div className="absolute top-2 right-2 flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-        <button
-          onClick={handleQuickCopy}
-          title="Copy code"
-          className="w-6 h-6 flex items-center justify-center rounded bg-[#232325] light:bg-[#f4f4f5] text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717] border border-white/[0.06] light:border-black/[0.06] transition-colors cursor-pointer"
-        >
-          <Copy size={11} strokeWidth={1.5} />
-        </button>
-        <button
-          onClick={(e) => {
-            e.stopPropagation();
-            setInspectedIcon(icon);
-          }}
-          title="Inspect"
-          className="w-6 h-6 flex items-center justify-center rounded bg-[#232325] light:bg-[#f4f4f5] text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717] border border-white/[0.06] light:border-black/[0.06] transition-colors cursor-pointer"
-        >
-          <Maximize2 size={11} strokeWidth={1.5} />
-        </button>
-      </div>
+      {/* Top Right: Inspect details button */}
+      <button
+        onClick={handleInspect}
+        title="Inspect and copy formats"
+        className="absolute top-2 right-2 w-5 h-5 rounded-full bg-neutral-100 dark:bg-neutral-800 text-neutral-500 hover:text-black dark:hover:text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+      >
+        <Copy size={9} strokeWidth={2} />
+      </button>
 
-      {/* Custom badge */}
-      {icon.isCustom && !isInTray && (
-        <div className="absolute bottom-2 left-2">
-          <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-[#232325] light:bg-[#f4f4f5] text-[#85858b] light:text-[#737373] border border-white/[0.06] light:border-black/[0.06]">
-            Custom
-          </span>
-        </div>
-      )}
-
-      {/* Vector Icon */}
+      {/* Vector Icon Display */}
       <div
-        className="flex items-center justify-center"
+        className="flex items-center justify-center transition-transform group-hover:scale-105"
         style={{
-          width: `${Math.max(settings.size, 32)}px`,
-          height: `${Math.max(settings.size, 32)}px`,
+          width: `${Math.max(settings.size, 28)}px`,
+          height: `${Math.max(settings.size, 28)}px`,
           color:
             settings.color === 'currentColor'
               ? theme === 'dark'
-                ? '#ededed'
-                : '#171717'
+                ? '#ffffff'
+                : '#000000'
               : settings.color,
         }}
       >
         {copied ? (
-          <Check size={24} className="text-emerald-500" strokeWidth={2} />
+          <Check size={22} className="text-emerald-500" strokeWidth={2.5} />
         ) : icon.isCustom && icon.rawSvg ? (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -152,12 +136,12 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
         )}
       </div>
 
-      {/* Label */}
+      {/* Label under icon */}
       <span
-        className={`mt-3 text-[11px] font-mono tracking-tight text-center truncate max-w-full px-1 transition-colors ${
+        className={`mt-2 text-[10px] font-mono tracking-tight text-center truncate max-w-full px-1 transition-colors ${
           copied
-            ? 'text-emerald-500 font-medium'
-            : 'text-[#85858b] light:text-[#737373] group-hover:text-[#ededed] light:group-hover:text-[#171717]'
+            ? 'text-emerald-600 dark:text-emerald-400 font-semibold'
+            : 'text-neutral-500 dark:text-neutral-400 group-hover:text-neutral-900 dark:group-hover:text-neutral-100'
         }`}
       >
         {copied ? 'Copied' : icon.name}

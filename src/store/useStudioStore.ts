@@ -54,7 +54,7 @@ const DEFAULT_SETTINGS: CustomizerSettings = {
 export const useStudioStore = create<StudioState>()(
   persist(
     (set) => ({
-      theme: 'dark',
+      theme: 'light',
       activeTab: 'icons',
       searchQuery: '',
       activeCategory: 'all',

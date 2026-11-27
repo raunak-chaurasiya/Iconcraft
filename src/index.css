@@ -1,45 +1,77 @@
 @import "tailwindcss";
 
+@theme {
+  --font-sans: 'InterVariable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
 @custom-variant light (&:where(.light, .light *));
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
   :root {
-    /* Clean Light Mode Ramp */
-    --surface-deep: #f4f4f5;
-    --surface-page: #fafafa;
-    --surface-card: #ffffff;
-    --surface-raised: #f4f4f5;
-    --border-hairline: rgba(23, 23, 23, 0.08);
-    --text-primary: #171717;
-    --text-secondary: #525252;
-    --text-muted: #737373;
-    --accent: #059669;
+    /* Monochrome Light Theme (#F5F5F5 + #000000) */
+    --surface-deep: #F5F5F5;
+    --surface-page: #F5F5F5;
+    --surface-card: #F5F5F5;
+    --surface-raised: rgba(0, 0, 0, 0.05);
+    --border-hairline: rgba(0, 0, 0, 0.12);
+    --text-primary: #000000;
+    --text-secondary: rgba(0, 0, 0, 0.65);
+    --text-muted: rgba(0, 0, 0, 0.48);
+    --accent: #000000;
     --icon-stroke: 2px;
     --icon-size: 24px;
     --icon-color: currentColor;
   }
 
   .dark {
-    /* Unslop Dark Ramp */
-    --surface-deep: #0a0a0b;
-    --surface-page: #0f0f10;
-    --surface-card: #141415;
-    --surface-raised: #1f1f22;
-    --border-hairline: rgba(255, 255, 255, 0.08);
-    --text-primary: #ededed;
-    --text-secondary: #a1a1a6;
-    --text-muted: #71717a;
-    --accent: #10b981;
+    /* Monochrome Dark Theme (#000000 + #F5F5F5) */
+    --surface-deep: #000000;
+    --surface-page: #000000;
+    --surface-card: #000000;
+    --surface-raised: rgba(245, 245, 245, 0.06);
+    --border-hairline: rgba(245, 245, 245, 0.14);
+    --text-primary: #F5F5F5;
+    --text-secondary: rgba(245, 245, 245, 0.68);
+    --text-muted: rgba(245, 245, 245, 0.48);
+    --accent: #F5F5F5;
   }
 
   body {
     background-color: var(--surface-page);
     color: var(--text-primary);
-    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    font-family: 'InterVariable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-weight: 400;
+    font-synthesis-weight: none;
     overflow-x: hidden;
     transition: background-color 0.15s ease, color 0.15s ease;
   }
+
+  strong,
+  b,
+  th {
+    font-weight: 500;
+  }
+}
+
+html.smooth-cursor-active,
+html.smooth-cursor-active * {
+  cursor: none !important;
+}
+
+html.smooth-cursor-active :is(
+  input:not([type]),
+  input[type='text'],
+  input[type='search'],
+  input[type='email'],
+  input[type='url'],
+  input[type='tel'],
+  input[type='password'],
+  input[type='number'],
+  textarea,
+  [contenteditable='true']
+) {
+  cursor: text !important;
 }
 
 /* Tabular figures for numbers */
@@ -83,13 +115,12 @@ pre[data-numbered] [data-slot="code-block-line"] {
 pre[data-numbered] [data-slot="code-block-line"]::before {
   content: counter(line);
   text-align: right;
-  color: #94a3b8;
+  color: rgba(0, 0, 0, 0.4);
   user-select: none;
   font-variant-numeric: tabular-nums;
-  opacity: 0.75;
 }
 .dark pre[data-numbered] [data-slot="code-block-line"]::before {
-  color: #64748b;
+  color: rgba(245, 245, 245, 0.4);
 }
 
 /* ══ Eye tracker (from Bencho, MIT licensed) ═══════════════════════════════════════════
@@ -97,12 +128,12 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
    Size knob allows, so the wall never rescales it. */
 .eyt {
   /* Bencho design tokens mapped locally to Iconcraft's system */
-  --bg: var(--surface-page, #fafafa);
-  --card: var(--surface-card, #ffffff);
-  --ink: var(--text-primary, #171717);
-  --font-ui: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
-  --fill-slab: var(--text-primary, #171717);
-  --fill-on: var(--surface-card, #ffffff);
+  --bg: var(--surface-page, #F5F5F5);
+  --card: var(--surface-card, #F5F5F5);
+  --ink: var(--text-primary, #000000);
+  --font-ui: 'InterVariable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --fill-slab: var(--text-primary, #000000);
+  --fill-on: var(--surface-page, #F5F5F5);
 
   width: 200px;
   height: 200px;
@@ -113,11 +144,11 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
 
 .dark .eyt,
 [data-theme="dark"] .eyt {
-  --bg: var(--surface-page, #0f0f10);
-  --card: var(--surface-card, #141415);
-  --ink: var(--text-primary, #ededed);
-  --fill-slab: #27272a;
-  --fill-on: #ffffff;
+  --bg: var(--surface-page, #000000);
+  --card: var(--surface-card, #000000);
+  --ink: var(--text-primary, #F5F5F5);
+  --fill-slab: #F5F5F5;
+  --fill-on: #000000;
 }
 
 .eyt-ball {
@@ -129,9 +160,9 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
 /* the ball is the Fill's own slab and the eyes its ink: white
    with dark eyes on a light fill, near-black with light eyes on
    a dark one */
-.eyt-body { fill: var(--fill-slab, #ffffff); }
+.eyt-body { fill: var(--fill-slab, #000000); }
 
-.eyt-eye { fill: var(--fill-on, #0b0b0d); }
+.eyt-eye { fill: var(--fill-on, #F5F5F5); }
 
 /* a press on the toy opens a little chat bubble off its lower right: the
    pet's bubble, its square corner pointing back at the face */
@@ -154,9 +185,9 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
   min-height: 34px;
   padding: 0 16px;
   border-radius: 6px 14px 14px 14px;
-  background: var(--tint, #3b5bff);
+  background: var(--text-primary, #000000);
   box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, 0.1);
-  color: #ffffff;
+  color: var(--surface-page, #F5F5F5);
   font-family: var(--font-ui);
   font-size: 13px;
   font-weight: 400;
@@ -189,16 +220,16 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
 /* the circle and pill in dark mode match the hexagon: a lifted
    dark body with the eyes kept white */
 [data-theme="dark"] .logo-test .eyt-body,
-.dark .logo-test .eyt-body { fill: #2b2c30; /* the hexagon's body; site chrome, not a block: keep off the system snap */ }
+.dark .logo-test .eyt-body { fill: #F5F5F5; }
 
 [data-theme="dark"] .logo-test .eyt-eye,
-.dark .logo-test .eyt-eye { fill: #fbfbfa; }
+.dark .logo-test .eyt-eye { fill: #000000; }
 
 .bench-lock-face .eyt { position: relative; width: 96px; height: 96px; }
 
 .bench-lock-face .eyt-body { fill: transparent; }
 
-.bench-lock-face .eyt-eye { fill: #fff; }
+.bench-lock-face .eyt-eye { fill: #F5F5F5; }
 
 @keyframes pet-caret {
   50% { opacity: 0; }

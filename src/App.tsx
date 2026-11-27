@@ -14,6 +14,7 @@ import { IconDetailModal } from './components/modal/IconDetailModal';
 import { HeroSection } from './components/landing/HeroSection';
 import { StatsCards } from './components/landing/StatsCards';
 import { IconCatalogSection } from './components/landing/IconCatalogSection';
+import { FeatureBento } from './components/landing/FeatureBento';
 import { QuickIntegration } from './components/landing/QuickIntegration';
 import { DocsPage } from './components/pages/DocsPage';
 import { FaqPage } from './components/pages/FaqPage';
@@ -38,7 +39,7 @@ export const App: React.FC = () => {
   // Sync React Router pathname with store activeTab
   useEffect(() => {
     const path = location.pathname.replace(/^\//, '').toLowerCase();
-    if (path === 'docs' && activeTab !== 'docs') setActiveTab('docs');
+    if ((path === 'docs' || path.startsWith('docs/')) && activeTab !== 'docs') setActiveTab('docs');
     else if (path === 'releases' && activeTab !== 'releases') setActiveTab('releases');
     else if (path === 'faq' && activeTab !== 'faq') setActiveTab('faq');
     else if (path === 'contribute' && activeTab !== 'contribute') setActiveTab('contribute');
@@ -71,8 +72,8 @@ export const App: React.FC = () => {
     <div
       className={`min-h-screen flex flex-col font-sans transition-colors duration-150 ${
         theme === 'light'
-          ? 'light bg-[#fafafb] text-neutral-900'
-          : 'dark bg-neutral-950 text-neutral-100'
+          ? 'light bg-[#F5F5F5] text-[#000000]'
+          : 'dark bg-[#000000] text-[#F5F5F5]'
       }`}
       style={
         {
@@ -82,6 +83,7 @@ export const App: React.FC = () => {
         } as React.CSSProperties
       }
     >
+
       {/* 1. Header */}
       <Header onTabChange={handleTabChange} />
 
@@ -95,13 +97,13 @@ export const App: React.FC = () => {
                 <LeftSidebar />
                 <div className="flex-1 overflow-y-auto p-6 pb-28">
                   <div className="max-w-6xl mx-auto space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-neutral-200 dark:border-neutral-800">
-                      <span className="text-xs font-mono text-neutral-500">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#000000]/10 dark:border-[#F5F5F5]/15">
+                      <span className="text-xs font-mono text-[#000000]/60 dark:text-[#F5F5F5]/60">
                         Workbench Mode
                       </span>
                       <button
                         onClick={() => setShowStudioView(false)}
-                        className="text-xs text-black dark:text-white font-medium hover:underline cursor-pointer"
+                        className="text-xs text-[#000000] dark:text-[#F5F5F5] font-medium hover:underline cursor-pointer"
                       >
                         ← Back to Landing Page
                       </button>
@@ -123,6 +125,9 @@ export const App: React.FC = () => {
 
                 {/* Icon Catalog Section */}
                 <IconCatalogSection />
+
+                {/* Interactive Feature Bento Grid */}
+                <FeatureBento />
 
                 {/* Quick Integration Terminal with shadcn CodeBlock */}
                 <QuickIntegration />

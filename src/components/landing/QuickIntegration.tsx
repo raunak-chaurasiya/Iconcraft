@@ -63,24 +63,24 @@ export default function Button() {
       {/* Header & Framework Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl sm:text-2xl font-bold tracking-tight text-neutral-900 dark:text-white">
+          <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
             Quick Integration
           </h2>
-          <p className="mt-1 text-xs text-neutral-500 dark:text-neutral-400">
+          <p className="mt-1 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
             Drop into your stack with zero configuration
           </p>
         </div>
 
         {/* Framework Tabs */}
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-neutral-100 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 self-start sm:self-auto">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14 self-start sm:self-auto">
           {(['React', 'Script', 'Tailwind', 'SVG'] as const).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`h-7 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                 activeTab === tab
-                  ? 'bg-black dark:bg-white text-white dark:text-black shadow-xs font-semibold'
-                  : 'text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white'
+                  ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] shadow-xs'
+                  : 'text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
               }`}
             >
               {tab}
@@ -99,12 +99,12 @@ export default function Button() {
         lineNumbers={true}
         highlightLine={current.highlightLine}
         footerLeft={
-          <span className="font-mono text-xs text-neutral-600 dark:text-neutral-400">
+          <span className="font-mono text-xs text-[#000000]/65 dark:text-[#F5F5F5]/65">
             {activeTab} Component
           </span>
         }
         footerRight={
-          <span className="font-mono text-[11px] text-neutral-500 dark:text-neutral-500">
+          <span className="font-mono text-[11px] text-[#000000]/50 dark:text-[#F5F5F5]/50">
             100% Tree-Shakeable
           </span>
         }

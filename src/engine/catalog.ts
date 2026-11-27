@@ -163,6 +163,19 @@ function inferCategory(name: string): string {
   return 'general';
 }
 
+type LucideNode = [string, Record<string, string | number>];
+
+// shortcut: reads Lucide forwardRef icon node array at runtime; relies on lucide-react v1 internal render output
+export function getLucideIconNodes(componentName: string): LucideNode[] {
+  const IconComp = icons[componentName as keyof typeof icons] as unknown as {
+    render?: (props: Record<string, unknown>, ref: unknown) => {
+      props?: { icon?: { node?: LucideNode[] } };
+    };
+  };
+  if (!IconComp?.render) return [];
+  return IconComp.render({}, null)?.props?.icon?.node ?? [];
+}
+
 // Automatically transform all 2,089+ Lucide icons into our catalog structure
 export const ALL_LUCIDE_ICONS: IconItem[] = Object.keys(icons).map((componentName) => {
   const formatted = formatName(componentName);

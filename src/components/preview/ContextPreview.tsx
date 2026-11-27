@@ -52,14 +52,14 @@ export const ContextPreview: React.FC = () => {
   return (
     <div className="space-y-5 select-none">
       {/* Active Icon Header */}
-      <div className="flex items-center justify-between p-3 rounded-xl bg-zinc-900/80 border border-zinc-800">
+      <div className="flex items-center justify-between p-3 rounded-xl bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+          <div className="w-10 h-10 rounded-lg bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] border border-[#000000]/15 dark:border-[#F5F5F5]/15 flex items-center justify-center text-[#000000] dark:text-[#F5F5F5]">
             {renderIcon(22)}
           </div>
           <div>
-            <h4 className="text-xs font-bold text-zinc-100">{currentIcon.name}</h4>
-            <span className="text-[10px] font-mono text-zinc-500">
+            <h4 className="text-xs font-medium text-[#000000] dark:text-[#F5F5F5]">{currentIcon.name}</h4>
+            <span className="text-[10px] font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55">
               &lt;{currentIcon.componentName} /&gt;
             </span>
           </div>
@@ -67,7 +67,7 @@ export const ContextPreview: React.FC = () => {
 
         <button
           onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs font-medium transition-colors cursor-pointer"
+          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#000000] dark:bg-[#F5F5F5] hover:opacity-85 text-[#F5F5F5] dark:text-[#000000] text-xs font-medium transition-opacity cursor-pointer"
           title="Copy component code"
         >
           <Copy size={12} />
@@ -77,26 +77,24 @@ export const ContextPreview: React.FC = () => {
 
       {/* Surface Theme Toggle (Dark vs Light) */}
       <div className="flex items-center justify-between">
-        <span className="text-xs font-semibold text-zinc-400">Surface Theme</span>
-        <div className="flex items-center bg-zinc-900 border border-zinc-800 rounded-lg p-0.5 text-xs">
+        <span className="text-xs font-medium text-[#000000]/65 dark:text-[#F5F5F5]/65">Surface Theme</span>
+        <div className="flex items-center bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14 rounded-lg p-0.5 text-xs">
           <button
             onClick={() => setPreviewTheme('dark')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all ${
-              previewTheme === 'dark'
-                ? 'bg-zinc-800 text-zinc-100 font-medium'
-                : 'text-zinc-500 hover:text-zinc-300'
-            }`}
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewTheme === 'dark'
+              ? 'bg-[#000000] text-[#F5F5F5] font-medium'
+              : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+              }`}
           >
             <Moon size={12} />
             <span>Dark</span>
           </button>
           <button
             onClick={() => setPreviewTheme('light')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all ${
-              previewTheme === 'light'
-                ? 'bg-zinc-200 text-zinc-900 font-medium'
-                : 'text-zinc-500 hover:text-zinc-300'
-            }`}
+            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewTheme === 'light'
+              ? 'bg-[#F5F5F5] text-[#000000] border border-[#000000]/15 font-medium'
+              : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+              }`}
           >
             <Sun size={12} />
             <span>Light</span>
@@ -106,25 +104,23 @@ export const ContextPreview: React.FC = () => {
 
       {/* Real-World UI Mockup Container */}
       <div
-        className={`p-4 rounded-xl border transition-colors space-y-4 ${
-          previewTheme === 'dark'
-            ? 'bg-zinc-900/50 border-zinc-800 text-zinc-100'
-            : 'bg-zinc-100 border-zinc-300 text-zinc-900 shadow-inner'
-        }`}
+        className={`p-4 rounded-xl border transition-colors space-y-4 ${previewTheme === 'dark'
+          ? 'bg-[#000000] border-[#F5F5F5]/15 text-[#F5F5F5]'
+          : 'bg-[#F5F5F5] border-[#000000]/15 text-[#000000]'
+          }`}
       >
         {/* 1. Button Mockups */}
         <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-semibold">
+          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
             Buttons
           </div>
           <div className="flex flex-wrap gap-2">
             {/* Primary Action Button */}
             <button
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-semibold shadow-sm transition-all cursor-pointer ${
-                previewTheme === 'dark'
-                  ? 'bg-emerald-500 text-zinc-950 hover:bg-emerald-400'
-                  : 'bg-emerald-600 text-white hover:bg-emerald-700'
-              }`}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-all cursor-pointer ${previewTheme === 'dark'
+                ? 'bg-[#F5F5F5] text-[#000000] hover:opacity-85'
+                : 'bg-[#000000] text-[#F5F5F5] hover:opacity-85'
+                }`}
             >
               {renderIcon(15)}
               <span>Primary Action</span>
@@ -132,11 +128,10 @@ export const ContextPreview: React.FC = () => {
 
             {/* Outline Button */}
             <button
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
-                previewTheme === 'dark'
-                  ? 'border-zinc-700 bg-zinc-800/80 text-zinc-200 hover:bg-zinc-800'
-                  : 'border-zinc-300 bg-white text-zinc-700 hover:bg-zinc-50'
-              }`}
+              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${previewTheme === 'dark'
+                ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06] text-[#F5F5F5] hover:bg-[#F5F5F5]/12'
+                : 'border-[#000000]/20 bg-[#000000]/[0.04] text-[#000000] hover:bg-[#000000]/[0.08]'
+                }`}
             >
               <span>Explore</span>
               {renderIcon(14)}
@@ -144,11 +139,10 @@ export const ContextPreview: React.FC = () => {
 
             {/* Icon-Only Button */}
             <button
-              className={`p-2 rounded-lg border transition-all cursor-pointer ${
-                previewTheme === 'dark'
-                  ? 'border-zinc-700 bg-zinc-800 text-zinc-300 hover:text-zinc-100'
-                  : 'border-zinc-300 bg-white text-zinc-700 hover:text-zinc-950'
-              }`}
+              className={`p-2 rounded-lg border transition-all cursor-pointer ${previewTheme === 'dark'
+                ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06] text-[#F5F5F5]'
+                : 'border-[#000000]/20 bg-[#000000]/[0.04] text-[#000000]'
+                }`}
             >
               {renderIcon(16)}
             </button>
@@ -157,38 +151,41 @@ export const ContextPreview: React.FC = () => {
 
         {/* 2. Input Field Mockup */}
         <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-semibold">
+          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
             Form Input Field
           </div>
           <div
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border text-xs ${
-              previewTheme === 'dark'
-                ? 'bg-zinc-950 border-zinc-700 text-zinc-300'
-                : 'bg-white border-zinc-300 text-zinc-800'
-            }`}
+            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border text-xs ${previewTheme === 'dark'
+              ? 'bg-[#000000] border-[#F5F5F5]/20 text-[#F5F5F5]'
+              : 'bg-[#F5F5F5] border-[#000000]/20 text-[#000000]'
+              }`}
           >
             <div className="opacity-60">{renderIcon(15)}</div>
-            <span className="opacity-40">Filter items or enter query...</span>
+            <span className="opacity-45">Filter items or enter query...</span>
           </div>
         </div>
 
         {/* 3. Navigation Sidebar Item */}
         <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-semibold">
+          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
             Sidebar Nav Item
           </div>
           <div
-            className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium ${
-              previewTheme === 'dark'
-                ? 'bg-zinc-800/90 text-zinc-100 border border-zinc-700/60'
-                : 'bg-zinc-200 text-zinc-950 border border-zinc-300'
-            }`}
+            className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium ${previewTheme === 'dark'
+              ? 'bg-[#F5F5F5]/[0.08] text-[#F5F5F5] border border-[#F5F5F5]/15'
+              : 'bg-[#000000]/[0.06] text-[#000000] border border-[#000000]/15'
+              }`}
           >
             <div className="flex items-center gap-2.5">
-              <div className="text-emerald-500">{renderIcon(16)}</div>
-              <span className="font-semibold">{currentIcon.name}</span>
+              <div>{renderIcon(16)}</div>
+              <span className="font-medium">{currentIcon.name}</span>
             </div>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">
+            <span
+              className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-medium ${previewTheme === 'dark'
+                ? 'bg-[#F5F5F5] text-[#000000]'
+                : 'bg-[#000000] text-[#F5F5F5]'
+                }`}
+            >
               Active
             </span>
           </div>
@@ -196,17 +193,16 @@ export const ContextPreview: React.FC = () => {
 
         {/* 4. Alert / Notification Card */}
         <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-semibold">
+          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
             Alert Badge
           </div>
           <div
-            className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs ${
-              previewTheme === 'dark'
-                ? 'bg-emerald-950/30 border-emerald-500/30 text-emerald-200'
-                : 'bg-emerald-50 border-emerald-200 text-emerald-900'
-            }`}
+            className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs ${previewTheme === 'dark'
+              ? 'bg-[#F5F5F5]/[0.05] border-[#F5F5F5]/20 text-[#F5F5F5]'
+              : 'bg-[#000000]/[0.04] border-[#000000]/20 text-[#000000]'
+              }`}
           >
-            <div className="text-emerald-500 shrink-0">{renderIcon(16)}</div>
+            <div className="shrink-0">{renderIcon(16)}</div>
             <span className="text-[11px] leading-tight">
               Action verified. Icon rendered smoothly with current stroke weight.
             </span>
@@ -215,31 +211,31 @@ export const ContextPreview: React.FC = () => {
       </div>
 
       {/* Size Scale Matrix */}
-      <div className="space-y-2 p-3.5 rounded-xl bg-zinc-900/60 border border-zinc-800">
-        <div className="flex items-center justify-between text-xs font-semibold text-zinc-400">
+      <div className="space-y-2 p-3.5 rounded-xl bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14">
+        <div className="flex items-center justify-between text-xs font-medium text-[#000000]/75 dark:text-[#F5F5F5]/75">
           <span>Optical Size Scale</span>
-          <span className="text-[10px] font-mono text-zinc-500">16px to 48px</span>
+          <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">16px to 48px</span>
         </div>
-        <div className="flex items-end justify-between pt-2 px-2 text-zinc-300">
+        <div className="flex items-end justify-between pt-2 px-2 text-[#000000] dark:text-[#F5F5F5]">
           <div className="flex flex-col items-center gap-1.5">
             {renderIcon(16)}
-            <span className="text-[10px] font-mono text-zinc-500">16</span>
+            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">16</span>
           </div>
           <div className="flex flex-col items-center gap-1.5">
             {renderIcon(20)}
-            <span className="text-[10px] font-mono text-zinc-500">20</span>
+            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">20</span>
           </div>
           <div className="flex flex-col items-center gap-1.5">
             {renderIcon(24)}
-            <span className="text-[10px] font-mono text-emerald-400 font-bold">24</span>
+            <span className="text-[10px] font-mono text-[#000000] dark:text-[#F5F5F5] font-medium">24</span>
           </div>
           <div className="flex flex-col items-center gap-1.5">
             {renderIcon(32)}
-            <span className="text-[10px] font-mono text-zinc-500">32</span>
+            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">32</span>
           </div>
           <div className="flex flex-col items-center gap-1.5">
             {renderIcon(40)}
-            <span className="text-[10px] font-mono text-zinc-500">40</span>
+            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">40</span>
           </div>
         </div>
       </div>

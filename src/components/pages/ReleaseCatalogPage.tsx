@@ -83,15 +83,15 @@ export const ReleaseCatalogPage: React.FC = () => {
       </Breadcrumb>
 
       {/* Title */}
-      <div className="border-b border-white/[0.08] light:border-black/[0.08] pb-6 mb-8">
-        <div className="flex items-center gap-1.5 text-xs font-mono text-[#85858b] light:text-[#737373] mb-2">
+      <div className="border-b border-[#000000]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8">
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55 mb-2">
           <Tag size={13} strokeWidth={1.5} />
           <span>Release catalog</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-tight text-[#ededed] light:text-[#171717]">
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
           Releases and changelog
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-[#a1a1a6] light:text-[#525252]">
+        <p className="mt-2 text-xs sm:text-sm text-[#000000]/65 dark:text-[#F5F5F5]/65">
           Version history, fixes, and release notes.
         </p>
 
@@ -103,8 +103,8 @@ export const ReleaseCatalogPage: React.FC = () => {
               onClick={() => setSelectedTag(tag)}
               className={`h-7 px-2.5 rounded text-xs font-mono capitalize transition-colors cursor-pointer ${
                 selectedTag === tag
-                  ? 'bg-[#232325] light:bg-[#f4f4f5] text-[#ededed] light:text-[#171717] border border-white/[0.08] light:border-black/[0.08]'
-                  : 'text-[#85858b] light:text-[#737373] hover:text-[#ededed] light:hover:text-[#171717]'
+                  ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]'
+                  : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
               }`}
             >
               {tag === 'all' ? 'All updates' : tag === 'feat' ? 'Features' : tag === 'fix' ? 'Bug fixes' : 'Documentation'}
@@ -114,7 +114,7 @@ export const ReleaseCatalogPage: React.FC = () => {
       </div>
 
       {/* Release Timeline Cards */}
-      <div className="space-y-6 relative before:absolute before:left-2 before:top-3 before:bottom-3 before:w-px before:bg-white/[0.08] light:before:bg-black/[0.08]">
+      <div className="space-y-6 relative before:absolute before:left-2 before:top-3 before:bottom-3 before:w-px before:bg-[#000000]/12 dark:before:bg-[#F5F5F5]/14">
         {releases.map((rel) => {
           const visibleChanges =
             selectedTag === 'all'
@@ -125,22 +125,22 @@ export const ReleaseCatalogPage: React.FC = () => {
 
           return (
             <div key={rel.version} className="relative pl-7 group">
-              <div className="absolute left-2 top-2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#19191b] light:bg-[#ffffff] border border-emerald-500" />
+              <div className="absolute left-2 top-2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000] dark:border-[#F5F5F5]" />
 
-              <div className="p-5 rounded-xl bg-[#19191b] light:bg-[#ffffff] border border-white/[0.08] light:border-black/[0.08] space-y-3">
+              <div className="p-5 rounded-xl bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-sm font-semibold text-[#ededed] light:text-[#171717]">
+                    <span className="font-mono text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
                       {rel.version}
                     </span>
                     {rel.tag === 'latest' && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]">
                         Latest
                       </span>
                     )}
                   </div>
 
-                  <div className="flex items-center gap-3 text-[11px] font-mono text-[#85858b] light:text-[#737373] tabular-nums">
+                  <div className="flex items-center gap-3 text-[11px] font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55 tabular-nums">
                     <span className="flex items-center gap-1">
                       <Calendar size={12} strokeWidth={1.5} />
                       {rel.date}
@@ -149,7 +149,7 @@ export const ReleaseCatalogPage: React.FC = () => {
                       href={rel.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[#85858b] hover:text-[#ededed] transition-colors"
+                      className="flex items-center gap-1 text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors"
                     >
                       <GitCommit size={12} strokeWidth={1.5} />
                       <span>Notes</span>
@@ -158,20 +158,20 @@ export const ReleaseCatalogPage: React.FC = () => {
                   </div>
                 </div>
 
-                <h3 className="text-xs font-medium text-[#ededed] light:text-[#171717]">
+                <h3 className="text-xs font-medium text-[#000000] dark:text-[#F5F5F5]">
                   {rel.title}
                 </h3>
-                <p className="text-xs text-[#a1a1a6] light:text-[#525252] leading-relaxed">
+                <p className="text-xs text-[#000000]/65 dark:text-[#F5F5F5]/65 leading-relaxed">
                   {rel.description}
                 </p>
 
-                <div className="space-y-1.5 pt-2 border-t border-white/[0.04] light:border-black/[0.04]">
+                <div className="space-y-1.5 pt-2 border-t border-[#000000]/10 dark:border-[#F5F5F5]/10">
                   {visibleChanges.map((change, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2 text-xs text-[#a1a1a6] light:text-[#525252]"
+                      className="flex items-start gap-2 text-xs text-[#000000]/65 dark:text-[#F5F5F5]/65"
                     >
-                      <span className="font-mono text-[10px] text-[#85858b] light:text-[#737373] uppercase mt-0.5 shrink-0">
+                      <span className="font-mono text-[10px] text-[#000000]/50 dark:text-[#F5F5F5]/50 uppercase mt-0.5 shrink-0">
                         [{change.type}]
                       </span>
                       <span className="leading-relaxed">{change.text}</span>

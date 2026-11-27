@@ -14,9 +14,9 @@ const codeBlockVariants = cva(
     variants: {
       variant: {
         default:
-          "bg-white dark:bg-[#0d1117] border-zinc-200 dark:border-zinc-800 text-zinc-900 dark:text-zinc-100",
+          "bg-[#F5F5F5] dark:bg-[#000000] border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000] dark:text-[#F5F5F5]",
         destructive:
-          "bg-destructive/5 text-destructive border-destructive/20 dark:bg-destructive/10",
+          "bg-[#000000]/5 text-[#000000] border-[#000000]/20 dark:bg-[#F5F5F5]/5 dark:text-[#F5F5F5] dark:border-[#F5F5F5]/20",
       },
     },
     defaultVariants: {
@@ -48,7 +48,7 @@ function CodeBlockHeader({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-header"
       className={cn(
-        "flex min-w-0 shrink-0 items-center justify-between gap-2 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50/90 dark:bg-[#161b22] px-4 py-2 text-muted-foreground group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-1.5",
+        "flex min-w-0 shrink-0 items-center justify-between gap-2 border-b border-[#000000]/10 dark:border-[#F5F5F5]/12 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04] px-4 py-2 text-[#000000]/60 dark:text-[#F5F5F5]/60 group-data-[size=sm]/code-block:px-3 group-data-[size=sm]/code-block:py-1.5",
         className
       )}
       {...props}
@@ -61,7 +61,7 @@ function CodeBlockTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-title"
       className={cn(
-        "flex items-center gap-2 min-w-0 truncate font-mono text-xs md:text-sm font-medium text-zinc-800 dark:text-zinc-200 [&_svg]:size-4 [&_svg]:text-zinc-500 dark:[&_svg]:text-zinc-400",
+        "flex items-center gap-2 min-w-0 truncate font-mono text-xs md:text-sm font-medium text-[#000000] dark:text-[#F5F5F5] [&_svg]:size-4 [&_svg]:text-[#000000]/60 dark:[&_svg]:text-[#F5F5F5]/60",
         className
       )}
       {...props}
@@ -108,7 +108,7 @@ function CodeBlockCopyButton({
         aria-label={copied ? "Copied" : "Copy code"}
         title={copied ? "Copied" : "Copy code"}
         className={cn(
-          "hover:bg-zinc-200/70 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100",
+          "hover:bg-[#000000]/10 dark:hover:bg-[#F5F5F5]/10 text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5]",
           className
         )}
         onClick={(event) => {
@@ -121,7 +121,7 @@ function CodeBlockCopyButton({
         {...props}
       >
         {copied ? (
-          <CheckIcon className="size-3.5 text-emerald-500" />
+          <CheckIcon className="size-3.5 text-[#000000] dark:text-[#F5F5F5]" />
         ) : (
           <CopyIcon className="size-3.5" />
         )}
@@ -184,9 +184,9 @@ const codeBlockLineVariants = cva(
     variants: {
       variant: {
         default: "",
-        added: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300",
-        removed: "bg-destructive/10 text-destructive",
-        highlighted: "bg-zinc-100 dark:bg-zinc-800/70 font-medium",
+        added: "bg-[#000000]/5 text-[#000000] dark:bg-[#F5F5F5]/10 dark:text-[#F5F5F5]",
+        removed: "bg-[#000000]/5 text-[#000000]/60 dark:bg-[#F5F5F5]/5 dark:text-[#F5F5F5]/60",
+        highlighted: "bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.08] font-medium",
       },
     },
     defaultVariants: {
@@ -226,7 +226,7 @@ function CodeBlockFooter({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="code-block-footer"
       className={cn(
-        "flex min-w-0 shrink-0 items-center justify-between gap-2 border-t border-zinc-200 dark:border-zinc-800 px-4 py-2 text-xs text-muted-foreground bg-zinc-50/50 dark:bg-[#161b22]/50",
+        "flex min-w-0 shrink-0 items-center justify-between gap-2 border-t border-[#000000]/10 dark:border-[#F5F5F5]/12 px-4 py-2 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60 bg-[#000000]/[0.02] dark:bg-[#F5F5F5]/[0.03]",
         className
       )}
       {...props}
@@ -287,7 +287,7 @@ function HighlightedCodeBlock({
               aria-label="Wrap lines"
               title="Toggle line wrapping"
               onClick={() => setWrap(!wrap)}
-              className={wrap ? "text-emerald-600 dark:text-emerald-400 bg-emerald-500/10" : ""}
+              className={wrap ? "text-[#000000] dark:text-[#F5F5F5] bg-[#000000]/10 dark:bg-[#F5F5F5]/10" : ""}
             >
               <WrapText className="size-3.5" />
             </Button>

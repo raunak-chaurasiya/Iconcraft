@@ -49,15 +49,15 @@ export const IconTray: React.FC = () => {
 
   return (
     <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 max-w-3xl w-[calc(100%-2rem)] select-none">
-      <div className="rounded-xl bg-[#19191b]/95 light:bg-[#ffffff]/95 backdrop-blur-md border border-white/[0.08] light:border-black/[0.08] shadow-xl p-3 text-[#ededed] light:text-[#171717]">
+      <div className="rounded-xl bg-[#F5F5F5]/95 dark:bg-[#000000]/95 backdrop-blur-md border border-[#000000]/15 dark:border-[#F5F5F5]/15 shadow-xl p-3 text-[#000000] dark:text-[#F5F5F5]">
         {/* Tray Header Bar */}
-        <div className="flex items-center justify-between pb-2 border-b border-white/[0.06] light:border-black/[0.06]">
+        <div className="flex items-center justify-between pb-2 border-b border-[#000000]/10 dark:border-[#F5F5F5]/12">
           <div className="flex items-center gap-2">
-            <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#232325] light:bg-[#f4f4f5] text-[#ededed] light:text-[#171717]">
+            <div className="flex items-center justify-center w-6 h-6 rounded-md bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#000000] dark:text-[#F5F5F5]">
               <Layers size={13} strokeWidth={1.5} />
             </div>
             <span className="text-xs font-medium">Tray</span>
-            <span className="text-[11px] font-mono px-2 py-0.2 rounded bg-[#232325] light:bg-[#f4f4f5] text-[#85858b] light:text-[#737373] tabular-nums">
+            <span className="text-[11px] font-mono px-2 py-0.2 rounded bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#000000]/65 dark:text-[#F5F5F5]/65 tabular-nums">
               {trayIcons.length}
             </span>
           </div>
@@ -65,7 +65,7 @@ export const IconTray: React.FC = () => {
           <div className="flex items-center gap-1.5">
             <button
               onClick={handleCopyImports}
-              className="h-7 px-2.5 rounded-md bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.06] light:border-black/[0.06] text-xs text-[#a1a1a6] light:text-[#525252] hover:text-[#ededed] light:hover:text-[#171717] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-7 px-2.5 rounded-md bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#000000]/10 dark:hover:bg-[#F5F5F5]/15 border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-xs text-[#000000]/75 dark:text-[#F5F5F5]/75 hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <Copy size={11} strokeWidth={1.5} />
               <span>Copy imports</span>
@@ -73,7 +73,7 @@ export const IconTray: React.FC = () => {
 
             <button
               onClick={handleCopyJsx}
-              className="h-7 px-2.5 rounded-md bg-[#232325] light:bg-[#f4f4f5] hover:bg-[#2b2b2e] light:hover:bg-[#e4e4e7] border border-white/[0.06] light:border-black/[0.06] text-xs text-[#a1a1a6] light:text-[#525252] hover:text-[#ededed] light:hover:text-[#171717] transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-7 px-2.5 rounded-md bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#000000]/10 dark:hover:bg-[#F5F5F5]/15 border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-xs text-[#000000]/75 dark:text-[#F5F5F5]/75 hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors flex items-center gap-1.5 cursor-pointer"
             >
               <FileCode size={11} strokeWidth={1.5} />
               <span>Copy JSX</span>
@@ -81,7 +81,7 @@ export const IconTray: React.FC = () => {
 
             <button
               onClick={handleDownloadZip}
-              className="h-7 px-2.5 rounded-md bg-emerald-500 hover:bg-emerald-400 text-[#0f0f10] text-xs font-medium transition-colors flex items-center gap-1.5 cursor-pointer"
+              className="h-7 px-2.5 rounded-md bg-[#000000] dark:bg-[#F5F5F5] hover:opacity-85 text-[#F5F5F5] dark:text-[#000000] text-xs font-medium transition-opacity flex items-center gap-1.5 cursor-pointer"
             >
               <Download size={11} strokeWidth={1.5} />
               <span>Export ZIP</span>
@@ -89,7 +89,7 @@ export const IconTray: React.FC = () => {
 
             <button
               onClick={clearTray}
-              className="h-7 w-7 rounded-md flex items-center justify-center text-[#85858b] hover:text-rose-400 hover:bg-[#232325] light:hover:bg-[#f4f4f5] transition-colors cursor-pointer"
+              className="h-7 w-7 rounded-md flex items-center justify-center text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5] hover:bg-[#000000]/[0.06] dark:hover:bg-[#F5F5F5]/[0.08] transition-colors cursor-pointer"
               title="Clear all"
             >
               <Trash2 size={12} strokeWidth={1.5} />
@@ -97,7 +97,7 @@ export const IconTray: React.FC = () => {
 
             <button
               onClick={() => setTrayOpen(!isTrayOpen)}
-              className="h-7 w-7 rounded-md flex items-center justify-center text-[#85858b] hover:text-[#ededed] hover:bg-[#232325] light:hover:bg-[#f4f4f5] transition-colors cursor-pointer"
+              className="h-7 w-7 rounded-md flex items-center justify-center text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5] hover:bg-[#000000]/[0.06] dark:hover:bg-[#F5F5F5]/[0.08] transition-colors cursor-pointer"
               title={isTrayOpen ? 'Collapse' : 'Expand'}
             >
               {isTrayOpen ? <ChevronDown size={13} strokeWidth={1.5} /> : <ChevronUp size={13} strokeWidth={1.5} />}
@@ -115,14 +115,14 @@ export const IconTray: React.FC = () => {
               return (
                 <div
                   key={icon.id}
-                  className="group relative flex items-center justify-center w-8 h-8 rounded-lg bg-[#141415] light:bg-[#f4f4f5] border border-white/[0.06] light:border-black/[0.06] shrink-0 text-[#a1a1a6] light:text-[#525252]"
+                  className="group relative flex items-center justify-center w-8 h-8 rounded-lg bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14 shrink-0 text-[#000000]/75 dark:text-[#F5F5F5]/75"
                   title={icon.name}
                 >
                   <IconComp size={15} strokeWidth={settings.strokeWidth} />
 
                   <button
                     onClick={() => removeFromTray(icon.id)}
-                    className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#232325] text-[#85858b] hover:text-rose-400 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                    className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
                   >
                     <X size={8} strokeWidth={2} />
                   </button>

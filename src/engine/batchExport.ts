@@ -12,7 +12,7 @@ export function generateConsolidatedImport(icons: IconItem[]): string {
   const lines: string[] = [];
 
   if (standardIcons.length > 0) {
-    lines.push(`import { ${Array.from(new Set(standardIcons)).join(', ')} } from 'lucide-react';`);
+    lines.push(`import { ${Array.from(new Set(standardIcons)).join(', ')} } from 'iconcraft-icons';`);
   }
 
   if (customIcons.length > 0) {

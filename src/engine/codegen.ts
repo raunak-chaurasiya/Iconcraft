@@ -1,4 +1,19 @@
 import type { CustomizerSettings, IconItem } from '../types';
+import { getLucideIconNodes } from './catalog';
+
+function renderLucideInnerSvg(componentName: string): string {
+  const nodes = getLucideIconNodes(componentName);
+  if (nodes.length === 0) return '  <!-- Use in HTML or Figma -->';
+  return nodes
+    .map(([tag, attrs]) => {
+      const attrStr = Object.entries(attrs)
+        .filter(([k]) => k !== 'key')
+        .map(([k, v]) => `${k}="${v}"`)
+        .join(' ');
+      return `  <${tag} ${attrStr} />`;
+    })
+    .join('\n');
+}
 
 export function generateExportCode(icon: IconItem, settings: CustomizerSettings): string {
   const { strokeWidth, size, strokeLinecap, color, exportFormat } = settings;
@@ -42,7 +57,7 @@ export function ${icon.componentName}({
     }
 
     // Standard Lucide icon import & snippet
-    return `import { ${icon.componentName} } from 'lucide-react';
+    return `import { ${icon.componentName} } from 'iconcraft-icons';
 
 <${icon.componentName}
   size={${size}}
@@ -51,23 +66,19 @@ export function ${icon.componentName}({
   }
 
   if (exportFormat === 'svg') {
-    if (icon.isCustom && icon.rawSvg) {
-      return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="${strokeLinecap}" stroke-linejoin="round">
-  ${icon.rawSvg}
-</svg>`;
-    }
+    const inner =
+      icon.isCustom && icon.rawSvg ? `  ${icon.rawSvg}` : renderLucideInnerSvg(icon.componentName);
 
-    return `<!-- ${icon.name} icon (${size}x${size}, stroke: ${strokeWidth}px) -->
-<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="${strokeLinecap}" stroke-linejoin="round">
-  <!-- Use in HTML or Figma -->
+    return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="${strokeLinecap}" stroke-linejoin="round">
+${inner}
 </svg>`;
   }
 
   if (exportFormat === 'jsx') {
     // Tailwind JSX friendly format
     return `<${icon.componentName}
-  className="w-[${size}px] h-[${size}px] ${color === 'currentColor' ? 'text-current' : ''}"
-  strokeWidth={${strokeWidth}}
+  className="w-[${size}px] h-[${size}px]"
+  strokeWidth={${strokeWidth}}${color !== 'currentColor' ? `\n  color="${color}"` : ''}
 />`;
   }
 

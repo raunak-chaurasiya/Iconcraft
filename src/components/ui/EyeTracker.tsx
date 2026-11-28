@@ -97,7 +97,7 @@ const LINES = [
   "Again? Okay.",
   "You found me.",
 ];
-const TINTS = ["#000000"];
+const TINTS = ["#121212"];
 const KEY_MS = 38;
 const HOLD_MS = 1500;
 

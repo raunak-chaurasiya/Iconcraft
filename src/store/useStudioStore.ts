@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { CustomizerSettings, IconItem, ToastState, ExportFormat, ThemeMode, ActiveTab } from '../types';
+import { sanitizeColor, sanitizeFileStem, sanitizeIdentifier, sanitizeSvgInnerMarkup } from '../engine/normalizer';
 
 interface StudioState {
   theme: ThemeMode;
@@ -134,6 +135,35 @@ export const useStudioStore = create<StudioState>()(
         customIcons: state.customIcons,
         trayIcons: state.trayIcons,
       }),
+      // Re-sanitize persisted SVG markup, identifiers, and colors loaded from localStorage
+      merge: (persistedState, currentState) => {
+        const incoming = (persistedState || {}) as Partial<StudioState>;
+        const cleanIconList = (items: unknown): IconItem[] => {
+          if (!Array.isArray(items)) return [];
+          return items
+            .filter((item): item is IconItem => Boolean(item && typeof item === 'object'))
+            .map((item) => ({
+              ...item,
+              id: sanitizeFileStem(item.id),
+              componentName: sanitizeIdentifier(item.componentName),
+              rawSvg: item.isCustom ? sanitizeSvgInnerMarkup(item.rawSvg) : undefined,
+            }))
+            .filter((item) => !item.isCustom || Boolean(item.rawSvg));
+        };
+
+        return {
+          ...currentState,
+          settings: incoming.settings
+            ? {
+                ...currentState.settings,
+                ...incoming.settings,
+                color: sanitizeColor(incoming.settings.color),
+              }
+            : currentState.settings,
+          customIcons: cleanIconList(incoming.customIcons),
+          trayIcons: cleanIconList(incoming.trayIcons),
+        };
+      },
     }
   )
 );

@@ -87,8 +87,8 @@ const BentoCard: React.FC<{
     glowIntensity={isDark ? 0.55 : 0.3}
     coneSpread={25}
     glowColor={isDark ? '0 0 96' : '0 0 0'}
-    backgroundColor={isDark ? '#000000' : '#F5F5F5'}
-    colors={isDark ? ['#F5F5F5', '#F5F5F5', '#F5F5F5'] : ['#000000', '#000000', '#000000']}
+    backgroundColor={isDark ? '#121212' : '#F5F5F5'}
+    colors={isDark ? ['#F5F5F5', '#F5F5F5', '#F5F5F5'] : ['#121212', '#121212', '#121212']}
     className={`w-full h-full shadow-2xs hover:shadow-md transition-shadow ${className}`}
   >
     {children}
@@ -154,14 +154,14 @@ export const FeatureBento: React.FC = () => {
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
-          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-[#000000]/55 dark:text-[#F5F5F5]/55 mb-2">
+          <span className="inline-block font-mono text-[11px] uppercase tracking-[0.16em] text-[#121212]/55 dark:text-[#F5F5F5]/55 mb-2">
             Crafted for production
           </span>
-          <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
+          <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
             Built like a studio, shipped like a library
           </h2>
         </div>
-        <p className="text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60 max-w-sm">
+        <p className="text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60 max-w-sm">
           Interactive vector primitives, automatic SVG cleanup, and zero-runtime tree-shaking in one workflow.
         </p>
       </div>
@@ -173,14 +173,14 @@ export const FeatureBento: React.FC = () => {
           <div className="p-5 flex flex-col justify-between gap-5 h-full">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h3 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+              <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                 24×24 pixel-snapped anatomy
               </h3>
-              <p className="mt-1 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+              <p className="mt-1 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
                 Test stroke weight and linecaps directly on the vector grid.
               </p>
             </div>
-            <div className="inline-flex items-center gap-1 rounded-full border border-[#000000]/12 dark:border-[#F5F5F5]/14 p-0.5 text-[11px] font-mono">
+            <div className="inline-flex items-center gap-1 rounded-full border border-[#121212]/12 dark:border-[#F5F5F5]/14 p-0.5 text-[11px] font-mono">
               {ANATOMY_ICONS.map((item, idx) => {
                 const Icon = item.Icon;
                 return (
@@ -191,8 +191,8 @@ export const FeatureBento: React.FC = () => {
                     title={item.name}
                     className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
                       anatomyIdx === idx
-                        ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]'
-                        : 'text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+                        ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212]'
+                        : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
                     }`}
                   >
                     <Icon size={13} strokeWidth={1.75} />
@@ -204,26 +204,26 @@ export const FeatureBento: React.FC = () => {
 
           {/* Blueprint Grid Canvas */}
           <div
-            className="relative h-36 rounded-xl border border-[#000000]/10 dark:border-[#F5F5F5]/12 bg-[#000000]/[0.025] dark:bg-[#F5F5F5]/[0.03] flex items-center justify-center overflow-hidden"
+            className="relative h-36 rounded-xl border border-[#121212]/10 dark:border-[#F5F5F5]/12 bg-[#121212]/[0.025] dark:bg-[#F5F5F5]/[0.03] flex items-center justify-center overflow-hidden"
             style={{
               backgroundImage:
                 'linear-gradient(to right, rgba(128,128,128,0.12) 1px, transparent 1px), linear-gradient(to bottom, rgba(128,128,128,0.12) 1px, transparent 1px)',
               backgroundSize: '18px 18px',
             }}
           >
-            <div className="relative flex items-center justify-center p-4 border border-dashed border-[#000000]/25 dark:border-[#F5F5F5]/25 bg-[#F5F5F5]/80 dark:bg-[#000000]/80">
+            <div className="relative flex items-center justify-center p-4 border border-dashed border-[#121212]/25 dark:border-[#F5F5F5]/25 bg-[#F5F5F5]/80 dark:bg-[#121212]/80">
               <ActiveAnatomyIcon
                 size={52}
                 strokeWidth={anatomyStroke}
                 strokeLinecap={anatomyCap}
-                className="text-[#000000] dark:text-[#F5F5F5] transition-all duration-150"
+                className="text-[#121212] dark:text-[#F5F5F5] transition-all duration-150"
               />
-              <span className="absolute -left-1 -top-1 w-2 h-2 border border-[#000000]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#000000]" />
-              <span className="absolute -right-1 -top-1 w-2 h-2 border border-[#000000]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#000000]" />
-              <span className="absolute -left-1 -bottom-1 w-2 h-2 border border-[#000000]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#000000]" />
-              <span className="absolute -right-1 -bottom-1 w-2 h-2 border border-[#000000]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#000000]" />
+              <span className="absolute -left-1 -top-1 w-2 h-2 border border-[#121212]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#121212]" />
+              <span className="absolute -right-1 -top-1 w-2 h-2 border border-[#121212]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#121212]" />
+              <span className="absolute -left-1 -bottom-1 w-2 h-2 border border-[#121212]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#121212]" />
+              <span className="absolute -right-1 -bottom-1 w-2 h-2 border border-[#121212]/40 dark:border-[#F5F5F5]/40 bg-[#F5F5F5] dark:bg-[#121212]" />
             </div>
-            <span className="absolute bottom-2 right-3 font-mono text-[10px] text-[#000000]/50 dark:text-[#F5F5F5]/50">
+            <span className="absolute bottom-2 right-3 font-mono text-[10px] text-[#121212]/50 dark:text-[#F5F5F5]/50">
               viewBox="0 0 24 24"
             </span>
           </div>
@@ -238,8 +238,8 @@ export const FeatureBento: React.FC = () => {
                   onClick={() => setAnatomyStroke(weight)}
                   className={`h-7 px-2.5 rounded-full font-mono text-[11px] border transition-colors cursor-pointer ${
                     anatomyStroke === weight
-                      ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] border-[#000000] dark:border-[#F5F5F5]'
-                      : 'border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000]/65 dark:text-[#F5F5F5]/65 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+                      ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] border-[#121212] dark:border-[#F5F5F5]'
+                      : 'border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/65 dark:text-[#F5F5F5]/65 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
                   }`}
                 >
                   {weight}px
@@ -247,7 +247,7 @@ export const FeatureBento: React.FC = () => {
               ))}
             </div>
 
-            <div className="flex items-center gap-1 rounded-full border border-[#000000]/12 dark:border-[#F5F5F5]/14 p-0.5 text-[11px] font-mono">
+            <div className="flex items-center gap-1 rounded-full border border-[#121212]/12 dark:border-[#F5F5F5]/14 p-0.5 text-[11px] font-mono">
               {(['round', 'square'] as const).map((cap) => (
                 <button
                   key={cap}
@@ -255,8 +255,8 @@ export const FeatureBento: React.FC = () => {
                   onClick={() => setAnatomyCap(cap)}
                   className={`h-6 px-2.5 rounded-full capitalize transition-colors cursor-pointer ${
                     anatomyCap === cap
-                      ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]'
-                      : 'text-[#000000]/60 dark:text-[#F5F5F5]/60'
+                      ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212]'
+                      : 'text-[#121212]/60 dark:text-[#F5F5F5]/60'
                   }`}
                 >
                   {cap}
@@ -272,31 +272,31 @@ export const FeatureBento: React.FC = () => {
           <div className="p-5 flex flex-col justify-between gap-4 h-full">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <div className="flex items-center gap-1.5 text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+              <div className="flex items-center gap-1.5 text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                 <Wand2 size={15} strokeWidth={1.75} />
                 <h3>Instant SVG normalizer</h3>
               </div>
-              <p className="mt-1 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+              <p className="mt-1 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
                 Strips Figma bloat into clean `currentColor` React components.
               </p>
             </div>
           </div>
 
-          <div className="rounded-xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04] p-3.5 space-y-2.5 font-mono text-[11px]">
+          <div className="rounded-xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.04] p-3.5 space-y-2.5 font-mono text-[11px]">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] uppercase tracking-wider text-[#000000]/50 dark:text-[#F5F5F5]/50">
+              <span className="text-[10px] uppercase tracking-wider text-[#121212]/50 dark:text-[#F5F5F5]/50">
                 {normalized ? 'Normalized output' : 'Raw Figma paste'}
               </span>
               <button
                 type="button"
                 onClick={() => setNormalized((prev) => !prev)}
-                className="h-6 px-2.5 rounded-full bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] text-[10px] font-medium cursor-pointer"
+                className="h-6 px-2.5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-[10px] font-medium cursor-pointer"
               >
                 {normalized ? 'Show raw' : 'Normalize →'}
               </button>
             </div>
 
-            <pre className="overflow-x-auto whitespace-pre-wrap leading-relaxed text-[#000000]/80 dark:text-[#F5F5F5]/80">
+            <pre className="overflow-x-auto whitespace-pre-wrap leading-relaxed text-[#121212]/80 dark:text-[#F5F5F5]/80">
               {normalized
                 ? `<svg viewBox="0 0 24 24"\n  fill="none" stroke="currentColor"\n  strokeWidth={2} strokeLinecap="round">\n  <path d="M12 3v18..." />\n</svg>`
                 : `<svg width="512px" height="512px"\n  data-name="Layer 1" fill="#3B82F6"\n  xmlns:inkscape="...">\n  <path style="fill:#3B82F6" ... />\n</svg>`}
@@ -304,13 +304,13 @@ export const FeatureBento: React.FC = () => {
           </div>
 
           <div className="flex items-center justify-between pt-1">
-            <span className="font-mono text-[11px] text-[#000000]/50 dark:text-[#F5F5F5]/50">
+            <span className="font-mono text-[11px] text-[#121212]/50 dark:text-[#F5F5F5]/50">
               Client-side DOMParser
             </span>
             <button
               type="button"
               onClick={() => setUploadModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#000000] dark:text-[#F5F5F5] hover:opacity-75 transition-opacity cursor-pointer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] hover:opacity-75 transition-opacity cursor-pointer"
             >
               <span>Import custom SVG</span>
               <ArrowRight size={13} />
@@ -324,10 +324,10 @@ export const FeatureBento: React.FC = () => {
           <div className="p-5 flex flex-col justify-between gap-4 h-full">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <h3 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+              <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                 In-UI context check
               </h3>
-              <p className="mt-1 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+              <p className="mt-1 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
                 Preview optical balance inside buttons, inputs, and nav rows.
               </p>
             </div>
@@ -337,7 +337,7 @@ export const FeatureBento: React.FC = () => {
           <div className="space-y-2.5 my-auto">
             <button
               type="button"
-              className="w-full h-9 px-3.5 rounded-lg bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] text-xs font-medium flex items-center justify-between"
+              className="w-full h-9 px-3.5 rounded-lg bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-xs font-medium flex items-center justify-between"
             >
               <span className="flex items-center gap-2">
                 <ActiveContextIcon size={14} strokeWidth={1.75} />
@@ -346,35 +346,35 @@ export const FeatureBento: React.FC = () => {
               <span className="font-mono text-[10px] opacity-70">14px</span>
             </button>
 
-            <div className="h-9 px-3 rounded-lg border border-[#000000]/14 dark:border-[#F5F5F5]/16 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04] flex items-center justify-between text-xs text-[#000000]/65 dark:text-[#F5F5F5]/65">
+            <div className="h-9 px-3 rounded-lg border border-[#121212]/14 dark:border-[#F5F5F5]/16 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.04] flex items-center justify-between text-xs text-[#121212]/65 dark:text-[#F5F5F5]/65">
               <span className="flex items-center gap-2">
                 <ActiveContextIcon size={14} strokeWidth={1.75} />
                 <span>Filter components...</span>
               </span>
-              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-[#000000]/12 dark:border-[#F5F5F5]/14">
+              <kbd className="font-mono text-[10px] px-1.5 py-0.5 rounded border border-[#121212]/12 dark:border-[#F5F5F5]/14">
                 ⌘K
               </kbd>
             </div>
 
-            <div className="h-9 px-3 rounded-lg border border-[#000000]/12 dark:border-[#F5F5F5]/14 flex items-center justify-between text-xs text-[#000000] dark:text-[#F5F5F5]">
+            <div className="h-9 px-3 rounded-lg border border-[#121212]/12 dark:border-[#F5F5F5]/14 flex items-center justify-between text-xs text-[#121212] dark:text-[#F5F5F5]">
               <span className="flex items-center gap-2 font-medium">
                 <ActiveContextIcon size={14} strokeWidth={1.75} />
                 <span>Notifications</span>
               </span>
-              <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#000000]/[0.07] dark:bg-[#F5F5F5]/[0.1]">
+              <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-[#121212]/[0.07] dark:bg-[#F5F5F5]/[0.1]">
                 12
               </span>
             </div>
 
-            <div className="p-2.5 rounded-lg border border-dashed border-[#000000]/15 dark:border-[#F5F5F5]/15 flex items-center gap-2.5 text-[11px] text-[#000000]/70 dark:text-[#F5F5F5]/70">
+            <div className="p-2.5 rounded-lg border border-dashed border-[#121212]/15 dark:border-[#F5F5F5]/15 flex items-center gap-2.5 text-[11px] text-[#121212]/70 dark:text-[#F5F5F5]/70">
               <ActiveContextIcon size={14} strokeWidth={1.75} className="shrink-0" />
               <span>Vector crisp on 1x and Retina displays.</span>
             </div>
           </div>
 
           {/* Icon Switcher */}
-          <div className="flex items-center justify-between pt-2 border-t border-[#000000]/10 dark:border-[#F5F5F5]/10">
-            <span className="font-mono text-[10px] uppercase tracking-wider text-[#000000]/50 dark:text-[#F5F5F5]/50">
+          <div className="flex items-center justify-between pt-2 border-t border-[#121212]/10 dark:border-[#F5F5F5]/10">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#121212]/50 dark:text-[#F5F5F5]/50">
               Swap glyph
             </span>
             <div className="flex items-center gap-1">
@@ -388,8 +388,8 @@ export const FeatureBento: React.FC = () => {
                     title={item.name}
                     className={`w-7 h-7 rounded-md flex items-center justify-center transition-colors cursor-pointer ${
                       contextIdx === idx
-                        ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]'
-                        : 'bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.07] text-[#000000]/60 dark:text-[#F5F5F5]/60'
+                        ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212]'
+                        : 'bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.07] text-[#121212]/60 dark:text-[#F5F5F5]/60'
                     }`}
                   >
                     <Icon size={13} strokeWidth={1.75} />
@@ -405,27 +405,27 @@ export const FeatureBento: React.FC = () => {
         <BentoCard isDark={isDark} className="md:col-span-4">
           <div className="p-5 flex flex-col justify-between gap-4 h-full">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+            <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
               Tree-shaking meter
             </h3>
-            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000]/65 dark:text-[#F5F5F5]/65">
+            <span className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/65 dark:text-[#F5F5F5]/65">
               ESM + CJS
             </span>
           </div>
 
           <div className="space-y-2.5">
             <div className="flex items-baseline justify-between">
-              <span className="text-2xl font-medium tracking-tight tabular-nums text-[#000000] dark:text-[#F5F5F5]">
+              <span className="text-2xl font-medium tracking-tight tabular-nums text-[#121212] dark:text-[#F5F5F5]">
                 {currentBundle.size}
               </span>
-              <span className="font-mono text-[11px] text-[#000000]/55 dark:text-[#F5F5F5]/55 tabular-nums">
+              <span className="font-mono text-[11px] text-[#121212]/55 dark:text-[#F5F5F5]/55 tabular-nums">
                 {currentBundle.count} / 2,089 icons
               </span>
             </div>
 
-            <div className="h-2 w-full rounded-full bg-[#000000]/[0.08] dark:bg-[#F5F5F5]/[0.1] overflow-hidden">
+            <div className="h-2 w-full rounded-full bg-[#121212]/[0.08] dark:bg-[#F5F5F5]/[0.1] overflow-hidden">
               <div
-                className="h-full rounded-full bg-[#000000] dark:bg-[#F5F5F5] transition-all duration-200"
+                className="h-full rounded-full bg-[#121212] dark:bg-[#F5F5F5] transition-all duration-200"
                 style={{ width: `${currentBundle.percent}%` }}
               />
             </div>
@@ -439,8 +439,8 @@ export const FeatureBento: React.FC = () => {
                 onClick={() => setBundleStepIdx(idx)}
                 className={`flex-1 h-7 rounded-lg font-mono text-[11px] border transition-colors cursor-pointer ${
                   bundleStepIdx === idx
-                    ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] border-[#000000] dark:border-[#F5F5F5]'
-                    : 'border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+                    ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] border-[#121212] dark:border-[#F5F5F5]'
+                    : 'border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
                 }`}
               >
                 {step.count}x
@@ -454,10 +454,10 @@ export const FeatureBento: React.FC = () => {
         <BentoCard isDark={isDark} className="md:col-span-4">
           <div className="p-5 flex flex-col justify-between gap-4 h-full">
           <div className="flex items-center justify-between">
-            <h3 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+            <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
               Batch tray & ZIP
             </h3>
-            <span className="font-mono text-[11px] text-[#000000]/60 dark:text-[#F5F5F5]/60 tabular-nums">
+            <span className="font-mono text-[11px] text-[#121212]/60 dark:text-[#F5F5F5]/60 tabular-nums">
               {selectedNames.length} selected
             </span>
           </div>
@@ -474,8 +474,8 @@ export const FeatureBento: React.FC = () => {
                   title={name}
                   className={`h-10 rounded-lg border flex items-center justify-center transition-colors cursor-pointer ${
                     active
-                      ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] border-[#000000] dark:border-[#F5F5F5]'
-                      : 'border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04] text-[#000000]/65 dark:text-[#F5F5F5]/65 hover:border-[#000000]/35 dark:hover:border-[#F5F5F5]/35'
+                      ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] border-[#121212] dark:border-[#F5F5F5]'
+                      : 'border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.04] text-[#121212]/65 dark:text-[#F5F5F5]/65 hover:border-[#121212]/35 dark:hover:border-[#F5F5F5]/35'
                   }`}
                 >
                   <Icon size={15} strokeWidth={1.75} />
@@ -488,7 +488,7 @@ export const FeatureBento: React.FC = () => {
             type="button"
             onClick={handleExportSampleZip}
             disabled={selectedNames.length === 0}
-            className="w-full h-8 rounded-lg border border-[#000000]/15 dark:border-[#F5F5F5]/15 bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#000000] hover:text-[#F5F5F5] dark:hover:bg-[#F5F5F5] dark:hover:text-[#000000] disabled:opacity-40 text-xs font-medium text-[#000000] dark:text-[#F5F5F5] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
+            className="w-full h-8 rounded-lg border border-[#121212]/15 dark:border-[#F5F5F5]/15 bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#121212] hover:text-[#F5F5F5] dark:hover:bg-[#F5F5F5] dark:hover:text-[#121212] disabled:opacity-40 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] transition-colors flex items-center justify-center gap-1.5 cursor-pointer"
           >
             <Download size={13} strokeWidth={1.75} />
             <span>Download .zip bundle</span>
@@ -501,15 +501,15 @@ export const FeatureBento: React.FC = () => {
           <div className="p-5 flex flex-col justify-between gap-3.5 h-full">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div>
-              <h3 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+              <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                 Drop-in framework exports
               </h3>
-              <p className="mt-0.5 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+              <p className="mt-0.5 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
                 Ready for React 19, Tailwind CSS, Server Components, and raw SVG.
               </p>
             </div>
 
-            <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#000000]/12 dark:border-[#F5F5F5]/14 p-0.5 text-[11px]">
+            <div className="inline-flex flex-wrap items-center gap-1 rounded-full border border-[#121212]/12 dark:border-[#F5F5F5]/14 p-0.5 text-[11px]">
               {(Object.keys(FRAMEWORK_SNIPPETS) as Array<keyof typeof FRAMEWORK_SNIPPETS>).map(
                 (fw) => (
                   <button
@@ -518,8 +518,8 @@ export const FeatureBento: React.FC = () => {
                     onClick={() => setActiveFramework(fw)}
                     className={`h-7 px-3 rounded-full font-medium transition-colors cursor-pointer ${
                       activeFramework === fw
-                        ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]'
-                        : 'text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+                        ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212]'
+                        : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
                     }`}
                   >
                     {fw}
@@ -529,14 +529,14 @@ export const FeatureBento: React.FC = () => {
             </div>
           </div>
 
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04] px-3.5 py-2.5">
-            <pre className="font-mono text-[11px] text-[#000000]/80 dark:text-[#F5F5F5]/80 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.04] px-3.5 py-2.5">
+            <pre className="font-mono text-[11px] text-[#121212]/80 dark:text-[#F5F5F5]/80 overflow-x-auto whitespace-pre-wrap leading-relaxed">
               {FRAMEWORK_SNIPPETS[activeFramework]}
             </pre>
             <button
               type="button"
               onClick={handleCopyFramework}
-              className="shrink-0 h-7 px-2.5 rounded-md border border-[#000000]/15 dark:border-[#F5F5F5]/15 bg-[#F5F5F5] dark:bg-[#000000] text-[11px] font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-1.5 cursor-pointer"
+              className="shrink-0 h-7 px-2.5 rounded-md border border-[#121212]/15 dark:border-[#F5F5F5]/15 bg-[#F5F5F5] dark:bg-[#121212] text-[11px] font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-1.5 cursor-pointer"
             >
               {copiedFramework ? <Check size={12} /> : <Copy size={12} />}
               <span>{copiedFramework ? 'Copied' : 'Copy'}</span>

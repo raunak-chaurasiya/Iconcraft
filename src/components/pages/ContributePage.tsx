@@ -71,15 +71,15 @@ export const ContributePage: React.FC = () => {
       </Breadcrumb>
 
       {/* Title */}
-      <div className="border-b border-[#000000]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8">
-        <div className="flex items-center gap-1.5 text-xs font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55 mb-2">
+      <div className="border-b border-[#121212]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8">
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55 mb-2">
           <GitPullRequest size={13} strokeWidth={1.5} />
           <span>Contributor guide</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
           Contributing to IconCraft
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-[#000000]/65 dark:text-[#F5F5F5]/65">
+        <p className="mt-2 text-xs sm:text-sm text-[#121212]/65 dark:text-[#F5F5F5]/65">
           Guidelines for adding icons, optimizing paths, and submitting pull requests.
         </p>
 
@@ -87,7 +87,7 @@ export const ContributePage: React.FC = () => {
           href="https://github.com/raunak-chaurasiya/Iconcraft"
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 mt-4 text-xs font-medium text-[#000000] dark:text-[#F5F5F5] hover:underline"
+          className="inline-flex items-center gap-1 mt-4 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] hover:underline"
         >
           <span>GitHub repository</span>
           <ArrowUpRight size={12} strokeWidth={1.5} />
@@ -96,7 +96,7 @@ export const ContributePage: React.FC = () => {
 
       {/* Steps */}
       <div className="space-y-6">
-        <h2 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
+        <h2 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
           <Terminal size={15} strokeWidth={1.75} />
           <span>Workflow</span>
         </h2>
@@ -105,17 +105,17 @@ export const ContributePage: React.FC = () => {
           {steps.map((step) => (
             <div
               key={step.num}
-              className="p-5 rounded-2xl bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14 space-y-3 shadow-2xs"
+              className="p-5 rounded-2xl bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14 space-y-3 shadow-2xs"
             >
               <div className="flex items-center justify-between">
-                <span className="font-mono text-xs text-[#000000]/50 dark:text-[#F5F5F5]/50 font-medium">
+                <span className="font-mono text-xs text-[#121212]/50 dark:text-[#F5F5F5]/50 font-medium">
                   {step.num}
                 </span>
-                <span className="text-xs font-medium text-[#000000] dark:text-[#F5F5F5]">
+                <span className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">
                   {step.title}
                 </span>
               </div>
-              <p className="text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+              <p className="text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
                 {step.desc}
               </p>
               <HighlightedCodeBlock
@@ -131,8 +131,8 @@ export const ContributePage: React.FC = () => {
         </div>
 
         {/* Vector Rules */}
-        <div className="mt-6 p-6 rounded-2xl bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14 space-y-3 shadow-2xs">
-          <h2 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
+        <div className="mt-6 p-6 rounded-2xl bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14 space-y-3 shadow-2xs">
+          <h2 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
             <CheckCircle2 size={16} strokeWidth={1.75} />
             <span>Vector geometry specifications</span>
           </h2>
@@ -141,9 +141,9 @@ export const ContributePage: React.FC = () => {
             {guidelines.map((rule, idx) => (
               <li
                 key={idx}
-                className="flex items-start gap-2 text-xs text-[#000000]/65 dark:text-[#F5F5F5]/65"
+                className="flex items-start gap-2 text-xs text-[#121212]/65 dark:text-[#F5F5F5]/65"
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#000000] dark:bg-[#F5F5F5] mt-1.5 shrink-0" />
+                <span className="w-1.5 h-1.5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] mt-1.5 shrink-0" />
                 <span>{rule}</span>
               </li>
             ))}

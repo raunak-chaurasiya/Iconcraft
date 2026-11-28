@@ -124,15 +124,15 @@ export const FaqPage: React.FC = () => {
       </Breadcrumb>
 
       {/* Title */}
-      <div className="border-b border-[#000000]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8 text-center">
-        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55 mb-2">
+      <div className="border-b border-[#121212]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8 text-center">
+        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55 mb-2">
           <HelpCircle size={13} strokeWidth={1.5} />
           <span>Frequently asked questions</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
           Common questions
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-[#000000]/65 dark:text-[#F5F5F5]/65">
+        <p className="mt-2 text-xs sm:text-sm text-[#121212]/65 dark:text-[#F5F5F5]/65">
           Everything about installation, live customization, custom Figma SVGs, tree-shaking, and licensing.
         </p>
 
@@ -141,14 +141,14 @@ export const FaqPage: React.FC = () => {
           <Search
             size={14}
             strokeWidth={1.75}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#000000]/45 dark:text-[#F5F5F5]/45"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#121212]/45 dark:text-[#F5F5F5]/45"
           />
           <input
             type="text"
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
             placeholder="Search questions (e.g. Figma, ZIP, Next.js)..."
-            className="w-full h-9 bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14 rounded-lg pl-9 pr-3 text-xs text-[#000000] dark:text-[#F5F5F5] placeholder-[#000000]/40 dark:placeholder-[#F5F5F5]/40 focus:outline-none focus:border-[#000000]/40 dark:focus:border-[#F5F5F5]/40 transition-colors shadow-2xs"
+            className="w-full h-9 bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14 rounded-lg pl-9 pr-3 text-xs text-[#121212] dark:text-[#F5F5F5] placeholder-[#121212]/40 dark:placeholder-[#F5F5F5]/40 focus:outline-none focus:border-[#121212]/40 dark:focus:border-[#F5F5F5]/40 transition-colors shadow-2xs"
           />
         </div>
 
@@ -161,8 +161,8 @@ export const FaqPage: React.FC = () => {
               onClick={() => setActiveCategory(category)}
               className={`h-7 px-3 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
                 activeCategory === category
-                  ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] border-[#000000] dark:border-[#F5F5F5]'
-                  : 'border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+                  ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] border-[#121212] dark:border-[#F5F5F5]'
+                  : 'border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
               }`}
             >
               {category}
@@ -180,15 +180,15 @@ export const FaqPage: React.FC = () => {
             return (
               <div
                 key={faq.q}
-                className="rounded-2xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#F5F5F5] dark:bg-[#000000] overflow-hidden transition-colors shadow-2xs"
+                className="rounded-2xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#F5F5F5] dark:bg-[#121212] overflow-hidden transition-colors shadow-2xs"
               >
                 <button
                   type="button"
                   onClick={() => setOpenQuestion(isOpen ? null : faq.q)}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left text-xs font-medium text-[#000000] dark:text-[#F5F5F5] cursor-pointer"
+                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left text-xs font-medium text-[#121212] dark:text-[#F5F5F5] cursor-pointer"
                 >
                   <div className="flex flex-col gap-1">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#000000]/45 dark:text-[#F5F5F5]/45">
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#121212]/45 dark:text-[#F5F5F5]/45">
                       {faq.category}
                     </span>
                     <span className="text-xs sm:text-sm font-medium">{faq.q}</span>
@@ -196,13 +196,13 @@ export const FaqPage: React.FC = () => {
                   <ChevronDown
                     size={14}
                     strokeWidth={2}
-                    className={`text-[#000000]/50 dark:text-[#F5F5F5]/50 transition-transform duration-200 shrink-0 ${
+                    className={`text-[#121212]/50 dark:text-[#F5F5F5]/50 transition-transform duration-200 shrink-0 ${
                       isOpen ? 'rotate-180' : ''
                     }`}
                   />
                 </button>
                 {isOpen && (
-                  <div className="px-5 pb-4 text-xs text-[#000000]/65 dark:text-[#F5F5F5]/65 leading-relaxed border-t border-[#000000]/10 dark:border-[#F5F5F5]/10 pt-3">
+                  <div className="px-5 pb-4 text-xs text-[#121212]/65 dark:text-[#F5F5F5]/65 leading-relaxed border-t border-[#121212]/10 dark:border-[#F5F5F5]/10 pt-3">
                     {faq.a}
                   </div>
                 )}
@@ -211,11 +211,11 @@ export const FaqPage: React.FC = () => {
           })}
         </div>
       ) : (
-        <div className="py-14 text-center rounded-2xl border border-dashed border-[#000000]/15 dark:border-[#F5F5F5]/15 space-y-2">
-          <p className="text-xs font-medium text-[#000000] dark:text-[#F5F5F5]">
+        <div className="py-14 text-center rounded-2xl border border-dashed border-[#121212]/15 dark:border-[#F5F5F5]/15 space-y-2">
+          <p className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">
             No matching questions found
           </p>
-          <p className="text-xs text-[#000000]/55 dark:text-[#F5F5F5]/55">
+          <p className="text-xs text-[#121212]/55 dark:text-[#F5F5F5]/55">
             Try clearing your search or switching category.
           </p>
           <button
@@ -224,7 +224,7 @@ export const FaqPage: React.FC = () => {
               setFilterQuery('');
               setActiveCategory('All');
             }}
-            className="mt-2 h-7 px-3 rounded-full border border-[#000000]/15 dark:border-[#F5F5F5]/15 text-[11px] font-medium text-[#000000] dark:text-[#F5F5F5] cursor-pointer"
+            className="mt-2 h-7 px-3 rounded-full border border-[#121212]/15 dark:border-[#F5F5F5]/15 text-[11px] font-medium text-[#121212] dark:text-[#F5F5F5] cursor-pointer"
           >
             Reset filters
           </button>
@@ -232,12 +232,12 @@ export const FaqPage: React.FC = () => {
       )}
 
       {/* Helpful Footer CTA */}
-      <div className="mt-10 p-5 rounded-2xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.02] dark:bg-[#F5F5F5]/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mt-10 p-5 rounded-2xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.02] dark:bg-[#F5F5F5]/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+          <h2 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
             Still need help?
           </h2>
-          <p className="mt-0.5 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+          <p className="mt-0.5 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
             Check the full API guide or ask in GitHub Discussions.
           </p>
         </div>
@@ -245,7 +245,7 @@ export const FaqPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setActiveTab('docs')}
-            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] text-xs font-medium cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-xs font-medium cursor-pointer"
           >
             <span>Read Docs</span>
             <ArrowRight size={12} />
@@ -254,7 +254,7 @@ export const FaqPage: React.FC = () => {
             href="https://github.com/raunak-chaurasiya/Iconcraft/discussions"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center h-8 px-3.5 rounded-full border border-[#000000]/15 dark:border-[#F5F5F5]/15 text-xs font-medium text-[#000000] dark:text-[#F5F5F5] hover:bg-[#000000]/[0.05] dark:hover:bg-[#F5F5F5]/[0.08] transition-colors"
+            className="inline-flex items-center h-8 px-3.5 rounded-full border border-[#121212]/15 dark:border-[#F5F5F5]/15 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] hover:bg-[#121212]/[0.05] dark:hover:bg-[#F5F5F5]/[0.08] transition-colors"
           >
             GitHub Discussions
           </a>

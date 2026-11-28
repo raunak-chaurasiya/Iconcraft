@@ -1,6 +1,5 @@
 import React from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
-import { SlidersHorizontal } from 'lucide-react';
 import EyeTracker from '../ui/EyeTracker';
 import { AnimatedThemeToggler } from '../ui/animated-theme-toggler';
 import type { ActiveTab } from '../../types';
@@ -39,7 +38,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#000000]/10 bg-[#F5F5F5]/80 backdrop-blur-xl select-none transition-colors dark:border-[#F5F5F5]/12 dark:bg-[#000000]/80">
+    <header className="sticky top-0 z-40 w-full border-b border-[#121212]/10 bg-[#F5F5F5]/80 backdrop-blur-xl select-none transition-colors dark:border-[#F5F5F5]/12 dark:bg-[#121212]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
         {/* 1. Left: Brand Mark & Name with EyeTracker */}
         <div className="flex items-center gap-3 justify-self-start">
@@ -49,7 +48,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
           <button
             type="button"
             onClick={() => selectTab('icons')}
-            className="font-medium text-base tracking-tight text-[#000000] dark:text-[#F5F5F5] cursor-pointer hover:opacity-75 transition-opacity"
+            className="font-medium text-base tracking-tight text-[#121212] dark:text-[#F5F5F5] cursor-pointer hover:opacity-75 transition-opacity"
           >
             Iconcraft
           </button>
@@ -58,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
         {/* 2. Center: Segmented Pill Navigation (Desktop & Tablet) */}
         <nav
           aria-label="Primary navigation"
-          className="hidden sm:flex items-center gap-1 rounded-full border border-[#000000]/10 dark:border-[#F5F5F5]/12 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.05] p-1"
+          className="hidden sm:flex items-center gap-1 rounded-full border border-[#121212]/10 dark:border-[#F5F5F5]/12 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.05] p-1"
         >
           {navLinks.map((link) => {
             const isActive = activeTab === link.id && !showStudioView;
@@ -68,8 +67,8 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
                 type="button"
                 onClick={() => selectTab(link.id)}
                 className={`h-7 px-3.5 rounded-full text-xs transition-colors cursor-pointer ${isActive
-                  ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] font-medium'
-                  : 'text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5] font-normal'
+                  ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] font-medium'
+                  : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5] font-normal'
                   }`}
               >
                 {link.label}
@@ -86,7 +85,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Iconcraft on GitHub"
-            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] hover:bg-[#000000]/[0.09] dark:hover:bg-[#F5F5F5]/[0.12] border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000] dark:text-[#F5F5F5] text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-full bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] hover:bg-[#121212]/[0.09] dark:hover:bg-[#F5F5F5]/[0.12] border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212] dark:text-[#F5F5F5] text-xs font-medium transition-colors"
           >
             <GitHubLogo className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden sm:inline">GitHub</span>
@@ -96,7 +95,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
             theme={theme}
             onThemeChange={setTheme}
             duration={420}
-            className="w-8 h-8 rounded-full border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] text-[#000000]/75 dark:text-[#F5F5F5]/75 hover:text-[#000000] dark:hover:text-[#F5F5F5] hover:bg-[#000000]/[0.09] dark:hover:bg-[#F5F5F5]/[0.12] flex items-center justify-center transition-colors cursor-pointer"
+            className="w-8 h-8 rounded-full border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] text-[#121212]/75 dark:text-[#F5F5F5]/75 hover:text-[#121212] dark:hover:text-[#F5F5F5] hover:bg-[#121212]/[0.09] dark:hover:bg-[#F5F5F5]/[0.12] flex items-center justify-center transition-colors cursor-pointer"
             aria-label="Toggle theme"
             title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
           />

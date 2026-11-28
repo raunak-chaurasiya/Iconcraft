@@ -1,13 +1,18 @@
 import JSZip from 'jszip';
 import type { IconItem, CustomizerSettings } from '../types';
 import { generateExportCode } from './codegen';
+import { sanitizeFileStem, sanitizeIdentifier } from './normalizer';
 
 /**
  * Generates a clean consolidated import statement for all selected Lucide icons
  */
 export function generateConsolidatedImport(icons: IconItem[]): string {
-  const standardIcons = icons.filter((i) => !i.isCustom).map((i) => i.componentName);
-  const customIcons = icons.filter((i) => i.isCustom).map((i) => i.componentName);
+  const standardIcons = icons
+    .filter((i) => !i.isCustom)
+    .map((i) => sanitizeIdentifier(i.componentName));
+  const customIcons = icons
+    .filter((i) => i.isCustom)
+    .map((i) => sanitizeIdentifier(i.componentName));
 
   const lines: string[] = [];
 
@@ -30,10 +35,11 @@ export function generateConsolidatedImport(icons: IconItem[]): string {
 export function generateConsolidatedJsx(icons: IconItem[], settings: CustomizerSettings): string {
   return icons
     .map((icon) => {
+      const name = sanitizeIdentifier(icon.componentName);
       if (settings.exportFormat === 'jsx') {
-        return `<${icon.componentName} className="w-[${settings.size}px] h-[${settings.size}px] ${settings.color === 'currentColor' ? 'text-current' : ''}" strokeWidth={${settings.strokeWidth}} />`;
+        return `<${name} className="w-[${settings.size}px] h-[${settings.size}px] ${settings.color === 'currentColor' ? 'text-current' : ''}" strokeWidth={${settings.strokeWidth}} />`;
       }
-      return `<${icon.componentName} size={${settings.size}} strokeWidth={${settings.strokeWidth}} />`;
+      return `<${name} size={${settings.size}} strokeWidth={${settings.strokeWidth}} />`;
     })
     .join('\n');
 }
@@ -48,10 +54,10 @@ export async function downloadIconsZip(
   const zip = new JSZip();
   const folder = zip.folder('iconcraft-bundle') || zip;
 
-  icons.forEach((icon) => {
+  icons.forEach((icon, index) => {
     const code = generateExportCode(icon, settings);
     const ext = settings.exportFormat === 'svg' ? 'svg' : 'tsx';
-    const filename = `${icon.id}.${ext}`;
+    const filename = `${sanitizeFileStem(icon.id, `icon-${index + 1}`)}.${ext}`;
     folder.file(filename, code);
   });
 

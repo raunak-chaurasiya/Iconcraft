@@ -1,5 +1,8 @@
 import type { CustomizerSettings, IconItem } from '../types';
 import { getLucideIconNodes } from './catalog';
+import { sanitizeColor, sanitizeIdentifier, sanitizeSvgInnerMarkup } from './normalizer';
+
+const VALID_LINECAPS = new Set(['round', 'square', 'butt']);
 
 function renderLucideInnerSvg(componentName: string): string {
   const nodes = getLucideIconNodes(componentName);
@@ -16,26 +19,32 @@ function renderLucideInnerSvg(componentName: string): string {
 }
 
 export function generateExportCode(icon: IconItem, settings: CustomizerSettings): string {
-  const { strokeWidth, size, strokeLinecap, color, exportFormat } = settings;
+  const strokeWidth = Number.isFinite(settings.strokeWidth) ? settings.strokeWidth : 2;
+  const size = Number.isFinite(settings.size) ? settings.size : 24;
+  const strokeLinecap = VALID_LINECAPS.has(settings.strokeLinecap) ? settings.strokeLinecap : 'round';
+  const color = sanitizeColor(settings.color);
+  const componentName = sanitizeIdentifier(icon.componentName);
+  const safeRawSvg = icon.isCustom && icon.rawSvg ? sanitizeSvgInnerMarkup(icon.rawSvg) : '';
+  const { exportFormat } = settings;
 
   if (exportFormat === 'tsx') {
-    if (icon.isCustom && icon.rawSvg) {
+    if (icon.isCustom && safeRawSvg) {
       // Custom uploaded SVG -> Standalone production-ready React TSX component
       return `import React from 'react';
 
-export interface ${icon.componentName}Props extends React.SVGProps<SVGSVGElement> {
+export interface ${componentName}Props extends React.SVGProps<SVGSVGElement> {
   size?: number | string;
   strokeWidth?: number;
   color?: string;
 }
 
-export function ${icon.componentName}({
+export function ${componentName}({
   size = ${size},
   strokeWidth = ${strokeWidth},
-  color = '${color === 'currentColor' ? 'currentColor' : color}',
+  color = '${color}',
   className = '',
   ...props
-}: ${icon.componentName}Props) {
+}: ${componentName}Props) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -50,16 +59,16 @@ export function ${icon.componentName}({
       className={className}
       {...props}
     >
-      ${icon.rawSvg}
+      ${safeRawSvg}
     </svg>
   );
 }`;
     }
 
     // Standard Lucide icon import & snippet
-    return `import { ${icon.componentName} } from 'iconcraft-icons';
+    return `import { ${componentName} } from 'iconcraft-icons';
 
-<${icon.componentName}
+<${componentName}
   size={${size}}
   strokeWidth={${strokeWidth}}
   ${strokeLinecap !== 'round' ? `strokeLinecap="${strokeLinecap}"\n  ` : ''}${color !== 'currentColor' ? `color="${color}"\n  ` : ''}/>`;
@@ -67,7 +76,7 @@ export function ${icon.componentName}({
 
   if (exportFormat === 'svg') {
     const inner =
-      icon.isCustom && icon.rawSvg ? `  ${icon.rawSvg}` : renderLucideInnerSvg(icon.componentName);
+      icon.isCustom && safeRawSvg ? `  ${safeRawSvg}` : renderLucideInnerSvg(componentName);
 
     return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="${strokeWidth}" stroke-linecap="${strokeLinecap}" stroke-linejoin="round">
 ${inner}
@@ -76,7 +85,7 @@ ${inner}
 
   if (exportFormat === 'jsx') {
     // Tailwind JSX friendly format
-    return `<${icon.componentName}
+    return `<${componentName}
   className="w-[${size}px] h-[${size}px]"
   strokeWidth={${strokeWidth}}${color !== 'currentColor' ? `\n  color="${color}"` : ''}
 />`;

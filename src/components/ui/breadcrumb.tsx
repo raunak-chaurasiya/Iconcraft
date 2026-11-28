@@ -18,7 +18,7 @@ const BreadcrumbList = React.forwardRef<
   <ol
     ref={ref}
     className={cn(
-      "flex flex-wrap items-center gap-1.5 break-words text-xs text-[#000000]/55 dark:text-[#F5F5F5]/55 sm:gap-2.5",
+      "flex flex-wrap items-center gap-1.5 break-words text-xs text-[#121212]/55 dark:text-[#F5F5F5]/55 sm:gap-2.5",
       className
     )}
     {...props}
@@ -46,7 +46,7 @@ export interface BreadcrumbLinkProps extends React.AnchorHTMLAttributes<HTMLAnch
 const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
   ({ className, to, href, children, ...props }, ref) => {
     const classes = cn(
-      "transition-colors hover:text-[#000000] dark:hover:text-[#F5F5F5] font-medium cursor-pointer",
+      "transition-colors hover:text-[#121212] dark:hover:text-[#F5F5F5] font-medium cursor-pointer",
       className
     );
 
@@ -76,7 +76,7 @@ const BreadcrumbPage = React.forwardRef<
     role="link"
     aria-disabled="true"
     aria-current="page"
-    className={cn("font-medium text-[#000000] dark:text-[#F5F5F5]", className)}
+    className={cn("font-medium text-[#121212] dark:text-[#F5F5F5]", className)}
     {...props}
   />
 ));
@@ -90,7 +90,7 @@ const BreadcrumbSeparator = ({
   <li
     role="presentation"
     aria-hidden="true"
-    className={cn("[&>svg]:size-3.5 text-[#000000]/40 dark:text-[#F5F5F5]/40", className)}
+    className={cn("[&>svg]:size-3.5 text-[#121212]/40 dark:text-[#F5F5F5]/40", className)}
     {...props}
   >
     {children ?? <ChevronRight size={14} strokeWidth={1.75} />}
@@ -105,7 +105,7 @@ const BreadcrumbEllipsis = ({
   <span
     role="presentation"
     aria-hidden="true"
-    className={cn("flex h-7 w-7 items-center justify-center text-[#000000]/55 dark:text-[#F5F5F5]/55", className)}
+    className={cn("flex h-7 w-7 items-center justify-center text-[#121212]/55 dark:text-[#F5F5F5]/55", className)}
     {...props}
   >
     <MoreHorizontal className="h-4 w-4" />

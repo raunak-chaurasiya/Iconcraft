@@ -44,11 +44,11 @@ const RELEASES: DetailedRelease[] = [
     tag: 'latest',
     title: 'Monochrome studio refresh, click-to-edit modal, Bento grid & 3-column docs',
     description:
-      'Unified the entire app around a strict #F5F5F5 / #000000 palette with InterVariable (400–500), upgraded the catalog click flow into a full icon editor, and rebuilt documentation into a 3-column guide.',
+      'Unified the entire app around a strict #F5F5F5 / #121212 palette with InterVariable (400–500), upgraded the catalog click flow into a full icon editor, and rebuilt documentation into a 3-column guide.',
     summary:
       'Focused on clarity and day-to-day developer ergonomics: clicking any icon now opens a live editor for size, stroke, and color with real SVG path export, while the new Bento Grid demonstrates anatomy, SVG normalization, tree-shaking, and batch ZIP export directly on the landing page.',
     highlights: [
-      'Strict #F5F5F5 / #000000 light & dark theme with InterVariable (400–500)',
+      'Strict #F5F5F5 / #121212 light & dark theme with InterVariable (400–500)',
       'Click-to-edit IconDetailModal with live Size, Stroke, Color & real SVG path export',
       'Interactive 6-card FeatureBento with cursor-tracking BorderGlow',
       'Shadcn-style 3-column DocsPage with left navigation & On This Page scroll-spy',
@@ -231,15 +231,15 @@ export const ReleaseCatalogPage: React.FC = () => {
       </Breadcrumb>
 
       {/* Title */}
-      <div className="border-b border-[#000000]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8">
-        <div className="flex items-center gap-1.5 text-xs font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55 mb-2">
+      <div className="border-b border-[#121212]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8">
+        <div className="flex items-center gap-1.5 text-xs font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55 mb-2">
           <Tag size={13} strokeWidth={1.5} />
           <span>Release catalog</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
           Releases and detailed changelog
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-[#000000]/65 dark:text-[#F5F5F5]/65">
+        <p className="mt-2 text-xs sm:text-sm text-[#121212]/65 dark:text-[#F5F5F5]/65">
           Everything shipped in each version — features, bug fixes, bundle improvements, and affected modules.
         </p>
 
@@ -252,8 +252,8 @@ export const ReleaseCatalogPage: React.FC = () => {
               onClick={() => setSelectedTag(tag)}
               className={`h-7 px-2.5 rounded text-xs font-mono transition-colors cursor-pointer ${
                 selectedTag === tag
-                  ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]'
-                  : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+                  ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212]'
+                  : 'text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
               }`}
             >
               {tag === 'all'
@@ -271,7 +271,7 @@ export const ReleaseCatalogPage: React.FC = () => {
       </div>
 
       {/* Release Timeline Cards */}
-      <div className="space-y-6 relative before:absolute before:left-2 before:top-3 before:bottom-3 before:w-px before:bg-[#000000]/12 dark:before:bg-[#F5F5F5]/14">
+      <div className="space-y-6 relative before:absolute before:left-2 before:top-3 before:bottom-3 before:w-px before:bg-[#121212]/12 dark:before:bg-[#F5F5F5]/14">
         {RELEASES.map((rel) => {
           const visibleChanges =
             selectedTag === 'all'
@@ -284,26 +284,26 @@ export const ReleaseCatalogPage: React.FC = () => {
 
           return (
             <div key={rel.version} className="relative pl-7 group">
-              <div className="absolute left-2 top-2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000] dark:border-[#F5F5F5]" />
+              <div className="absolute left-2 top-2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212] dark:border-[#F5F5F5]" />
 
-              <div className="p-5 rounded-xl bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14 space-y-4">
+              <div className="p-5 rounded-xl bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14 space-y-4">
                 {/* Header Row */}
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+                    <span className="font-mono text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                       {rel.version}
                     </span>
                     {rel.tag === 'latest' && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000]">
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212]">
                         Latest
                       </span>
                     )}
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000]/55 dark:text-[#F5F5F5]/55 tabular-nums">
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/55 dark:text-[#F5F5F5]/55 tabular-nums">
                       {visibleChanges.length} {visibleChanges.length === 1 ? 'change' : 'changes'}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-3 text-[11px] font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55 tabular-nums">
+                  <div className="flex items-center gap-3 text-[11px] font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55 tabular-nums">
                     <span className="flex items-center gap-1">
                       <Calendar size={12} strokeWidth={1.5} />
                       {rel.date}
@@ -312,7 +312,7 @@ export const ReleaseCatalogPage: React.FC = () => {
                       href={rel.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-1 text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors"
+                      className="flex items-center gap-1 text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors"
                     >
                       <GitCommit size={12} strokeWidth={1.5} />
                       <span>GitHub</span>
@@ -323,25 +323,25 @@ export const ReleaseCatalogPage: React.FC = () => {
 
                 {/* Title & Overview */}
                 <div>
-                  <h2 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+                  <h2 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                     {rel.title}
                   </h2>
-                  <p className="mt-1 text-xs text-[#000000]/65 dark:text-[#F5F5F5]/65 leading-relaxed">
+                  <p className="mt-1 text-xs text-[#121212]/65 dark:text-[#F5F5F5]/65 leading-relaxed">
                     {rel.description}
                   </p>
                 </div>
 
                 {/* Changes List with Detailed Explanations */}
-                <div className="space-y-3 pt-3 border-t border-[#000000]/10 dark:border-[#F5F5F5]/10">
+                <div className="space-y-3 pt-3 border-t border-[#121212]/10 dark:border-[#F5F5F5]/10">
                   {visibleChanges.map((change, idx) => (
                     <div key={idx} className="space-y-1">
-                      <div className="flex items-start gap-2 text-xs text-[#000000] dark:text-[#F5F5F5]">
-                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#000000]/75 dark:text-[#F5F5F5]/75 uppercase shrink-0">
+                      <div className="flex items-start gap-2 text-xs text-[#121212] dark:text-[#F5F5F5]">
+                        <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#121212]/75 dark:text-[#F5F5F5]/75 uppercase shrink-0">
                           {change.type}
                         </span>
                         <span className="font-medium leading-relaxed">{change.text}</span>
                       </div>
-                      <p className="pl-11 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
+                      <p className="pl-11 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
                         {change.detail}
                       </p>
                     </div>
@@ -349,11 +349,11 @@ export const ReleaseCatalogPage: React.FC = () => {
                 </div>
 
                 {/* Expandable Technical Notes */}
-                <div className="pt-2 border-t border-[#000000]/10 dark:border-[#F5F5F5]/10">
+                <div className="pt-2 border-t border-[#121212]/10 dark:border-[#F5F5F5]/10">
                   <button
                     type="button"
                     onClick={() => toggleDetails(rel.version)}
-                    className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#000000]/65 dark:text-[#F5F5F5]/65 hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#121212]/65 dark:text-[#F5F5F5]/65 hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                   >
                     <ChevronDown
                       size={13}
@@ -363,35 +363,35 @@ export const ReleaseCatalogPage: React.FC = () => {
                   </button>
 
                   {isExpanded && (
-                    <div className="mt-3 p-3.5 rounded-lg bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04] border border-[#000000]/10 dark:border-[#F5F5F5]/12 space-y-3 text-xs">
-                      <p className="text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                    <div className="mt-3 p-3.5 rounded-lg bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.04] border border-[#121212]/10 dark:border-[#F5F5F5]/12 space-y-3 text-xs">
+                      <p className="text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                         {rel.summary}
                       </p>
 
                       <div className="space-y-1.5">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#000000]/50 dark:text-[#F5F5F5]/50">
+                        <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-wider text-[#121212]/50 dark:text-[#F5F5F5]/50">
                           <Layers size={11} />
                           <span>Key highlights</span>
                         </div>
-                        <ul className="space-y-1 pl-4 list-disc text-[#000000]/65 dark:text-[#F5F5F5]/65">
+                        <ul className="space-y-1 pl-4 list-disc text-[#121212]/65 dark:text-[#F5F5F5]/65">
                           {rel.highlights.map((item) => (
                             <li key={item}>{item}</li>
                           ))}
                         </ul>
                       </div>
 
-                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#000000]/10 dark:border-[#F5F5F5]/10">
+                      <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#121212]/10 dark:border-[#F5F5F5]/10">
                         <div className="flex flex-wrap items-center gap-1.5">
                           {rel.affectedAreas.map((area) => (
                             <code
                               key={area}
-                              className="px-1.5 py-0.5 rounded bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14 font-mono text-[10px] text-[#000000]/70 dark:text-[#F5F5F5]/70"
+                              className="px-1.5 py-0.5 rounded bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14 font-mono text-[10px] text-[#121212]/70 dark:text-[#F5F5F5]/70"
                             >
                               {area}
                             </code>
                           ))}
                         </div>
-                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#000000]/65 dark:text-[#F5F5F5]/65">
+                        <span className="inline-flex items-center gap-1 font-mono text-[10px] text-[#121212]/65 dark:text-[#F5F5F5]/65">
                           <Terminal size={11} />
                           {rel.installCmd}
                         </span>

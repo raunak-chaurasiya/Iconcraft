@@ -2,22 +2,33 @@ import React, { useState } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { ALL_LUCIDE_ICONS } from '../../engine/catalog';
 import * as LucideIcons from 'lucide-react';
-import { Copy, Sun, Moon } from 'lucide-react';
+import { Check, Copy, Sun, Moon } from 'lucide-react';
 import { generateExportCode } from '../../engine/codegen';
+import type { IconItem } from '../../types';
 
-export const ContextPreview: React.FC = () => {
-  const { selectedIcon, settings, showToast } = useStudioStore();
-  const [previewTheme, setPreviewTheme] = useState<'dark' | 'light'>('dark');
+interface ContextPreviewProps {
+  icon?: IconItem | null;
+  compact?: boolean;
+}
 
-  // If no icon selected, default to the first one in the library
-  const currentIcon = selectedIcon || ALL_LUCIDE_ICONS[0];
+export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = false }) => {
+  const { selectedIcon, settings, showToast, theme } = useStudioStore();
+  const [surfaceOverride, setSurfaceOverride] = useState<'dark' | 'light' | null>(null);
+  const [copiedPattern, setCopiedPattern] = useState(false);
+
+  const previewTheme = surfaceOverride ?? theme;
+
+  const currentIcon = icon || selectedIcon || ALL_LUCIDE_ICONS[0];
+  const isCustomColor = settings.color !== 'currentColor';
+  const customColorProp = isCustomColor ? settings.color : undefined;
 
   const IconComponent =
     // @ts-expect-error dynamic component access
     (LucideIcons[currentIcon.componentName] as React.ElementType) || LucideIcons.Sparkles;
 
-  const renderIcon = (size: number, extraStroke?: number) => {
-    const stroke = extraStroke ?? settings.strokeWidth;
+  const renderIcon = (size: number, useCurrentColorOnly = false) => {
+    const strokeColor = !useCurrentColorOnly && customColorProp ? customColorProp : 'currentColor';
+
     if (currentIcon.isCustom && currentIcon.rawSvg) {
       return (
         <svg
@@ -26,19 +37,21 @@ export const ContextPreview: React.FC = () => {
           height={size}
           viewBox="0 0 24 24"
           fill="none"
-          stroke="currentColor"
-          strokeWidth={stroke}
+          stroke={strokeColor}
+          strokeWidth={settings.strokeWidth}
           strokeLinecap={settings.strokeLinecap}
           strokeLinejoin="round"
           dangerouslySetInnerHTML={{ __html: currentIcon.rawSvg }}
         />
       );
     }
+
     return (
       <IconComponent
         size={size}
-        strokeWidth={stroke}
+        strokeWidth={settings.strokeWidth}
         strokeLinecap={settings.strokeLinecap}
+        color={strokeColor}
       />
     );
   };
@@ -49,194 +62,215 @@ export const ContextPreview: React.FC = () => {
     showToast(`Copied ${currentIcon.componentName}`, code);
   };
 
+  const handleCopyButtonPattern = async () => {
+    const snippet = `<button className="inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium">\n  <${currentIcon.componentName} size={${Math.min(settings.size, 20)}} strokeWidth={${settings.strokeWidth}} />\n  <span>${currentIcon.name}</span>\n</button>`;
+    await navigator.clipboard.writeText(snippet);
+    setCopiedPattern(true);
+    setTimeout(() => setCopiedPattern(false), 1400);
+    showToast(`Copied ${currentIcon.componentName} UI snippet`, snippet);
+  };
+
+  const isDarkSurface = previewTheme === 'dark';
+  const surfaceBg = isDarkSurface
+    ? 'bg-[#121212] border-[#F5F5F5]/15 text-[#F5F5F5]'
+    : 'bg-[#F5F5F5] border-[#121212]/15 text-[#121212]';
+  const subtleBox = isDarkSurface
+    ? 'bg-[#F5F5F5]/[0.04] border-[#F5F5F5]/12'
+    : 'bg-[#121212]/[0.03] border-[#121212]/12';
+
   return (
-    <div className="space-y-5 select-none">
-      {/* Active Icon Header */}
-      <div className="flex items-center justify-between p-3 rounded-xl bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-lg bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] border border-[#000000]/15 dark:border-[#F5F5F5]/15 flex items-center justify-center text-[#000000] dark:text-[#F5F5F5]">
-            {renderIcon(22)}
+    <div className={`${compact ? 'space-y-3' : 'space-y-5'} select-none`}>
+      {!compact && (
+        <div className="flex items-center justify-between p-3 rounded-xl bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-lg bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] border border-[#121212]/15 dark:border-[#F5F5F5]/15 flex items-center justify-center text-[#121212] dark:text-[#F5F5F5]">
+              {renderIcon(22)}
+            </div>
+            <div>
+              <h4 className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">{currentIcon.name}</h4>
+              <span className="text-[10px] font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55">
+                &lt;{currentIcon.componentName} /&gt;
+              </span>
+            </div>
           </div>
-          <div>
-            <h4 className="text-xs font-medium text-[#000000] dark:text-[#F5F5F5]">{currentIcon.name}</h4>
-            <span className="text-[10px] font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55">
-              &lt;{currentIcon.componentName} /&gt;
-            </span>
-          </div>
-        </div>
 
-        <button
-          onClick={handleCopy}
-          className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#000000] dark:bg-[#F5F5F5] hover:opacity-85 text-[#F5F5F5] dark:text-[#000000] text-xs font-medium transition-opacity cursor-pointer"
-          title="Copy component code"
-        >
-          <Copy size={12} />
-          <span>Copy</span>
-        </button>
-      </div>
-
-      {/* Surface Theme Toggle (Dark vs Light) */}
-      <div className="flex items-center justify-between">
-        <span className="text-xs font-medium text-[#000000]/65 dark:text-[#F5F5F5]/65">Surface Theme</span>
-        <div className="flex items-center bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14 rounded-lg p-0.5 text-xs">
           <button
-            onClick={() => setPreviewTheme('dark')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewTheme === 'dark'
-              ? 'bg-[#000000] text-[#F5F5F5] font-medium'
-              : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
-              }`}
+            type="button"
+            onClick={handleCopy}
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#121212] dark:bg-[#F5F5F5] hover:opacity-85 text-[#F5F5F5] dark:text-[#121212] text-xs font-medium transition-opacity cursor-pointer"
+            title="Copy component code"
           >
-            <Moon size={12} />
-            <span>Dark</span>
-          </button>
-          <button
-            onClick={() => setPreviewTheme('light')}
-            className={`flex items-center gap-1 px-2.5 py-1 rounded-md transition-all cursor-pointer ${previewTheme === 'light'
-              ? 'bg-[#F5F5F5] text-[#000000] border border-[#000000]/15 font-medium'
-              : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
-              }`}
-          >
-            <Sun size={12} />
-            <span>Light</span>
+            <Copy size={12} />
+            <span>Copy</span>
           </button>
         </div>
-      </div>
+      )}
 
-      {/* Real-World UI Mockup Container */}
-      <div
-        className={`p-4 rounded-xl border transition-colors space-y-4 ${previewTheme === 'dark'
-          ? 'bg-[#000000] border-[#F5F5F5]/15 text-[#F5F5F5]'
-          : 'bg-[#F5F5F5] border-[#000000]/15 text-[#000000]'
-          }`}
-      >
-        {/* 1. Button Mockups */}
-        <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
-            Buttons
-          </div>
-          <div className="flex flex-wrap gap-2">
-            {/* Primary Action Button */}
+      {/* Surface Theme Toggle & Pattern Copy */}
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-medium text-[#121212]/65 dark:text-[#F5F5F5]/65">
+          Website Surface
+        </span>
+        <div className="flex items-center gap-1.5">
+          <div className="flex items-center bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14 rounded-lg p-0.5 text-[11px]">
             <button
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm transition-all cursor-pointer ${previewTheme === 'dark'
-                ? 'bg-[#F5F5F5] text-[#000000] hover:opacity-85'
-                : 'bg-[#000000] text-[#F5F5F5] hover:opacity-85'
+              type="button"
+              onClick={() => setSurfaceOverride('light')}
+              className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition-all cursor-pointer ${!isDarkSurface
+                  ? 'bg-[#F5F5F5] text-[#121212] border border-[#121212]/15 font-medium'
+                  : 'text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
                 }`}
             >
-              {renderIcon(15)}
-              <span>Primary Action</span>
+              <Sun size={11} />
+              <span>Light</span>
             </button>
-
-            {/* Outline Button */}
             <button
-              className={`flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium border transition-all cursor-pointer ${previewTheme === 'dark'
-                ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06] text-[#F5F5F5] hover:bg-[#F5F5F5]/12'
-                : 'border-[#000000]/20 bg-[#000000]/[0.04] text-[#000000] hover:bg-[#000000]/[0.08]'
+              type="button"
+              onClick={() => setSurfaceOverride('dark')}
+              className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition-all cursor-pointer ${isDarkSurface
+                  ? 'bg-[#121212] text-[#F5F5F5] border border-[#F5F5F5]/15 font-medium'
+                  : 'text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
+                }`}
+            >
+              <Moon size={11} />
+              <span>Dark</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Real-World Website Mockup Container */}
+      <div className={`p-3.5 rounded-xl border transition-colors space-y-3.5 ${surfaceBg}`}>
+        {/* 1. Mini Website Navbar */}
+        <div className={`flex items-center justify-between px-3 py-2 rounded-lg border ${subtleBox}`}>
+          <div className="flex items-center gap-2 min-w-0">
+            <span
+              className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${isDarkSurface ? 'bg-[#F5F5F5] text-[#121212]' : 'bg-[#121212] text-[#F5F5F5]'
+                }`}
+            >
+              {renderIcon(13, !isCustomColor)}
+            </span>
+            <span className="text-[11px] font-medium truncate">acme.app</span>
+            <span className="text-[10px] opacity-35">/</span>
+            <span className="text-[11px] opacity-60 truncate">{currentIcon.name}</span>
+          </div>
+          <div className="flex items-center gap-2 shrink-0 text-[10px] opacity-60">
+            <span className="hidden sm:inline">Docs</span>
+            <span className={`p-1 rounded border ${subtleBox}`}>{renderIcon(13)}</span>
+          </div>
+        </div>
+
+        {/* 2. Button Pairings */}
+        <div className="space-y-1.5">
+          <div className="flex items-center justify-between">
+            <span className="text-[10px] font-mono uppercase tracking-wider opacity-55 font-medium">
+              Buttons
+            </span>
+            <button
+              type="button"
+              onClick={handleCopyButtonPattern}
+              className="inline-flex items-center gap-1 text-[10px] font-mono opacity-65 hover:opacity-100 transition-opacity cursor-pointer"
+            >
+              {copiedPattern ? <Check size={10} /> : <Copy size={10} />}
+              <span>{copiedPattern ? 'Copied JSX' : 'Copy JSX'}</span>
+            </button>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium ${isDarkSurface ? 'bg-[#F5F5F5] text-[#121212]' : 'bg-[#121212] text-[#F5F5F5]'
+                }`}
+            >
+              {renderIcon(14, !isCustomColor)}
+              <span>Primary</span>
+            </span>
+
+            <span
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium border ${isDarkSurface
+                  ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06]'
+                  : 'border-[#121212]/20 bg-[#121212]/[0.04]'
                 }`}
             >
               <span>Explore</span>
-              {renderIcon(14)}
-            </button>
+              {renderIcon(13)}
+            </span>
 
-            {/* Icon-Only Button */}
-            <button
-              className={`p-2 rounded-lg border transition-all cursor-pointer ${previewTheme === 'dark'
-                ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06] text-[#F5F5F5]'
-                : 'border-[#000000]/20 bg-[#000000]/[0.04] text-[#000000]'
-                }`}
-            >
-              {renderIcon(16)}
-            </button>
-          </div>
-        </div>
-
-        {/* 2. Input Field Mockup */}
-        <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
-            Form Input Field
-          </div>
-          <div
-            className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border text-xs ${previewTheme === 'dark'
-              ? 'bg-[#000000] border-[#F5F5F5]/20 text-[#F5F5F5]'
-              : 'bg-[#F5F5F5] border-[#000000]/20 text-[#000000]'
-              }`}
-          >
-            <div className="opacity-60">{renderIcon(15)}</div>
-            <span className="opacity-45">Filter items or enter query...</span>
-          </div>
-        </div>
-
-        {/* 3. Navigation Sidebar Item */}
-        <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
-            Sidebar Nav Item
-          </div>
-          <div
-            className={`flex items-center justify-between px-3 py-2 rounded-lg text-xs font-medium ${previewTheme === 'dark'
-              ? 'bg-[#F5F5F5]/[0.08] text-[#F5F5F5] border border-[#F5F5F5]/15'
-              : 'bg-[#000000]/[0.06] text-[#000000] border border-[#000000]/15'
-              }`}
-          >
-            <div className="flex items-center gap-2.5">
-              <div>{renderIcon(16)}</div>
-              <span className="font-medium">{currentIcon.name}</span>
-            </div>
             <span
-              className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-medium ${previewTheme === 'dark'
-                ? 'bg-[#F5F5F5] text-[#000000]'
-                : 'bg-[#000000] text-[#F5F5F5]'
+              className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border ${isDarkSurface
+                  ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06]'
+                  : 'border-[#121212]/20 bg-[#121212]/[0.04]'
                 }`}
+              aria-hidden="true"
             >
-              Active
+              {renderIcon(15)}
             </span>
           </div>
         </div>
 
-        {/* 4. Alert / Notification Card */}
+        {/* 3. Command Input / Menu Row */}
         <div className="space-y-1.5">
-          <div className="text-[10px] font-mono uppercase tracking-wider opacity-60 font-medium">
-            Alert Badge
+          <div className="text-[10px] font-mono uppercase tracking-wider opacity-55 font-medium">
+            Search & Command Row
           </div>
-          <div
-            className={`flex items-center gap-2.5 p-2.5 rounded-lg border text-xs ${previewTheme === 'dark'
-              ? 'bg-[#F5F5F5]/[0.05] border-[#F5F5F5]/20 text-[#F5F5F5]'
-              : 'bg-[#000000]/[0.04] border-[#000000]/20 text-[#000000]'
-              }`}
-          >
-            <div className="shrink-0">{renderIcon(16)}</div>
-            <span className="text-[11px] leading-tight">
-              Action verified. Icon rendered smoothly with current stroke weight.
-            </span>
+          <div className={`rounded-lg border overflow-hidden ${subtleBox}`}>
+            <div
+              className={`flex items-center justify-between gap-2 px-3 py-2 border-b text-[11px] ${isDarkSurface ? 'border-[#F5F5F5]/10' : 'border-[#121212]/10'
+                }`}
+            >
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="opacity-70 shrink-0">{renderIcon(14)}</span>
+                <span className="opacity-50 truncate">Search {currentIcon.name} actions...</span>
+              </div>
+              <kbd
+                className={`text-[9px] font-mono px-1.5 py-0.5 rounded border shrink-0 opacity-65 ${isDarkSurface ? 'border-[#F5F5F5]/15' : 'border-[#121212]/15'
+                  }`}
+              >
+                ⌘K
+              </kbd>
+            </div>
+            <div className="flex items-center justify-between px-3 py-2 text-[11px]">
+              <div className="flex items-center gap-2">
+                {renderIcon(15)}
+                <span className="font-medium">{currentIcon.componentName}</span>
+              </div>
+              <span
+                className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-medium ${isDarkSurface ? 'bg-[#F5F5F5] text-[#121212]' : 'bg-[#121212] text-[#F5F5F5]'
+                  }`}
+              >
+                Active
+              </span>
+            </div>
           </div>
+        </div>
+
+        {/* 4. Notification Pill */}
+        <div className={`flex items-center gap-2.5 px-3 py-2 rounded-lg border text-[11px] ${subtleBox}`}>
+          <div className="shrink-0">{renderIcon(15)}</div>
+          <span className="opacity-80 truncate">
+            Rendered at {settings.strokeWidth}px stroke width with {settings.strokeLinecap} caps.
+          </span>
         </div>
       </div>
 
-      {/* Size Scale Matrix */}
-      <div className="space-y-2 p-3.5 rounded-xl bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14">
-        <div className="flex items-center justify-between text-xs font-medium text-[#000000]/75 dark:text-[#F5F5F5]/75">
+      {/* Optical Size Scale */}
+      <div className="space-y-1.5 px-3.5 py-2.5 rounded-xl bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14">
+        <div className="flex items-center justify-between text-[11px] font-medium text-[#121212]/75 dark:text-[#F5F5F5]/75">
           <span>Optical Size Scale</span>
-          <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">16px to 48px</span>
+          <span className="text-[10px] font-mono text-[#121212]/50 dark:text-[#F5F5F5]/50">14px – 32px</span>
         </div>
-        <div className="flex items-end justify-between pt-2 px-2 text-[#000000] dark:text-[#F5F5F5]">
-          <div className="flex flex-col items-center gap-1.5">
-            {renderIcon(16)}
-            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">16</span>
-          </div>
-          <div className="flex flex-col items-center gap-1.5">
-            {renderIcon(20)}
-            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">20</span>
-          </div>
-          <div className="flex flex-col items-center gap-1.5">
-            {renderIcon(24)}
-            <span className="text-[10px] font-mono text-[#000000] dark:text-[#F5F5F5] font-medium">24</span>
-          </div>
-          <div className="flex flex-col items-center gap-1.5">
-            {renderIcon(32)}
-            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">32</span>
-          </div>
-          <div className="flex flex-col items-center gap-1.5">
-            {renderIcon(40)}
-            <span className="text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">40</span>
-          </div>
+        <div className="flex items-end justify-between pt-1 px-1 text-[#121212] dark:text-[#F5F5F5]">
+          {[14, 16, 20, 24, 32].map((sz) => (
+            <div key={sz} className="flex flex-col items-center gap-1">
+              {renderIcon(sz)}
+              <span
+                className={`text-[10px] font-mono tabular-nums ${sz === 24
+                    ? 'text-[#121212] dark:text-[#F5F5F5] font-medium'
+                    : 'text-[#121212]/50 dark:text-[#F5F5F5]/50'
+                  }`}
+              >
+                {sz}
+              </span>
+            </div>
+          ))}
         </div>
       </div>
     </div>

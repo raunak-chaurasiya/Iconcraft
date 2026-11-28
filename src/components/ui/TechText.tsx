@@ -153,7 +153,7 @@ const TechText = ({
  const fontFor = (s, size) => `${s.fontWeight} ${size}px ${family(s)}`;
 
  const palette = s => {
-   const current = getComputedStyle(container).color || '#000000';
+   const current = getComputedStyle(container).color || '#121212';
    const pick = value => (!value || INHERIT.test(String(value).trim()) ? current : value);
    return { ink: pick(s.color), accent: pick(s.accentColor) };
  };

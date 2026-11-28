@@ -74,14 +74,14 @@ export const IconCatalogSection: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6">
         <div>
           <div className="flex items-center gap-2">
-            <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
+            <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
               Icon Catalog
             </h2>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.08] border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000]/70 dark:text-[#F5F5F5]/70 font-medium uppercase">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.08] border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/70 dark:text-[#F5F5F5]/70 font-medium uppercase">
               MIT
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+          <p className="mt-1 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
             Click any icon to edit size, stroke, color, or copy code
           </p>
         </div>
@@ -90,7 +90,7 @@ export const IconCatalogSection: React.FC = () => {
         <div className="relative w-full sm:w-72">
           <Search
             size={14}
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#000000]/45 dark:text-[#F5F5F5]/45"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#121212]/45 dark:text-[#F5F5F5]/45"
           />
           <input
             ref={searchInputRef}
@@ -98,9 +98,9 @@ export const IconCatalogSection: React.FC = () => {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search 2,000+ icons..."
-            className="w-full h-10 bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14 rounded-full pl-9 pr-12 text-xs text-[#000000] dark:text-[#F5F5F5] placeholder-[#000000]/40 dark:placeholder-[#F5F5F5]/40 focus:outline-none focus:border-[#000000]/40 dark:focus:border-[#F5F5F5]/40 transition-colors"
+            className="w-full h-10 bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14 rounded-full pl-9 pr-12 text-xs text-[#121212] dark:text-[#F5F5F5] placeholder-[#121212]/40 dark:placeholder-[#F5F5F5]/40 focus:outline-none focus:border-[#121212]/40 dark:focus:border-[#F5F5F5]/40 transition-colors"
           />
-          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50 bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14 rounded shadow-2xs">
+          <kbd className="absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-[10px] font-mono text-[#121212]/50 dark:text-[#F5F5F5]/50 bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14 rounded shadow-2xs">
             ⌘K
           </kbd>
         </div>
@@ -116,8 +116,8 @@ export const IconCatalogSection: React.FC = () => {
           <button
             onClick={() => setActiveCategory('all')}
             className={`h-8 px-4 rounded-full font-medium transition-colors cursor-pointer shrink-0 ${activeCategory === 'all'
-              ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] shadow-xs'
-              : 'bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] text-[#000000]/65 dark:text-[#F5F5F5]/65 hover:text-[#000000] dark:hover:text-[#F5F5F5] border border-[#000000]/12 dark:border-[#F5F5F5]/14'
+              ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] shadow-xs'
+              : 'bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] text-[#121212]/65 dark:text-[#F5F5F5]/65 hover:text-[#121212] dark:hover:text-[#F5F5F5] border border-[#121212]/12 dark:border-[#F5F5F5]/14'
               }`}
           >
             All
@@ -127,8 +127,8 @@ export const IconCatalogSection: React.FC = () => {
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
               className={`h-8 px-4 rounded-full font-medium transition-colors cursor-pointer shrink-0 ${activeCategory === cat.id
-                ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] shadow-xs'
-                : 'bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] text-[#000000]/65 dark:text-[#F5F5F5]/65 hover:text-[#000000] dark:hover:text-[#F5F5F5] border border-[#000000]/12 dark:border-[#F5F5F5]/14'
+                ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] shadow-xs'
+                : 'bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] text-[#121212]/65 dark:text-[#F5F5F5]/65 hover:text-[#121212] dark:hover:text-[#F5F5F5] border border-[#121212]/12 dark:border-[#F5F5F5]/14'
                 }`}
             >
               {cat.name}
@@ -136,24 +136,24 @@ export const IconCatalogSection: React.FC = () => {
           ))}
         </div>
         {canScrollLeft && (
-          <div className="absolute inset-y-0 left-0 z-10 flex items-start bg-gradient-to-r from-[#F5F5F5] via-[#F5F5F5]/90 to-transparent pt-1 dark:from-[#000000] dark:via-[#000000]/90">
+          <div className="absolute inset-y-0 left-0 z-10 flex items-start bg-gradient-to-r from-[#F5F5F5] via-[#F5F5F5]/90 to-transparent pt-1 dark:from-[#121212] dark:via-[#121212]/90">
             <button
               type="button"
               onClick={() => categoryScrollRef.current?.scrollBy({ left: -240, behavior: 'smooth' })}
               aria-label="Scroll categories left"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#000000]/15 bg-[#F5F5F5]/90 text-[#000000] shadow-sm dark:border-[#F5F5F5]/15 dark:bg-[#000000]/90 dark:text-[#F5F5F5]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#121212]/15 bg-[#F5F5F5]/90 text-[#121212] shadow-sm dark:border-[#F5F5F5]/15 dark:bg-[#121212]/90 dark:text-[#F5F5F5]"
             >
               <ChevronLeft size={15} />
             </button>
           </div>
         )}
         {canScrollRight && (
-          <div className="absolute inset-y-0 right-0 z-10 flex items-start bg-gradient-to-l from-[#F5F5F5] via-[#F5F5F5]/90 to-transparent pt-1 dark:from-[#000000] dark:via-[#000000]/90">
+          <div className="absolute inset-y-0 right-0 z-10 flex items-start bg-gradient-to-l from-[#F5F5F5] via-[#F5F5F5]/90 to-transparent pt-1 dark:from-[#121212] dark:via-[#121212]/90">
             <button
               type="button"
               onClick={() => categoryScrollRef.current?.scrollBy({ left: 240, behavior: 'smooth' })}
               aria-label="Scroll categories right"
-              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#000000]/15 bg-[#F5F5F5]/90 text-[#000000] shadow-sm dark:border-[#F5F5F5]/15 dark:bg-[#000000]/90 dark:text-[#F5F5F5]"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#121212]/15 bg-[#F5F5F5]/90 text-[#121212] shadow-sm dark:border-[#F5F5F5]/15 dark:bg-[#121212]/90 dark:text-[#F5F5F5]"
             >
               <ChevronRight size={15} />
             </button>
@@ -175,7 +175,7 @@ export const IconCatalogSection: React.FC = () => {
             <div className="pt-8 pb-4 flex justify-center">
               <button
                 onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
-                className="h-10 px-6 rounded-full bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#000000]/10 dark:hover:bg-[#F5F5F5]/15 border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-xs font-medium text-[#000000] dark:text-[#F5F5F5] transition-colors flex items-center gap-2 cursor-pointer shadow-2xs"
+                className="h-10 px-6 rounded-full bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#121212]/10 dark:hover:bg-[#F5F5F5]/15 border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] transition-colors flex items-center gap-2 cursor-pointer shadow-2xs"
               >
                 <span className="tabular-nums">Load more ({filteredIcons.length - visibleCount} remaining)</span>
                 <ChevronDown size={14} />
@@ -184,12 +184,12 @@ export const IconCatalogSection: React.FC = () => {
           )}
         </div>
       ) : (
-        <div className="py-16 flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#000000]/15 dark:border-[#F5F5F5]/15 rounded-3xl bg-[#000000]/[0.02] dark:bg-[#F5F5F5]/[0.03]">
-          <Sparkles size={24} className="text-[#000000]/45 dark:text-[#F5F5F5]/45 mb-2" />
-          <h3 className="text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+        <div className="py-16 flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#121212]/15 dark:border-[#F5F5F5]/15 rounded-3xl bg-[#121212]/[0.02] dark:bg-[#F5F5F5]/[0.03]">
+          <Sparkles size={24} className="text-[#121212]/45 dark:text-[#F5F5F5]/45 mb-2" />
+          <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
             No icons found
           </h3>
-          <p className="text-xs text-[#000000]/55 dark:text-[#F5F5F5]/55 mt-1">
+          <p className="text-xs text-[#121212]/55 dark:text-[#F5F5F5]/55 mt-1">
             Try a different keyword or select another category.
           </p>
         </div>

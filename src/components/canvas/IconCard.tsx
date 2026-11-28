@@ -63,12 +63,12 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
     <div
       onClick={handleClick}
       className={`group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl sm:rounded-3xl border transition-all duration-150 cursor-pointer select-none aspect-square shadow-2xs ${copied
-        ? 'bg-[#000000]/[0.08] dark:bg-[#F5F5F5]/[0.1] border-[#000000] dark:border-[#F5F5F5] ring-2 ring-[#000000]/15 dark:ring-[#F5F5F5]/15'
+        ? 'bg-[#121212]/[0.08] dark:bg-[#F5F5F5]/[0.1] border-[#121212] dark:border-[#F5F5F5] ring-2 ring-[#121212]/15 dark:ring-[#F5F5F5]/15'
         : isInTray
-          ? 'bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] border-[#000000]/35 dark:border-[#F5F5F5]/35'
+          ? 'bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] border-[#121212]/35 dark:border-[#F5F5F5]/35'
           : isSelected
-            ? 'bg-[#000000]/[0.04] dark:bg-[#F5F5F5]/[0.06] border-[#000000] dark:border-[#F5F5F5] ring-1 ring-[#000000]/15 dark:ring-[#F5F5F5]/15'
-            : 'bg-[#F5F5F5] dark:bg-[#000000] border-[#000000]/12 dark:border-[#F5F5F5]/14 hover:border-[#000000]/35 dark:hover:border-[#F5F5F5]/35 hover:shadow-xs'
+            ? 'bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border-[#121212] dark:border-[#F5F5F5] ring-1 ring-[#121212]/15 dark:ring-[#F5F5F5]/15'
+            : 'bg-[#F5F5F5] dark:bg-[#121212] border-[#121212]/12 dark:border-[#F5F5F5]/14 hover:border-[#121212]/35 dark:hover:border-[#F5F5F5]/35 hover:shadow-xs'
         }`}
     >
       {/* Top Left: Tray toggle button */}
@@ -76,8 +76,8 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
         onClick={handleTrayToggle}
         title={isInTray ? 'Remove from tray' : 'Add to batch tray'}
         className={`absolute top-2 left-2 w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${isInTray
-          ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] opacity-100'
-          : 'bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5] opacity-0 group-hover:opacity-100'
+          ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] opacity-100'
+          : 'bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5] opacity-0 group-hover:opacity-100'
           }`}
       >
         {isInTray ? <Check size={10} strokeWidth={2.5} /> : <Plus size={10} strokeWidth={2} />}
@@ -87,7 +87,7 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
       <button
         onClick={handleQuickCopy}
         title="Quick copy snippet"
-        className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+        className="absolute top-2 right-2 w-5 h-5 rounded-full bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5] flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
       >
         {copied ? <Check size={9} strokeWidth={2.5} /> : <Copy size={9} strokeWidth={2} />}
       </button>
@@ -102,12 +102,12 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
             settings.color === 'currentColor'
               ? theme === 'dark'
                 ? '#F5F5F5'
-                : '#000000'
+                : '#121212'
               : settings.color,
         }}
       >
         {copied ? (
-          <Check size={22} className="text-[#000000] dark:text-[#F5F5F5]" strokeWidth={2.5} />
+          <Check size={22} className="text-[#121212] dark:text-[#F5F5F5]" strokeWidth={2.5} />
         ) : icon.isCustom && icon.rawSvg ? (
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -134,8 +134,8 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
       {/* Label under icon */}
       <span
         className={`mt-2 text-[10px] font-mono tracking-tight text-center truncate max-w-full px-1 transition-colors ${copied
-          ? 'text-[#000000] dark:text-[#F5F5F5] font-medium'
-          : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 group-hover:text-[#000000] dark:group-hover:text-[#F5F5F5]'
+          ? 'text-[#121212] dark:text-[#F5F5F5] font-medium'
+          : 'text-[#121212]/55 dark:text-[#F5F5F5]/55 group-hover:text-[#121212] dark:group-hover:text-[#F5F5F5]'
           }`}
       >
         {copied ? 'Copied' : icon.name}

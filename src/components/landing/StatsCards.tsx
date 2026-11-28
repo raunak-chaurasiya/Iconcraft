@@ -9,7 +9,7 @@ export const StatsCards: React.FC = () => {
 
   const glowColors = isDark
     ? ['#F5F5F5', '#F5F5F5', '#F5F5F5']
-    : ['#000000', '#000000', '#000000'];
+    : ['#121212', '#121212', '#121212'];
 
   const cards = [
     {
@@ -48,23 +48,23 @@ export const StatsCards: React.FC = () => {
               glowIntensity={isDark ? 0.55 : 0.3}
               coneSpread={25}
               glowColor={isDark ? '0 0 96' : '0 0 0'}
-              backgroundColor={isDark ? '#000000' : '#F5F5F5'}
+              backgroundColor={isDark ? '#121212' : '#F5F5F5'}
               colors={glowColors}
               className="w-full h-full shadow-2xs hover:shadow-md transition-shadow"
             >
               <div className="p-5 sm:p-6 flex flex-col justify-between h-full min-h-[160px]">
                 {/* Circular Icon Pill */}
-                <div className="w-8 h-8 rounded-full bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] flex items-center justify-center text-[#000000] dark:text-[#F5F5F5] mb-4">
+                <div className="w-8 h-8 rounded-full bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] flex items-center justify-center text-[#121212] dark:text-[#F5F5F5] mb-4">
                   <Icon size={16} strokeWidth={1.75} />
                 </div>
 
                 <div>
                   {/* Figure */}
-                  <div className="text-2xl sm:text-3xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5] tabular-nums">
+                  <div className="text-2xl sm:text-3xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5] tabular-nums">
                     {card.value}
                   </div>
                   {/* Description */}
-                  <p className="mt-2 text-[11px] sm:text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
+                  <p className="mt-2 text-[11px] sm:text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
                     {card.label}
                   </p>
                 </div>

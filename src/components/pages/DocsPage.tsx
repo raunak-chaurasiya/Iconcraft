@@ -62,7 +62,7 @@ export default function App() {
       <Heart />
 
       {/* 2. Custom size, strokeWidth & color */}
-      <Sparkles size={28} strokeWidth={1.5} color="#000000" />
+      <Sparkles size={28} strokeWidth={1.5} color="#121212" />
 
       {/* 3. Full Tailwind CSS integration */}
       <Compass className="w-6 h-6 hover:rotate-45 transition-transform" />
@@ -233,7 +233,7 @@ const DOC_PAGES: DocPageMeta[] = [
 ];
 
 const InlineCode: React.FC<{ children: React.ReactNode }> = ({ children }) => (
-  <code className="px-1.5 py-0.5 rounded bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] font-mono text-xs text-[#000000] dark:text-[#F5F5F5]">
+  <code className="px-1.5 py-0.5 rounded bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] font-mono text-xs text-[#121212] dark:text-[#F5F5F5]">
     {children}
   </code>
 );
@@ -317,7 +317,7 @@ export const DocsPage: React.FC = () => {
         <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pr-2 space-y-6">
           {groupedPages.map(({ group, items }) => (
             <div key={group} className="space-y-1.5">
-              <div className="px-2.5 text-[11px] font-mono uppercase tracking-wider text-[#000000]/45 dark:text-[#F5F5F5]/45 font-medium">
+              <div className="px-2.5 text-[11px] font-mono uppercase tracking-wider text-[#121212]/45 dark:text-[#F5F5F5]/45 font-medium">
                 {group}
               </div>
               <nav className="space-y-0.5">
@@ -330,8 +330,8 @@ export const DocsPage: React.FC = () => {
                       onClick={() => setActivePageId(item.id)}
                       className={`w-full text-left px-2.5 py-1.5 rounded-lg text-xs transition-colors cursor-pointer ${
                         isActive
-                          ? 'bg-[#000000]/[0.07] dark:bg-[#F5F5F5]/[0.1] text-[#000000] dark:text-[#F5F5F5] font-medium'
-                          : 'text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5] hover:bg-[#000000]/[0.03] dark:hover:bg-[#F5F5F5]/[0.04] font-normal'
+                          ? 'bg-[#121212]/[0.07] dark:bg-[#F5F5F5]/[0.1] text-[#121212] dark:text-[#F5F5F5] font-medium'
+                          : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5] hover:bg-[#121212]/[0.03] dark:hover:bg-[#F5F5F5]/[0.04] font-normal'
                       }`}
                     >
                       {item.title}
@@ -355,8 +355,8 @@ export const DocsPage: React.FC = () => {
               onClick={() => setActivePageId(page.id)}
               className={`h-7 px-3 rounded-full text-xs shrink-0 border transition-colors cursor-pointer ${
                 page.id === currentPage.id
-                  ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] border-[#000000] dark:border-[#F5F5F5] font-medium'
-                  : 'border-[#000000]/12 dark:border-[#F5F5F5]/14 text-[#000000]/65 dark:text-[#F5F5F5]/65'
+                  ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] border-[#121212] dark:border-[#F5F5F5] font-medium'
+                  : 'border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/65 dark:text-[#F5F5F5]/65'
               }`}
             >
               {page.title}
@@ -393,7 +393,7 @@ export const DocsPage: React.FC = () => {
             <button
               type="button"
               onClick={handleCopyPage}
-              className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.05] text-[11px] font-medium text-[#000000] dark:text-[#F5F5F5] hover:bg-[#000000]/[0.07] dark:hover:bg-[#F5F5F5]/[0.1] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.05] text-[11px] font-medium text-[#121212] dark:text-[#F5F5F5] hover:bg-[#121212]/[0.07] dark:hover:bg-[#F5F5F5]/[0.1] transition-colors cursor-pointer"
             >
               {copiedPage ? <Check size={12} /> : <Copy size={12} />}
               <span>{copiedPage ? 'Copied' : 'Copy Page'}</span>
@@ -404,7 +404,7 @@ export const DocsPage: React.FC = () => {
               onClick={() => prevPage && setActivePageId(prevPage.id)}
               title={prevPage ? `Previous: ${prevPage.title}` : 'No previous page'}
               aria-label="Previous page"
-              className="h-7 w-7 rounded-md border border-[#000000]/12 dark:border-[#F5F5F5]/14 flex items-center justify-center text-[#000000]/75 dark:text-[#F5F5F5]/75 hover:text-[#000000] dark:hover:text-[#F5F5F5] disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
+              className="h-7 w-7 rounded-md border border-[#121212]/12 dark:border-[#F5F5F5]/14 flex items-center justify-center text-[#121212]/75 dark:text-[#F5F5F5]/75 hover:text-[#121212] dark:hover:text-[#F5F5F5] disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
             >
               <ArrowLeft size={13} />
             </button>
@@ -414,7 +414,7 @@ export const DocsPage: React.FC = () => {
               onClick={() => nextPage && setActivePageId(nextPage.id)}
               title={nextPage ? `Next: ${nextPage.title}` : 'No next page'}
               aria-label="Next page"
-              className="h-7 w-7 rounded-md border border-[#000000]/12 dark:border-[#F5F5F5]/14 flex items-center justify-center text-[#000000]/75 dark:text-[#F5F5F5]/75 hover:text-[#000000] dark:hover:text-[#F5F5F5] disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
+              className="h-7 w-7 rounded-md border border-[#121212]/12 dark:border-[#F5F5F5]/14 flex items-center justify-center text-[#121212]/75 dark:text-[#F5F5F5]/75 hover:text-[#121212] dark:hover:text-[#F5F5F5] disabled:opacity-30 cursor-pointer disabled:cursor-default transition-colors"
             >
               <ArrowRight size={13} />
             </button>
@@ -422,15 +422,15 @@ export const DocsPage: React.FC = () => {
         </div>
 
         {/* Page Title & Subtitle */}
-        <header className="border-b border-[#000000]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8">
-          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50 mb-2">
+        <header className="border-b border-[#121212]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8">
+          <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#121212]/50 dark:text-[#F5F5F5]/50 mb-2">
             <BookOpen size={13} strokeWidth={1.75} />
             <span>{currentPage.group}</span>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#000000] dark:text-[#F5F5F5]">
+          <h1 className="text-3xl sm:text-4xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
             {currentPage.title}
           </h1>
-          <p className="mt-2.5 text-sm sm:text-base text-[#000000]/65 dark:text-[#F5F5F5]/65 leading-relaxed">
+          <p className="mt-2.5 text-sm sm:text-base text-[#121212]/65 dark:text-[#F5F5F5]/65 leading-relaxed">
             {currentPage.description}
           </p>
         </header>
@@ -440,9 +440,9 @@ export const DocsPage: React.FC = () => {
           {activePageId === 'introduction' && (
             <>
               <section id="overview" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Overview</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
-                  <code className="px-1.5 py-0.5 rounded bg-[#000000]/[0.06] dark:bg-[#F5F5F5]/[0.08] font-mono text-xs text-[#000000] dark:text-[#F5F5F5]">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Overview</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                  <code className="px-1.5 py-0.5 rounded bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] font-mono text-xs text-[#121212] dark:text-[#F5F5F5]">
                     iconcraft-icons
                   </code>{' '}
                   is an open-source, MIT-licensed icon library and browser studio built for React 18, React 19, Next.js App Router, and Tailwind CSS. Every glyph sits on a 24×24 viewBox with crisp outline geometry.
@@ -450,7 +450,7 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="principles" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Design principles</h2>
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Design principles</h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {[
                     { title: 'Consistent 24×24 grid', desc: 'Uniform optical sizing, 2px base stroke, and clean round/square linecaps.' },
@@ -460,10 +460,10 @@ export const DocsPage: React.FC = () => {
                   ].map((card) => (
                     <div
                       key={card.title}
-                      className="p-4 rounded-xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.02] dark:bg-[#F5F5F5]/[0.03]"
+                      className="p-4 rounded-xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.02] dark:bg-[#F5F5F5]/[0.03]"
                     >
-                      <div className="text-xs font-medium text-[#000000] dark:text-[#F5F5F5]">{card.title}</div>
-                      <p className="mt-1 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
+                      <div className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">{card.title}</div>
+                      <p className="mt-1 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
                         {card.desc}
                       </p>
                     </div>
@@ -472,8 +472,8 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="workflow" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Studio workflow</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Studio workflow</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Browse the catalog, click any icon to adjust size, stroke width, or color live, then copy React TSX, Tailwind JSX, or clean raw SVG markup directly into your project.
                 </p>
               </section>
@@ -484,11 +484,11 @@ export const DocsPage: React.FC = () => {
             <>
               <section id="package-managers" className="space-y-4 scroll-mt-24">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
-                    <Terminal size={17} className="text-[#000000]/65 dark:text-[#F5F5F5]/65" />
+                  <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
+                    <Terminal size={17} className="text-[#121212]/65 dark:text-[#F5F5F5]/65" />
                     <span>Package managers</span>
                   </h2>
-                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#000000]/[0.05] dark:bg-[#F5F5F5]/[0.06] border border-[#000000]/12 dark:border-[#F5F5F5]/14 text-xs font-mono">
+                  <div className="flex items-center gap-1 p-0.5 rounded-lg bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-xs font-mono">
                     {(['npm', 'pnpm', 'yarn', 'bun'] as const).map((pkg) => (
                       <button
                         key={pkg}
@@ -496,8 +496,8 @@ export const DocsPage: React.FC = () => {
                         onClick={() => setActivePkgManager(pkg)}
                         className={`px-2.5 py-1 rounded-md transition-colors cursor-pointer ${
                           activePkgManager === pkg
-                            ? 'bg-[#000000] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#000000] font-medium'
-                            : 'text-[#000000]/60 dark:text-[#F5F5F5]/60 hover:text-[#000000] dark:hover:text-[#F5F5F5]'
+                            ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] font-medium'
+                            : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
                         }`}
                       >
                         {pkg}
@@ -515,8 +515,8 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="requirements" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Requirements</h2>
-                <ul className="space-y-2 text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 list-disc pl-5">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Requirements</h2>
+                <ul className="space-y-2 text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 list-disc pl-5">
                   <li>
                     React <InlineCode>18.0.0</InlineCode> or <InlineCode>19.0.0+</InlineCode>
                   </li>
@@ -525,7 +525,7 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="verify-install" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Verify install</h2>
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Verify install</h2>
                 <HighlightedCodeBlock
                   code={`import { Sparkles } from 'iconcraft-icons';\n\nexport function Badge() {\n  return <Sparkles size={18} />;\n}`}
                   language="tsx"
@@ -540,11 +540,11 @@ export const DocsPage: React.FC = () => {
           {activePageId === 'quickstart' && (
             <>
               <section id="basic-usage" className="space-y-4 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
-                  <Code2 size={17} className="text-[#000000]/65 dark:text-[#F5F5F5]/65" />
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
+                  <Code2 size={17} className="text-[#121212]/65 dark:text-[#F5F5F5]/65" />
                   <span>Basic React usage</span>
                 </h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Import individual icons directly by name and pass vector props like <InlineCode>size</InlineCode>, <InlineCode>strokeWidth</InlineCode>, and <InlineCode>color</InlineCode>:
                 </p>
                 <HighlightedCodeBlock
@@ -560,8 +560,8 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="tailwind-styling" className="space-y-4 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Tailwind CSS</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Tailwind CSS</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Every icon forwards <InlineCode>className</InlineCode> straight to the root <InlineCode>&lt;svg&gt;</InlineCode>, inheriting <InlineCode>currentColor</InlineCode> from parent text classes:
                 </p>
                 <HighlightedCodeBlock
@@ -578,11 +578,11 @@ export const DocsPage: React.FC = () => {
           {activePageId === 'nextjs' && (
             <>
               <section id="rsc-support" className="space-y-4 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
-                  <Sparkles size={17} className="text-[#000000]/65 dark:text-[#F5F5F5]/65" />
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
+                  <Sparkles size={17} className="text-[#121212]/65 dark:text-[#F5F5F5]/65" />
                   <span>Server Components</span>
                 </h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Iconcraft icons contain zero client hooks or browser globals, so they render cleanly inside Next.js 14 / 15 React Server Components without <InlineCode>&quot;use client&quot;</InlineCode>.
                 </p>
                 <HighlightedCodeBlock
@@ -598,8 +598,8 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="ssr-notes" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">SSR & hydration</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">SSR & hydration</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Attributes remain deterministic between server and client renders, preventing hydration mismatches when combining dynamic props or <InlineCode>className</InlineCode> utilities.
                 </p>
               </section>
@@ -609,11 +609,11 @@ export const DocsPage: React.FC = () => {
           {activePageId === 'create-icon' && (
             <>
               <section id="factory-api" className="space-y-4 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
-                  <Layers size={17} className="text-[#000000]/65 dark:text-[#F5F5F5]/65" />
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
+                  <Layers size={17} className="text-[#121212]/65 dark:text-[#F5F5F5]/65" />
                   <span>createIcon API</span>
                 </h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Need brand marks or custom Figma glyphs with identical typing and props? Pass an SVG node tuple array to <InlineCode>createIcon</InlineCode>:
                 </p>
                 <HighlightedCodeBlock
@@ -629,8 +629,8 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="normalizer-rules" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Normalizer rules</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Normalizer rules</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   When pasting custom SVGs in the Studio, Iconcraft strips hardcoded <InlineCode>width</InlineCode>/<InlineCode>height</InlineCode>, <InlineCode>&lt;script&gt;</InlineCode>/<InlineCode>&lt;metadata&gt;</InlineCode> nodes, and editor namespaces while normalizing the <InlineCode>viewBox</InlineCode> to <InlineCode>0 0 24 24</InlineCode>.
                 </p>
               </section>
@@ -640,37 +640,37 @@ export const DocsPage: React.FC = () => {
           {activePageId === 'tree-shaking' && (
             <>
               <section id="bundle-metrics" className="space-y-4 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
-                  <Cpu size={17} className="text-[#000000]/65 dark:text-[#F5F5F5]/65" />
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
+                  <Cpu size={17} className="text-[#121212]/65 dark:text-[#F5F5F5]/65" />
                   <span>Bundle metrics</span>
                 </h2>
-                <div className="p-5 rounded-2xl bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04] border border-[#000000]/12 dark:border-[#F5F5F5]/14 space-y-3">
-                  <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <div className="p-5 rounded-2xl bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.04] border border-[#121212]/12 dark:border-[#F5F5F5]/14 space-y-3">
+                  <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                     Even with over <strong>2,000+ vector glyphs</strong> in the catalog, modern bundlers only ship the icons your code imports.
                   </p>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    <div className="p-3 rounded-xl bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14">
-                      <div className="text-[11px] font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55">Per-Icon Weight</div>
-                      <div className="text-base font-medium text-[#000000] dark:text-[#F5F5F5] tabular-nums">~1.1 kB</div>
-                      <div className="text-[10px] text-[#000000]/50 dark:text-[#F5F5F5]/50">Minified & Gzipped</div>
+                    <div className="p-3 rounded-xl bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14">
+                      <div className="text-[11px] font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55">Per-Icon Weight</div>
+                      <div className="text-base font-medium text-[#121212] dark:text-[#F5F5F5] tabular-nums">~1.1 kB</div>
+                      <div className="text-[10px] text-[#121212]/50 dark:text-[#F5F5F5]/50">Minified & Gzipped</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14">
-                      <div className="text-[11px] font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55">Dual Exports</div>
-                      <div className="text-base font-medium text-[#000000] dark:text-[#F5F5F5]">ESM + CJS</div>
-                      <div className="text-[10px] text-[#000000]/50 dark:text-[#F5F5F5]/50">Node & Browser</div>
+                    <div className="p-3 rounded-xl bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14">
+                      <div className="text-[11px] font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55">Dual Exports</div>
+                      <div className="text-base font-medium text-[#121212] dark:text-[#F5F5F5]">ESM + CJS</div>
+                      <div className="text-[10px] text-[#121212]/50 dark:text-[#F5F5F5]/50">Node & Browser</div>
                     </div>
-                    <div className="p-3 rounded-xl bg-[#F5F5F5] dark:bg-[#000000] border border-[#000000]/12 dark:border-[#F5F5F5]/14">
-                      <div className="text-[11px] font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55">Side Effects</div>
-                      <div className="text-base font-medium text-[#000000] dark:text-[#F5F5F5] tabular-nums">false</div>
-                      <div className="text-[10px] text-[#000000]/50 dark:text-[#F5F5F5]/50">Clean stripping</div>
+                    <div className="p-3 rounded-xl bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/12 dark:border-[#F5F5F5]/14">
+                      <div className="text-[11px] font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55">Side Effects</div>
+                      <div className="text-base font-medium text-[#121212] dark:text-[#F5F5F5] tabular-nums">false</div>
+                      <div className="text-[10px] text-[#121212]/50 dark:text-[#F5F5F5]/50">Clean stripping</div>
                     </div>
                   </div>
                 </div>
               </section>
 
               <section id="bundler-support" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Bundler support</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Bundler support</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Verified with Vite (Rollup/Rolldown), Next.js Turbopack, Webpack 5, and esbuild via named ES module imports.
                 </p>
               </section>
@@ -680,27 +680,27 @@ export const DocsPage: React.FC = () => {
           {activePageId === 'props' && (
             <>
               <section id="props-table" className="space-y-4 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5] flex items-center gap-2">
-                  <ShieldCheck size={17} className="text-[#000000]/65 dark:text-[#F5F5F5]/65" />
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5] flex items-center gap-2">
+                  <ShieldCheck size={17} className="text-[#121212]/65 dark:text-[#F5F5F5]/65" />
                   <span>Props table</span>
                 </h2>
-                <div className="overflow-x-auto rounded-2xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#F5F5F5] dark:bg-[#000000] shadow-2xs">
+                <div className="overflow-x-auto rounded-2xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#F5F5F5] dark:bg-[#121212] shadow-2xs">
                   <table className="w-full text-left border-collapse text-xs">
                     <thead>
-                      <tr className="border-b border-[#000000]/12 dark:border-[#F5F5F5]/14 bg-[#000000]/[0.03] dark:bg-[#F5F5F5]/[0.04]">
-                        <th className="py-3 px-4 font-mono font-medium text-[#000000] dark:text-[#F5F5F5]">Prop</th>
-                        <th className="py-3 px-4 font-mono font-medium text-[#000000] dark:text-[#F5F5F5]">Type</th>
-                        <th className="py-3 px-4 font-mono font-medium text-[#000000] dark:text-[#F5F5F5]">Default</th>
-                        <th className="py-3 px-4 font-medium text-[#000000] dark:text-[#F5F5F5]">Description</th>
+                      <tr className="border-b border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.04]">
+                        <th className="py-3 px-4 font-mono font-medium text-[#121212] dark:text-[#F5F5F5]">Prop</th>
+                        <th className="py-3 px-4 font-mono font-medium text-[#121212] dark:text-[#F5F5F5]">Type</th>
+                        <th className="py-3 px-4 font-mono font-medium text-[#121212] dark:text-[#F5F5F5]">Default</th>
+                        <th className="py-3 px-4 font-medium text-[#121212] dark:text-[#F5F5F5]">Description</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-[#000000]/10 dark:divide-[#F5F5F5]/10">
+                    <tbody className="divide-y divide-[#121212]/10 dark:divide-[#F5F5F5]/10">
                       {PROPS_DATA.map((prop) => (
-                        <tr key={prop.name} className="hover:bg-[#000000]/[0.03] dark:hover:bg-[#F5F5F5]/[0.04] transition-colors">
-                          <td className="py-3 px-4 font-mono font-medium text-[#000000] dark:text-[#F5F5F5]">{prop.name}</td>
-                          <td className="py-3 px-4 font-mono text-[#000000]/55 dark:text-[#F5F5F5]/55">{prop.type}</td>
-                          <td className="py-3 px-4 font-mono text-[#000000]/70 dark:text-[#F5F5F5]/70">{prop.default}</td>
-                          <td className="py-3 px-4 text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">{prop.desc}</td>
+                        <tr key={prop.name} className="hover:bg-[#121212]/[0.03] dark:hover:bg-[#F5F5F5]/[0.04] transition-colors">
+                          <td className="py-3 px-4 font-mono font-medium text-[#121212] dark:text-[#F5F5F5]">{prop.name}</td>
+                          <td className="py-3 px-4 font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55">{prop.type}</td>
+                          <td className="py-3 px-4 font-mono text-[#121212]/70 dark:text-[#F5F5F5]/70">{prop.default}</td>
+                          <td className="py-3 px-4 text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">{prop.desc}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -709,8 +709,8 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="defaults" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Defaults</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Defaults</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   All standard SVG presentation attributes (<InlineCode>id</InlineCode>, <InlineCode>onClick</InlineCode>, <InlineCode>data-*</InlineCode>, <InlineCode>aria-*</InlineCode>) pass straight through to the underlying <InlineCode>&lt;svg&gt;</InlineCode> element.
                 </p>
               </section>
@@ -720,8 +720,8 @@ export const DocsPage: React.FC = () => {
           {activePageId === 'accessibility' && (
             <>
               <section id="a11y-patterns" className="space-y-4 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">ARIA patterns</h2>
-                <p className="text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">ARIA patterns</h2>
+                <p className="text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 leading-relaxed">
                   Decorative icons inside labeled buttons should stay hidden from assistive technology (<InlineCode>aria-hidden=&quot;true&quot;</InlineCode>), while icon-only buttons need a descriptive <InlineCode>aria-label</InlineCode>.
                 </p>
                 <HighlightedCodeBlock
@@ -734,8 +734,8 @@ export const DocsPage: React.FC = () => {
               </section>
 
               <section id="checklist" className="space-y-3 scroll-mt-24">
-                <h2 className="text-lg font-medium text-[#000000] dark:text-[#F5F5F5]">Checklist</h2>
-                <ul className="space-y-2 text-sm text-[#000000]/70 dark:text-[#F5F5F5]/70 list-disc pl-5">
+                <h2 className="text-lg font-medium text-[#121212] dark:text-[#F5F5F5]">Checklist</h2>
+                <ul className="space-y-2 text-sm text-[#121212]/70 dark:text-[#F5F5F5]/70 list-disc pl-5">
                   <li>
                     Use <InlineCode>currentColor</InlineCode> so high-contrast and dark modes adapt automatically.
                   </li>
@@ -749,18 +749,18 @@ export const DocsPage: React.FC = () => {
         </div>
 
         {/* Bottom Previous / Next Page Navigation */}
-        <footer className="mt-12 pt-6 border-t border-[#000000]/12 dark:border-[#F5F5F5]/14 grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <footer className="mt-12 pt-6 border-t border-[#121212]/12 dark:border-[#F5F5F5]/14 grid grid-cols-1 sm:grid-cols-2 gap-3">
           {prevPage ? (
             <button
               type="button"
               onClick={() => setActivePageId(prevPage.id)}
-              className="p-4 rounded-xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 hover:border-[#000000]/35 dark:hover:border-[#F5F5F5]/35 text-left transition-colors cursor-pointer"
+              className="p-4 rounded-xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 hover:border-[#121212]/35 dark:hover:border-[#F5F5F5]/35 text-left transition-colors cursor-pointer"
             >
-              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#121212]/50 dark:text-[#F5F5F5]/50">
                 <ArrowLeft size={12} />
                 <span>Previous</span>
               </div>
-              <div className="mt-1 text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+              <div className="mt-1 text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                 {prevPage.title}
               </div>
             </button>
@@ -772,13 +772,13 @@ export const DocsPage: React.FC = () => {
             <button
               type="button"
               onClick={() => setActivePageId(nextPage.id)}
-              className="p-4 rounded-xl border border-[#000000]/12 dark:border-[#F5F5F5]/14 hover:border-[#000000]/35 dark:hover:border-[#F5F5F5]/35 text-right transition-colors cursor-pointer"
+              className="p-4 rounded-xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 hover:border-[#121212]/35 dark:hover:border-[#F5F5F5]/35 text-right transition-colors cursor-pointer"
             >
-              <div className="flex items-center justify-end gap-1.5 text-[11px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50">
+              <div className="flex items-center justify-end gap-1.5 text-[11px] font-mono text-[#121212]/50 dark:text-[#F5F5F5]/50">
                 <span>Next</span>
                 <ArrowRight size={12} />
               </div>
-              <div className="mt-1 text-sm font-medium text-[#000000] dark:text-[#F5F5F5]">
+              <div className="mt-1 text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
                 {nextPage.title}
               </div>
             </button>
@@ -789,10 +789,10 @@ export const DocsPage: React.FC = () => {
       {/* 3. Right Sidebar: "On This Page" Table of Contents */}
       <aside className="hidden xl:block w-52 shrink-0">
         <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto pl-2 space-y-3">
-          <div className="text-xs font-medium text-[#000000] dark:text-[#F5F5F5]">
+          <div className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">
             On This Page
           </div>
-          <nav className="space-y-1.5 border-l border-[#000000]/12 dark:border-[#F5F5F5]/14 pl-3">
+          <nav className="space-y-1.5 border-l border-[#121212]/12 dark:border-[#F5F5F5]/14 pl-3">
             {currentPage.toc.map((heading) => {
               const isActive = activeHeadingId === heading.id;
               return (
@@ -802,8 +802,8 @@ export const DocsPage: React.FC = () => {
                   onClick={() => scrollToHeading(heading.id)}
                   className={`block w-full text-left text-xs transition-colors cursor-pointer ${
                     isActive
-                      ? 'text-[#000000] dark:text-[#F5F5F5] font-medium'
-                      : 'text-[#000000]/55 dark:text-[#F5F5F5]/55 hover:text-[#000000] dark:hover:text-[#F5F5F5] font-normal'
+                      ? 'text-[#121212] dark:text-[#F5F5F5] font-medium'
+                      : 'text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5] font-normal'
                   }`}
                 >
                   {heading.label}
@@ -813,14 +813,14 @@ export const DocsPage: React.FC = () => {
           </nav>
 
           {nextPage && (
-            <div className="pt-4 mt-4 border-t border-[#000000]/10 dark:border-[#F5F5F5]/10">
-              <div className="text-[10px] font-mono uppercase tracking-wider text-[#000000]/45 dark:text-[#F5F5F5]/45 mb-1">
+            <div className="pt-4 mt-4 border-t border-[#121212]/10 dark:border-[#F5F5F5]/10">
+              <div className="text-[10px] font-mono uppercase tracking-wider text-[#121212]/45 dark:text-[#F5F5F5]/45 mb-1">
                 Up Next
               </div>
               <button
                 type="button"
                 onClick={() => setActivePageId(nextPage.id)}
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#000000]/80 dark:text-[#F5F5F5]/80 hover:text-[#000000] dark:hover:text-[#F5F5F5] cursor-pointer"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#121212]/80 dark:text-[#F5F5F5]/80 hover:text-[#121212] dark:hover:text-[#F5F5F5] cursor-pointer"
               >
                 <span>{nextPage.title}</span>
                 <ArrowRight size={11} />

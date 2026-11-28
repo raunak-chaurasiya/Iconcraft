@@ -9,26 +9,26 @@
 
 @layer base {
   :root {
-    /* Monochrome Light Theme (#F5F5F5 + #000000) */
+    /* Monochrome Light Theme (#F5F5F5 + #121212) */
     --surface-deep: #F5F5F5;
     --surface-page: #F5F5F5;
     --surface-card: #F5F5F5;
-    --surface-raised: rgba(0, 0, 0, 0.05);
-    --border-hairline: rgba(0, 0, 0, 0.12);
-    --text-primary: #000000;
-    --text-secondary: rgba(0, 0, 0, 0.65);
-    --text-muted: rgba(0, 0, 0, 0.48);
-    --accent: #000000;
+    --surface-raised: rgba(18, 18, 18, 0.05);
+    --border-hairline: rgba(18, 18, 18, 0.12);
+    --text-primary: #121212;
+    --text-secondary: rgba(18, 18, 18, 0.65);
+    --text-muted: rgba(18, 18, 18, 0.48);
+    --accent: #121212;
     --icon-stroke: 2px;
     --icon-size: 24px;
     --icon-color: currentColor;
   }
 
   .dark {
-    /* Monochrome Dark Theme (#000000 + #F5F5F5) */
-    --surface-deep: #000000;
-    --surface-page: #000000;
-    --surface-card: #000000;
+    /* Monochrome Dark Theme (#121212 + #F5F5F5) */
+    --surface-deep: #121212;
+    --surface-page: #121212;
+    --surface-card: #121212;
     --surface-raised: rgba(245, 245, 245, 0.06);
     --border-hairline: rgba(245, 245, 245, 0.14);
     --text-primary: #F5F5F5;
@@ -115,7 +115,7 @@ pre[data-numbered] [data-slot="code-block-line"] {
 pre[data-numbered] [data-slot="code-block-line"]::before {
   content: counter(line);
   text-align: right;
-  color: rgba(0, 0, 0, 0.4);
+  color: rgba(18, 18, 18, 0.4);
   user-select: none;
   font-variant-numeric: tabular-nums;
 }
@@ -130,9 +130,9 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
   /* Bencho design tokens mapped locally to Iconcraft's system */
   --bg: var(--surface-page, #F5F5F5);
   --card: var(--surface-card, #F5F5F5);
-  --ink: var(--text-primary, #000000);
+  --ink: var(--text-primary, #121212);
   --font-ui: 'InterVariable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --fill-slab: var(--text-primary, #000000);
+  --fill-slab: var(--text-primary, #121212);
   --fill-on: var(--surface-page, #F5F5F5);
 
   width: 200px;
@@ -144,11 +144,11 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
 
 .dark .eyt,
 [data-theme="dark"] .eyt {
-  --bg: var(--surface-page, #000000);
-  --card: var(--surface-card, #000000);
+  --bg: var(--surface-page, #121212);
+  --card: var(--surface-card, #121212);
   --ink: var(--text-primary, #F5F5F5);
   --fill-slab: #F5F5F5;
-  --fill-on: #000000;
+  --fill-on: #121212;
 }
 
 .eyt-ball {
@@ -160,7 +160,7 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
 /* the ball is the Fill's own slab and the eyes its ink: white
    with dark eyes on a light fill, near-black with light eyes on
    a dark one */
-.eyt-body { fill: var(--fill-slab, #000000); }
+.eyt-body { fill: var(--fill-slab, #121212); }
 
 .eyt-eye { fill: var(--fill-on, #F5F5F5); }
 
@@ -185,7 +185,7 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
   min-height: 34px;
   padding: 0 16px;
   border-radius: 6px 14px 14px 14px;
-  background: var(--text-primary, #000000);
+  background: var(--text-primary, #121212);
   box-shadow: inset 0 -1.5px 0 rgba(0, 0, 0, 0.1);
   color: var(--surface-page, #F5F5F5);
   font-family: var(--font-ui);
@@ -223,7 +223,7 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
 .dark .logo-test .eyt-body { fill: #F5F5F5; }
 
 [data-theme="dark"] .logo-test .eyt-eye,
-.dark .logo-test .eyt-eye { fill: #000000; }
+.dark .logo-test .eyt-eye { fill: #121212; }
 
 .bench-lock-face .eyt { position: relative; width: 96px; height: 96px; }
 

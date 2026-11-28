@@ -23,7 +23,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
   };
 
   return (
-    <footer className="relative bg-[#F5F5F5] dark:bg-[#000000] border-t border-[#000000]/12 dark:border-[#F5F5F5]/14 pt-16 pb-8 overflow-hidden select-none transition-colors">
+    <footer className="relative bg-[#F5F5F5] dark:bg-[#121212] border-t border-[#121212]/12 dark:border-[#F5F5F5]/14 pt-16 pb-8 overflow-hidden select-none transition-colors">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
         {/* Top 3-Column Grid */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-10 pb-12">
@@ -32,35 +32,35 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
             <div className="flex items-center gap-2.5">
               {/* 2x2 Square Glyph */}
               <div className="w-5 h-5 grid grid-cols-2 gap-0.5 p-0.5">
-                <div className="bg-[#000000] dark:bg-[#F5F5F5] rounded-xs" />
-                <div className="bg-[#000000] dark:bg-[#F5F5F5] rounded-xs" />
-                <div className="bg-[#000000] dark:bg-[#F5F5F5] rounded-xs" />
-                <div className="bg-[#000000] dark:bg-[#F5F5F5] rounded-xs" />
+                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
+                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
+                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
+                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
               </div>
-              <span className="font-medium text-base tracking-tight text-[#000000] dark:text-[#F5F5F5]">
+              <span className="font-medium text-base tracking-tight text-[#121212] dark:text-[#F5F5F5]">
                 Iconcraft
               </span>
             </div>
 
-            <p className="text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
+            <p className="text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
               Distilled, high-utility open-source icon suite crafted for modern product engineering.
             </p>
 
-            <div className="text-[11px] font-mono text-[#000000]/50 dark:text-[#F5F5F5]/50 pt-2">
+            <div className="text-[11px] font-mono text-[#121212]/50 dark:text-[#F5F5F5]/50 pt-2">
               © 2026 Iconcraft Open Source. MIT License.
             </div>
           </div>
 
           {/* Resources Column */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#000000] dark:text-[#F5F5F5] font-medium">
+            <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#121212] dark:text-[#F5F5F5] font-medium">
               Resources
             </h4>
-            <ul className="space-y-2 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+            <ul className="space-y-2 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
               <li>
                 <button
                   onClick={() => selectTab('docs')}
-                  className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+                  className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                 >
                   Documentation
                 </button>
@@ -68,7 +68,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
               <li>
                 <button
                   onClick={scrollToCatalog}
-                  className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+                  className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                 >
                   Icon Catalog
                 </button>
@@ -76,7 +76,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
               <li>
                 <button
                   onClick={() => selectTab('releases')}
-                  className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+                  className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                 >
                   Changelog
                 </button>
@@ -86,16 +86,16 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
 
           {/* Community Column */}
           <div className="space-y-3">
-            <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#000000] dark:text-[#F5F5F5] font-medium">
+            <h4 className="text-[11px] font-mono uppercase tracking-wider text-[#121212] dark:text-[#F5F5F5] font-medium">
               Community
             </h4>
-            <ul className="space-y-2 text-xs text-[#000000]/60 dark:text-[#F5F5F5]/60">
+            <ul className="space-y-2 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
               <li>
                 <a
                   href="https://github.com/raunak-chaurasiya/Iconcraft"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors"
                 >
                   GitHub Repo
                 </a>
@@ -105,7 +105,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
                   href="https://github.com/raunak-chaurasiya/Iconcraft/discussions"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors"
                 >
                   Discord Server
                 </a>
@@ -115,7 +115,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
                   href="https://www.figma.com/@raunak"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors"
+                  className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors"
                 >
                   Figma Library
                 </a>
@@ -130,10 +130,10 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
             text="ICONCRAFT"
             fontFamily="InterVariable, Inter, sans-serif"
             fontSize={150}
-            fontWeight={500}
+            fontWeight={600}
             letterSpacing={-0.03}
-            color={isDark ? 'rgba(245, 245, 245, 0.14)' : 'rgba(0, 0, 0, 0.09)'}
-            accentColor={isDark ? '#F5F5F5' : '#000000'}
+            color={isDark ? 'rgba(245, 245, 245, 0.14)' : 'rgba(18, 18, 18, 0.09)'}
+            accentColor={isDark ? '#F5F5F5' : '#121212'}
             reach={220}
             softness={0.7}
             dashLength={5}
@@ -147,26 +147,26 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
         </div>
 
         {/* Bottom Sub-bar */}
-        <div className="pt-6 border-t border-[#000000]/10 dark:border-[#F5F5F5]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#000000]/50 dark:text-[#F5F5F5]/50">
+        <div className="pt-6 border-t border-[#121212]/10 dark:border-[#F5F5F5]/10 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] text-[#121212]/50 dark:text-[#F5F5F5]/50">
           <div>
             © 2026 Iconcraft. Open-source MIT License.
           </div>
           <div className="flex items-center gap-6">
             <button
               onClick={() => selectTab('icons')}
-              className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+              className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
             >
               Icons
             </button>
             <button
               onClick={() => selectTab('docs')}
-              className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+              className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
             >
               Docs
             </button>
             <button
               onClick={() => selectTab('releases')}
-              className="hover:text-[#000000] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
+              className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
             >
               Releases
             </button>

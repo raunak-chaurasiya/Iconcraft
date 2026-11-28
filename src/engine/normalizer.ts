@@ -1,8 +1,57 @@
 /**
- * Client-Side SVG Normalizer Engine
- * Sanitizes arbitrary SVGs, strips malicious tags/scripts,
- * standardizes viewBox to 0 0 24 24, and maps colors to currentColor.
+ * Client-Side SVG Normalizer & Input Sanitization Engine
+ * Enforces strict tag/attribute allowlists, normalizes viewBox to 0 0 24 24,
+ * maps colors to currentColor, and sanitizes exported identifiers/colors/filenames.
  */
+
+export const MAX_SVG_BYTES = 50_000;
+
+const ALLOWED_SVG_TAGS = new Set([
+  'svg',
+  'g',
+  'path',
+  'circle',
+  'rect',
+  'line',
+  'polyline',
+  'polygon',
+  'ellipse',
+]);
+
+const ALLOWED_SVG_ATTRS = new Set([
+  'd',
+  'cx',
+  'cy',
+  'r',
+  'rx',
+  'ry',
+  'x',
+  'y',
+  'x1',
+  'y1',
+  'x2',
+  'y2',
+  'width',
+  'height',
+  'points',
+  'transform',
+  'viewbox',
+  'fill',
+  'fill-rule',
+  'fill-opacity',
+  'clip-rule',
+  'stroke',
+  'stroke-width',
+  'stroke-linecap',
+  'stroke-linejoin',
+  'stroke-miterlimit',
+  'stroke-dasharray',
+  'stroke-dashoffset',
+  'stroke-opacity',
+  'opacity',
+]);
+
+const UNSAFE_ATTR_VALUE = /url\s*\(|javascript:|vbscript:|data:/i;
 
 export interface NormalizedSvgResult {
   success: boolean;
@@ -11,12 +60,76 @@ export interface NormalizedSvgResult {
   error?: string;
 }
 
+export function sanitizeColor(color: unknown): string {
+  if (typeof color !== 'string') return 'currentColor';
+  const trimmed = color.trim();
+  if (trimmed === 'currentColor') return 'currentColor';
+  return /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(trimmed)
+    ? trimmed
+    : 'currentColor';
+}
+
+export function sanitizeIdentifier(name: unknown, fallback = 'Icon'): string {
+  if (typeof name !== 'string') return fallback;
+  const cleaned = name.replace(/[^a-zA-Z0-9_$]/g, '');
+  if (!cleaned) return fallback;
+  return /^[A-Za-z_$]/.test(cleaned) ? cleaned : `Icon${cleaned}`;
+}
+
+export function sanitizeFileStem(id: unknown, fallback = 'icon'): string {
+  if (typeof id !== 'string') return fallback;
+  const cleaned = id.replace(/[^a-zA-Z0-9_-]/g, '-').replace(/^-+|-+$/g, '');
+  return cleaned || fallback;
+}
+
+export function buildCustomIconNames(proposal: string): {
+  name: string;
+  componentName: string;
+} {
+  const pascal = proposal
+    .replace(/[^a-zA-Z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join('');
+
+  const safeBase = pascal ? (/^[A-Za-z]/.test(pascal) ? pascal : `Custom${pascal}`) : 'Custom';
+  const componentName = safeBase.endsWith('Icon') ? safeBase : `${safeBase}Icon`;
+  return { name: safeBase, componentName };
+}
+
+export function sanitizeSvgInnerMarkup(rawInner: unknown): string {
+  if (typeof rawInner !== 'string' || !rawInner.trim() || typeof DOMParser === 'undefined') {
+    return '';
+  }
+  const result = normalizeSvg(`<svg xmlns="http://www.w3.org/2000/svg">${rawInner}</svg>`);
+  return result.success ? result.innerMarkup : '';
+}
+
 export function normalizeSvg(rawSvgString: string): NormalizedSvgResult {
   try {
+    if (typeof rawSvgString !== 'string' || !rawSvgString.trim()) {
+      return {
+        success: false,
+        cleanSvg: '',
+        innerMarkup: '',
+        error: 'SVG markup cannot be empty.',
+      };
+    }
+
+    if (rawSvgString.length > MAX_SVG_BYTES) {
+      return {
+        success: false,
+        cleanSvg: '',
+        innerMarkup: '',
+        error: 'SVG exceeds the 50KB safety limit.',
+      };
+    }
+
     const parser = new DOMParser();
     const doc = parser.parseFromString(rawSvgString, 'image/svg+xml');
-    
-    // Check for parse error
+
     const parserError = doc.querySelector('parsererror');
     if (parserError) {
       return {
@@ -37,40 +150,39 @@ export function normalizeSvg(rawSvgString: string): NormalizedSvgResult {
       };
     }
 
-    // 1. Strip dangerous and unnecessary elements
-    const forbiddenTags = ['script', 'style', 'foreignObject', 'iframe', 'object', 'metadata'];
-    forbiddenTags.forEach(tag => {
-      svgElement.querySelectorAll(tag).forEach(el => el.remove());
-    });
-
-    // 2. Remove inline event handlers & unwanted attributes (onclick, onload, inkscape, etc.)
-    const allElements = [svgElement, ...Array.from(svgElement.querySelectorAll('*'))];
-    allElements.forEach(el => {
-      const attrs = Array.from(el.attributes);
-      attrs.forEach(attr => {
-        const name = attr.name.toLowerCase();
-        if (name.startsWith('on') || name.startsWith('inkscape:') || name.startsWith('sodipodi:') || name === 'data-name') {
-          el.removeAttribute(attr.name);
-        }
-      });
-    });
-
-    // 3. Handle viewBox and dimensions
+    // Read root dimensions before attribute allowlisting strips non-standard attrs
     let viewBox = svgElement.getAttribute('viewBox');
     const width = svgElement.getAttribute('width');
     const height = svgElement.getAttribute('height');
 
+    // 1. Strict tag & attribute allowlist across descendants and root
+    for (const el of Array.from(svgElement.querySelectorAll('*'))) {
+      if (!ALLOWED_SVG_TAGS.has(el.localName.toLowerCase())) {
+        el.remove();
+      }
+    }
+
+    const remainingElements = [svgElement, ...Array.from(svgElement.querySelectorAll('*'))];
+    for (const el of remainingElements) {
+      for (const attr of Array.from(el.attributes)) {
+        const lowerName = attr.name.toLowerCase();
+        if (!ALLOWED_SVG_ATTRS.has(lowerName) || UNSAFE_ATTR_VALUE.test(attr.value)) {
+          el.removeAttribute(attr.name);
+        }
+      }
+    }
+
+    // 2. Standardize viewBox and root SVG presentation attributes
     if (!viewBox && width && height) {
       const w = parseFloat(width.replace(/[^0-9.]/g, '')) || 24;
       const h = parseFloat(height.replace(/[^0-9.]/g, '')) || 24;
       viewBox = `0 0 ${w} ${h}`;
     }
 
-    if (!viewBox) {
+    if (!viewBox || UNSAFE_ATTR_VALUE.test(viewBox)) {
       viewBox = '0 0 24 24';
     }
 
-    // Set standard normalized attributes on root svg
     svgElement.removeAttribute('width');
     svgElement.removeAttribute('height');
     svgElement.setAttribute('viewBox', viewBox);
@@ -80,19 +192,16 @@ export function normalizeSvg(rawSvgString: string): NormalizedSvgResult {
     svgElement.setAttribute('stroke-linecap', 'round');
     svgElement.setAttribute('stroke-linejoin', 'round');
 
-    // 4. Normalize stroke/fill on child elements
-    const drawableElements = svgElement.querySelectorAll('path, circle, rect, line, polyline, polygon');
-    drawableElements.forEach(el => {
-      // If stroke is hardcoded to black/color, map it to currentColor
+    // 3. Normalize stroke/fill on child shape elements
+    const drawableElements = svgElement.querySelectorAll('path, circle, rect, line, polyline, polygon, ellipse');
+    drawableElements.forEach((el) => {
       const stroke = el.getAttribute('stroke');
       if (stroke && stroke !== 'none') {
         el.setAttribute('stroke', 'currentColor');
       }
 
-      // If fill is black or hardcoded, adjust appropriately
       const fill = el.getAttribute('fill');
       if (fill && fill !== 'none' && fill !== 'currentColor') {
-        // If it's a stroke icon, typically fill="none"
         el.setAttribute('fill', 'none');
       }
     });

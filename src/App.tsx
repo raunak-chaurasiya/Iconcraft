@@ -72,8 +72,8 @@ export const App: React.FC = () => {
     <div
       className={`min-h-screen flex flex-col font-sans transition-colors duration-150 ${
         theme === 'light'
-          ? 'light bg-[#F5F5F5] text-[#000000]'
-          : 'dark bg-[#000000] text-[#F5F5F5]'
+          ? 'light bg-[#F5F5F5] text-[#121212]'
+          : 'dark bg-[#121212] text-[#F5F5F5]'
       }`}
       style={
         {
@@ -97,13 +97,13 @@ export const App: React.FC = () => {
                 <LeftSidebar />
                 <div className="flex-1 overflow-y-auto p-6 pb-28">
                   <div className="max-w-6xl mx-auto space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#000000]/10 dark:border-[#F5F5F5]/15">
-                      <span className="text-xs font-mono text-[#000000]/60 dark:text-[#F5F5F5]/60">
+                    <div className="flex items-center justify-between pb-2 border-b border-[#121212]/10 dark:border-[#F5F5F5]/15">
+                      <span className="text-xs font-mono text-[#121212]/60 dark:text-[#F5F5F5]/60">
                         Workbench Mode
                       </span>
                       <button
                         onClick={() => setShowStudioView(false)}
-                        className="text-xs text-[#000000] dark:text-[#F5F5F5] font-medium hover:underline cursor-pointer"
+                        className="text-xs text-[#121212] dark:text-[#F5F5F5] font-medium hover:underline cursor-pointer"
                       >
                         ← Back to Landing Page
                       </button>

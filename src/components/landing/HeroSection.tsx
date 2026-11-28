@@ -113,7 +113,7 @@ export const HeroSection: React.FC = () => {
 
   return (
     <section
-      className="relative flex min-h-[680px] w-full flex-col items-center overflow-hidden bg-[#F5F5F5] px-4 text-[#000000] dark:bg-[#000000] dark:text-[#F5F5F5] sm:min-h-[720px]"
+      className="relative flex min-h-[680px] w-full flex-col items-center overflow-hidden bg-[#F5F5F5] px-4 text-[#121212] dark:bg-[#121212] dark:text-[#F5F5F5] sm:min-h-[720px]"
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointerPosition}
     >
@@ -131,16 +131,16 @@ export const HeroSection: React.FC = () => {
               key={index}
               data-parallax={position.depth}
               data-rotation={position.rotation}
-              className="hero-parallax-icon absolute flex flex-col items-center gap-2 text-[#000000]/50 transition-transform duration-700 ease-out dark:text-[#F5F5F5]/50 motion-reduce:transition-none"
+              className="hero-parallax-icon absolute flex flex-col items-center gap-2 text-[#121212]/50 transition-transform duration-700 ease-out dark:text-[#F5F5F5]/50 motion-reduce:transition-none"
               style={{ left: position.left, top: position.top, transform: `rotate(${position.rotation}deg)` }}
             >
               <span className="text-xs font-medium">{label}</span>
-              <span className="relative grid h-16 w-16 place-items-center border border-[#000000]/20 bg-[#F5F5F5]/80 text-[#000000] dark:border-[#F5F5F5]/20 dark:bg-[#000000]/80 dark:text-[#F5F5F5] sm:h-20 sm:w-20">
+              <span className="relative grid h-16 w-16 place-items-center border border-[#121212]/20 bg-[#F5F5F5]/80 text-[#121212] dark:border-[#F5F5F5]/20 dark:bg-[#121212]/80 dark:text-[#F5F5F5] sm:h-20 sm:w-20">
                 <Icon size={34} strokeWidth={1.8} />
-                <span className="absolute -left-1 -top-1 h-2 w-2 rounded-full border border-[#000000]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#000000]" />
-                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full border border-[#000000]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#000000]" />
-                <span className="absolute -bottom-1 -left-1 h-2 w-2 rounded-full border border-[#000000]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#000000]" />
-                <span className="absolute -bottom-1 -right-1 h-2 w-2 rounded-full border border-[#000000]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#000000]" />
+                <span className="absolute -left-1 -top-1 h-2 w-2 rounded-full border border-[#121212]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#121212]" />
+                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full border border-[#121212]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#121212]" />
+                <span className="absolute -bottom-1 -left-1 h-2 w-2 rounded-full border border-[#121212]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#121212]" />
+                <span className="absolute -bottom-1 -right-1 h-2 w-2 rounded-full border border-[#121212]/25 bg-[#F5F5F5] dark:border-[#F5F5F5]/25 dark:bg-[#121212]" />
               </span>
             </div>
           );
@@ -148,16 +148,16 @@ export const HeroSection: React.FC = () => {
       </div>
 
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center pb-20 pt-[270px] text-center">
-        <p className="mb-6 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#000000]/55 dark:text-[#F5F5F5]/55">
+        <p className="mb-6 font-mono text-xs font-medium uppercase tracking-[0.18em] text-[#121212]/55 dark:text-[#F5F5F5]/55">
           Free <span className="mx-1.5">·</span> Open source <span className="mx-1.5">·</span> MIT
         </p>
 
-        <h1 className="max-w-5xl text-4xl font-normal leading-[1.04] tracking-[-0.055em] text-[#000000] dark:text-[#F5F5F5] sm:text-6xl lg:text-[76px]">
+        <h1 className="max-w-5xl text-4xl font-normal leading-[1.04] tracking-[-0.055em] text-[#121212] dark:text-[#F5F5F5] sm:text-6xl lg:text-[76px]">
           Say hello to your new
           <span className="block">crafted icon library</span>
         </h1>
 
-        <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#000000]/60 dark:text-[#F5F5F5]/60 sm:text-lg">
+        <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#121212]/60 dark:text-[#F5F5F5]/60 sm:text-lg">
           A high-performance collection of clean, scalable SVG icons designed for modern developers and designers.
           Available in React, Vue, Svelte, and Tailwind CSS.
         </p>
@@ -165,19 +165,19 @@ export const HeroSection: React.FC = () => {
         <div className="mt-8 flex flex-wrap items-center justify-center gap-x-7 gap-y-3">
           <button
             onClick={scrollToCatalog}
-            className="inline-flex items-center gap-2 text-sm font-medium text-[#000000] transition-colors hover:text-[#000000]/60 dark:text-[#F5F5F5] dark:hover:text-[#F5F5F5]/60"
+            className="inline-flex items-center gap-2 text-sm font-medium text-[#121212] transition-colors hover:text-[#121212]/60 dark:text-[#F5F5F5] dark:hover:text-[#F5F5F5]/60"
           >
             Explore 2,000+ icons <ArrowDown size={15} strokeWidth={1.8} />
           </button>
           <button
             onClick={() => setActiveTab('docs')}
-            className="text-sm text-[#000000]/60 transition-colors hover:text-[#000000] dark:text-[#F5F5F5]/60 dark:hover:text-[#F5F5F5]"
+            className="text-sm text-[#121212]/60 transition-colors hover:text-[#121212] dark:text-[#F5F5F5]/60 dark:hover:text-[#F5F5F5]"
           >
             Documentation
           </button>
           <button
             onClick={handleCopy}
-            className="inline-flex items-center gap-2 font-mono text-xs text-[#000000]/60 transition-colors hover:text-[#000000] dark:text-[#F5F5F5]/60 dark:hover:text-[#F5F5F5]"
+            className="inline-flex items-center gap-2 font-mono text-xs text-[#121212]/60 transition-colors hover:text-[#121212] dark:text-[#F5F5F5]/60 dark:hover:text-[#F5F5F5]"
             title="Copy install command"
           >
             {copied ? <Check size={13} /> : <Copy size={13} />}

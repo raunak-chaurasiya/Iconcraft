@@ -62,7 +62,7 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
   return (
     <div
       onClick={handleClick}
-      className={`group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl sm:rounded-3xl border transition-all duration-150 cursor-pointer select-none aspect-square shadow-2xs ${copied
+      className={`group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-2xl sm:rounded-3xl border transition-all duration-150 active:scale-[0.96] cursor-pointer select-none aspect-square shadow-2xs ${copied
         ? 'bg-[#121212]/[0.08] dark:bg-[#F5F5F5]/[0.1] border-[#121212] dark:border-[#F5F5F5] ring-2 ring-[#121212]/15 dark:ring-[#F5F5F5]/15'
         : isInTray
           ? 'bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] border-[#121212]/35 dark:border-[#F5F5F5]/35'

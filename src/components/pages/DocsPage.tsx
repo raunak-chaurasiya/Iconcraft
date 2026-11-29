@@ -21,6 +21,7 @@ import {
   BreadcrumbSeparator,
 } from '../ui/breadcrumb';
 import { HighlightedCodeBlock } from '../ui/code-block';
+import { scrollToTop } from '../../lib/motion';
 
 type DocPageId =
   | 'introduction'
@@ -264,7 +265,7 @@ export const DocsPage: React.FC = () => {
   // Reset scroll & active TOC heading when changing doc page
   useEffect(() => {
     setActiveHeadingId(currentPage.toc[0]?.id ?? '');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    scrollToTop();
   }, [currentPage]);
 
   // Track active section heading in viewport for "On This Page"

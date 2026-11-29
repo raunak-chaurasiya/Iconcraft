@@ -21,6 +21,7 @@ import { FaqPage } from './components/pages/FaqPage';
 import { ContributePage } from './components/pages/ContributePage';
 import { ReleaseCatalogPage } from './components/pages/ReleaseCatalogPage';
 import { useStudioStore } from './store/useStudioStore';
+import { useLenisSync } from './lib/motion';
 import type { ActiveTab } from './types';
 
 export const App: React.FC = () => {
@@ -31,7 +32,14 @@ export const App: React.FC = () => {
     settings,
     showStudioView,
     setShowStudioView,
+    inspectedIcon,
+    isUploadModalOpen,
   } = useStudioStore();
+
+  useLenisSync({
+    paused: Boolean(inspectedIcon || isUploadModalOpen),
+    scrollKey: `${activeTab}-${showStudioView}`,
+  });
 
   const location = useLocation();
   const navigate = useNavigate();

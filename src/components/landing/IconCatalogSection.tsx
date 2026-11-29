@@ -13,7 +13,6 @@ export const IconCatalogSection: React.FC = () => {
     activeCategory,
     setActiveCategory,
     customIcons,
-    setUploadModalOpen,
   } = useStudioStore();
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [canScrollLeft, setCanScrollLeft] = useState(false);

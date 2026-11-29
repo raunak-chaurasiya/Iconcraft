@@ -45,7 +45,10 @@ export const CustomSvgModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#121212]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div
+      data-lenis-prevent
+      className="fixed inset-0 z-50 bg-[#121212]/70 backdrop-blur-sm flex items-center justify-center p-4"
+    >
       <div className="w-full max-w-lg rounded-2xl bg-[#F5F5F5] dark:bg-[#121212] border border-[#121212]/15 dark:border-[#F5F5F5]/18 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-150 text-[#121212] dark:text-[#F5F5F5]">
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-[#121212]/12 dark:border-[#F5F5F5]/14">

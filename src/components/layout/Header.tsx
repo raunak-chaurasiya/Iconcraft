@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 import EyeTracker from '../ui/EyeTracker';
 import { AnimatedThemeToggler } from '../ui/animated-theme-toggler';
+import { gsap, useGSAP } from '../../lib/motion';
 import type { ActiveTab } from '../../types';
 
 interface HeaderProps {
@@ -22,8 +23,20 @@ const GitHubLogo: React.FC<{ className?: string }> = ({ className }) => (
 export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
   const { activeTab, setActiveTab, showStudioView, setShowStudioView, theme, setTheme } =
     useStudioStore();
+  const headerRef = useRef<HTMLElement>(null);
+  const { contextSafe } = useGSAP({ scope: headerRef });
 
-  const selectTab = (tab: ActiveTab) => {
+  const pulseButton = contextSafe((el: HTMLElement) => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    gsap.fromTo(
+      el,
+      { scale: 0.94 },
+      { scale: 1, duration: 0.22, ease: 'back.out(2)', clearProps: 'transform' }
+    );
+  });
+
+  const selectTab = (tab: ActiveTab, el?: HTMLElement) => {
+    if (el) pulseButton(el);
     setShowStudioView(false);
     if (onTabChange) onTabChange(tab);
     else setActiveTab(tab);
@@ -38,7 +51,10 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
   ];
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#121212]/10 bg-[#F5F5F5]/80 backdrop-blur-xl select-none transition-colors dark:border-[#F5F5F5]/12 dark:bg-[#121212]/80">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 w-full border-b border-[#121212]/10 bg-[#F5F5F5]/80 backdrop-blur-xl select-none transition-colors dark:border-[#F5F5F5]/12 dark:bg-[#121212]/80"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
         {/* 1. Left: Brand Mark & Name with EyeTracker */}
         <div className="flex items-center gap-3 justify-self-start">
@@ -65,7 +81,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
               <button
                 key={link.id}
                 type="button"
-                onClick={() => selectTab(link.id)}
+                onClick={(e) => selectTab(link.id, e.currentTarget)}
                 className={`h-7 px-3.5 rounded-full text-xs transition-colors cursor-pointer ${isActive
                   ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] font-medium'
                   : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5] font-normal'

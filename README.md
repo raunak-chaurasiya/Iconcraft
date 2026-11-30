@@ -1,95 +1,60 @@
-<div align="center">
+# iconcraft-icons
 
-# ⚡ iconcraft-icons
+A monochrome, tree-shakeable React icon library (`1.10 kB` ESM wrapper) and local SVG studio built on a uniform `24×24` grid.
 
-### A high-performance, fully customizable React icon suite & studio with 2,000+ vector icons.
-
-[![npm version](https://img.shields.io/npm/v/iconcraft-icons.svg?style=flat-square&color=10B981)](https://www.npmjs.com/package/iconcraft-icons)
-[![npm downloads](https://img.shields.io/npm/dm/iconcraft-icons.svg?style=flat-square&color=3B82F6)](https://www.npmjs.com/package/iconcraft-icons)
-[![license](https://img.shields.io/npm/l/iconcraft-icons.svg?style=flat-square&color=8B5CF6)](https://github.com/raunak-chaurasiya/Iconcraft/blob/main/LICENSE)
-[![bundle size](https://img.shields.io/bundlephobia/minzip/iconcraft-icons?style=flat-square&color=F59E0B)](https://bundlephobia.com/package/iconcraft-icons)
-[![TypeScript](https://img.shields.io/badge/TypeScript-100%25-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
-
-<p align="center">
-  <a href="#-installation">Installation</a> •
-  <a href="#-quick-start">Quick Start</a> •
-  <a href="#-features">Features</a> •
-  <a href="#-custom-icons">Custom Icons</a> •
-  <a href="#-props-reference">Props Reference</a>
-</p>
-
----
-
-</div>
-
-## ✨ Features
-
-- **🚀 2,000+ Ready-to-use Icons:** Powered by the curated Lucide icon set across 10 functional categories.
-- **🌲 100% Tree-Shakeable:** Only the icons you explicitly import end up in your production bundle.
-- **🎨 Dynamic Customization:** Granular control over `size`, `strokeWidth`, `color`, `strokeLinecap`, and Tailwind classes.
-- **🪄 Figma / Custom SVG Factory:** Convert any raw vector from Figma into a first-class, typed React component using `createIcon`.
-- **🟦 TypeScript Native:** Complete auto-complete and typings for every icon and prop.
-- **⚡ Dual Module Builds:** Seamless support for both modern ESM (`import`) and legacy CommonJS (`require`).
-
----
-
-## 📦 Installation
-
-Install via your preferred package manager:
-
-```bash
-# Using npm
-npm install iconcraft-icons
-
-# Using pnpm
-pnpm add iconcraft-icons
-
-# Using yarn
-yarn add iconcraft-icons
-
-# Using bun
-bun add iconcraft-icons
+```text
++----------------- [ ICONCRAFT ] ------------------+
+|                                                  |
+| 2,089    9           1.10 kB   MIT               |
+| icons    categories  esm lib   license           |
+|                                                  |
++--------------------------------------------------+
 ```
 
----
+## Installation
 
-## 💡 Quick Start
+Install `iconcraft-icons` via npm, pnpm, yarn, or bun. Requires React `18+` or `19+` and exposes both ESM (`dist-lib/index.js`) and CommonJS (`dist-lib/index.cjs`) entry points with full TypeScript declarations.
 
-### 1. Named Component Imports (Recommended)
+```text
++------------------- [ INSTALL ] ------------------+
+|                                                  |
+| $ npm install iconcraft-icons                    |
+| ✓ ESM + CJS bundles and TypeScript types ready   |
+|                                                  |
++--------------------------------------------------+
+```
 
-Import only what you need. Dead code elimination ensures unused icons are excluded:
+```bash
+npm install iconcraft-icons
+# or: pnpm add iconcraft-icons / yarn add iconcraft-icons / bun add iconcraft-icons
+```
+
+## Quick Start
+
+### Named Imports (Tree-Shakeable)
+
+Import icons directly by name. Only referenced icons are bundled into your application build.
 
 ```tsx
-import React from 'react';
 import { Home, Sparkles, ShoppingBag, ArrowRight } from 'iconcraft-icons';
 
 export function NavigationBar() {
   return (
-    <nav className="flex items-center gap-4 p-3 bg-zinc-900 text-zinc-100 rounded-xl">
-      {/* Default 24px icon */}
+    <nav className="flex items-center gap-4">
       <Home />
-
-      {/* Customized stroke, size, and accent color */}
-      <Sparkles size={20} strokeWidth={1.5} color="#10B981" />
-
-      {/* Styled with Tailwind CSS classes */}
-      <ShoppingBag className="w-5 h-5 text-emerald-400 hover:text-emerald-300 transition-colors" />
-
-      {/* Custom line ending shapes */}
+      <Sparkles size={20} strokeWidth={1.5} />
+      <ShoppingBag className="w-5 h-5" />
       <ArrowRight size={18} strokeLinecap="square" strokeLinejoin="miter" />
     </nav>
   );
 }
 ```
 
----
+### Dynamic Lookup (`<Icon />`)
 
-### 2. Dynamic Icon Component (Render by String Name)
-
-Ideal for CMS-driven navigation, menus, or dynamic tables:
+Render icons by string name for navigation configs, tables, or CMS-driven menus (`HelpCircle` fallback if missing).
 
 ```tsx
-import React from 'react';
 import { Icon } from 'iconcraft-icons';
 
 export function MenuItem({ title, iconName }: { title: string; iconName: string }) {
@@ -102,59 +67,93 @@ export function MenuItem({ title, iconName }: { title: string; iconName: string 
 }
 ```
 
----
+### Custom Icons (`createIcon`)
 
-## 🪄 Creating Custom Icons (`createIcon`)
-
-Need a custom brand logo or vector from Figma that matches the rest of your icon set? Use the built-in `createIcon` factory:
+Convert custom `24×24` SVG node tuples into first-class React components with identical typing and ref forwarding.
 
 ```tsx
 import { createIcon } from 'iconcraft-icons';
 
-// Define vector nodes in standard viewBox="0 0 24 24" format
 export const BrandRocket = createIcon('BrandRocket', [
   ['path', { d: 'M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z' }],
   ['path', { d: 'm12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z' }],
   ['path', { d: 'M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0' }],
-  ['path', { d: 'M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5' }]
+  ['path', { d: 'M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5' }],
 ]);
-
-// Use it anywhere like a native icon:
-<BrandRocket size={28} strokeWidth={1.5} color="#3B82F6" />
 ```
 
----
+## Props Reference
 
-## 🎨 Props Reference
+Every icon forwards its ref to `<svg>` and accepts standard `SVGProps<SVGSVGElement>` attributes alongside the props defined in `IconProps`.
 
-All components forward their root ref to `<svg>` and accept standard HTML SVG attributes plus the following properties:
+```text
++---------------------------- [ ICONPROPS API ] -----------------------------+
+|                                                                            |
+| Prop           | Type                           | Default                  |
+| ---------------+--------------------------------+------------------------- |
+| size           | number | string                | 24                       |
+| strokeWidth    | number | string                | 2                        |
+| color          | string                         | 'currentColor'           |
+| strokeLinecap  | 'round' | 'square' | 'inherit' | 'round'                  |
+| strokeLinejoin | 'round' | 'miter' | 'inherit'  | 'round'                  |
+| className      | string                         | ''                       |
+|                                                                            |
++----------------------------------------------------------------------------+
+```
 
-| Prop | Type | Default | Description |
-|---|---|---|---|
-| `size` | `number \| string` | `24` | Width & height of the icon in pixels. |
-| `strokeWidth` | `number \| string` | `2` | Stroke thickness. Supports decimal values (e.g. `1.25`, `1.5`, `2.5`). |
-| `color` | `string` | `'currentColor'` | Stroke color. Defaults to `currentColor` to inherit text color via CSS / Tailwind. |
-| `strokeLinecap` | `'round' \| 'square' \| 'inherit'` | `'round'` | Shape used at the end of open subpaths. |
-| `strokeLinejoin` | `'round' \| 'miter' \| 'inherit'` | `'round'` | Shape used at the corners of paths. |
-| `className` | `string` | `''` | Tailwind or custom CSS class string. |
+## Interactive Web Studio
 
----
+The repository ships a standalone Vite + React studio for searching with `Cmd/Ctrl+K`, adjusting stroke/size/color, previewing icons in UI surfaces, uploading sanitized custom SVGs, and exporting batch ZIP bundles.
 
-## 🖥️ Interactive Web Studio
+```text
++------------------ [ STUDIO SPEC ] -------------------+
+|                                                      |
+| Grid      24 x 24 viewBox                            |
+| Stroke    2px default, round caps                    |
+| Palette   #F5F5F5 / #121212                          |
+| SVG Cap   50,000 bytes (allowlist sanitized)         |
+| Export    TSX, JSX, SVG, batch ZIP                   |
+|                                                      |
++------------------------------------------------------+
+```
 
-This package includes a standalone web customizer with live sliders, In-UI mockups, and client-side SVG drag-and-drop:
+If an icon is missing from the catalog, the empty state pre-fills a GitHub issue request with your search term.
+
+## Local Development
+
+Run the studio locally or build the dual library targets inside the `iconcraft/` directory.
+
+```text
++------------------ [ STRUCTURE ] -----------------+
+|                                                  |
+| src                                              |
+| ├─ lib              package exports & createIcon |
+| ├─ engine           catalog, codegen, normalizer |
+| ├─ components       catalog, modal, docs, tray   |
+| └─ registry/default GraphTable mdxcn source      |
+|                                                  |
++--------------------------------------------------+
+```
 
 ```bash
 git clone https://github.com/raunak-chaurasiya/Iconcraft.git
-cd Iconcraft
+cd Iconcraft/iconcraft
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` to test all 2,000+ icons in context!
+Run tests, linting, and production builds:
 
----
+```text
++------------------- [ SCRIPTS ] ------------------+
+|                                                  |
+| $ npm test         normalizer unit tests         |
+| $ npm run lint     oxlint static checks          |
+| $ npm run build    vite app + dist-lib bundles   |
+|                                                  |
++--------------------------------------------------+
+```
 
-## 📄 License
+## License
 
 MIT © [Raunak Chaurasiya](https://github.com/raunak-chaurasiya)

@@ -2,7 +2,7 @@ import React, { useMemo, useState, useEffect, useRef } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { ALL_LUCIDE_ICONS, CATEGORIES } from '../../engine/catalog';
 import { IconCard } from '../canvas/IconCard';
-import { Search, ChevronDown, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
+import { Search, ChevronDown, ChevronLeft, ChevronRight, Sparkles, ArrowUpRight } from 'lucide-react';
 
 const PAGE_SIZE = 96;
 
@@ -197,15 +197,51 @@ export const IconCatalogSection: React.FC = () => {
           )}
         </div>
       ) : (
-        <div className="py-16 flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#121212]/15 dark:border-[#F5F5F5]/15 rounded-3xl bg-[#121212]/[0.02] dark:bg-[#F5F5F5]/[0.03]">
-          <Sparkles size={24} className="text-[#121212]/45 dark:text-[#F5F5F5]/45 mb-2" />
-          <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
-            No icons found
-          </h3>
-          <p className="text-xs text-[#121212]/55 dark:text-[#F5F5F5]/55 mt-1">
-            Try a different keyword or select another category.
-          </p>
-        </div>
+        (() => {
+          const trimmedQuery = searchQuery.trim();
+          const issueParams = new URLSearchParams({
+            title: trimmedQuery ? `Icon request: ${trimmedQuery}` : 'Icon request',
+            body: trimmedQuery
+              ? `**Requested icon:** ${trimmedQuery}\n\n**Use case:**\n`
+              : '**Requested icon:**\n\n**Use case:**\n',
+          });
+          const requestUrl = `https://github.com/raunak-chaurasiya/Iconcraft/issues/new?${issueParams.toString()}`;
+
+          return (
+            <div className="py-16 flex flex-col items-center justify-center text-center p-6 border border-dashed border-[#121212]/15 dark:border-[#F5F5F5]/15 rounded-3xl bg-[#121212]/[0.02] dark:bg-[#F5F5F5]/[0.03]">
+              <Sparkles size={24} className="text-[#121212]/45 dark:text-[#F5F5F5]/45 mb-2" />
+              <h3 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
+                No icons found{trimmedQuery ? ` for "${trimmedQuery}"` : ''}
+              </h3>
+              <p className="text-xs text-[#121212]/55 dark:text-[#F5F5F5]/55 mt-1 max-w-sm">
+                Couldn&apos;t find what you need? Request this icon on GitHub or reset your filters.
+              </p>
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2.5">
+                <a
+                  href={requestUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-9 px-4 rounded-full bg-[#121212] dark:bg-[#F5F5F5] hover:opacity-85 text-[#F5F5F5] dark:text-[#121212] text-xs font-medium transition-opacity inline-flex items-center gap-1.5"
+                >
+                  <span>Request on GitHub</span>
+                  <ArrowUpRight size={13} strokeWidth={1.5} />
+                </a>
+                {(trimmedQuery || activeCategory !== 'all') && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSearchQuery('');
+                      setActiveCategory('all');
+                    }}
+                    className="h-9 px-4 rounded-full bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#121212]/10 dark:hover:bg-[#F5F5F5]/15 border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] transition-colors cursor-pointer"
+                  >
+                    Clear filters
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })()
       )}
     </section>
   );

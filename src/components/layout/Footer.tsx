@@ -3,6 +3,7 @@ import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { scrollToTop, smoothScrollToId } from '../../lib/motion';
 import TechText from '../ui/TechText';
+import { BrandLogo } from '../ui/BrandLogo';
 import type { ActiveTab } from '../../types';
 
 interface FooterProps {
@@ -41,10 +42,10 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
     <footer className="relative isolate bg-[#F5F5F5] dark:bg-[#121212] pb-8 overflow-hidden select-none transition-colors">
       {/* Top Half-Sphere Cradle: self-contained so the bottom arc always hugs the columns */}
       <div className="relative pt-14 sm:pt-16 pb-20 sm:pb-24 overflow-hidden">
-        {/* Inverted Half-Sphere Bowl anchored to bottom-0 of the top section */}
+        {/* Inverted Half-Sphere Bowl: h-[200%] keeps top arc above top-0 regardless of mobile wrap height */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-1/2 bottom-0 z-0 h-[560px] w-[780px] sm:h-[640px] sm:w-[1140px] lg:h-[760px] lg:w-[138%] -translate-x-1/2 rounded-[100%] border-b border-[#121212]/14 dark:border-[#F5F5F5]/18 bg-[#F5F5F5] dark:bg-[#121212] bg-[radial-gradient(closest-side,#F5F5F5_86%,rgba(18,18,18,0.12))] dark:bg-[radial-gradient(closest-side,#121212_86%,rgba(245,245,245,0.28))]"
+          className="pointer-events-none absolute left-1/2 bottom-0 z-0 h-[200%] w-[220%] sm:w-[165%] lg:w-[138%] -translate-x-1/2 rounded-[100%] border-b border-[#121212]/14 dark:border-[#F5F5F5]/18 bg-[#F5F5F5] dark:bg-[#121212] bg-[radial-gradient(closest-side,#F5F5F5_86%,rgba(18,18,18,0.12))] dark:bg-[radial-gradient(closest-side,#121212_86%,rgba(245,245,245,0.28))]"
         />
 
         {/* Faint Blueprint Grid Inside Cradle */}
@@ -64,12 +65,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
           {/* Brand & Quick Install (5 cols) */}
           <div className="md:col-span-5 space-y-4 max-w-sm">
             <div className="flex items-center gap-2.5">
-              <div className="w-5 h-5 grid grid-cols-2 gap-0.5 p-0.5">
-                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
-                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
-                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
-                <div className="bg-[#121212] dark:bg-[#F5F5F5] rounded-xs" />
-              </div>
+              <BrandLogo size={22} />
               <span className="font-medium text-base tracking-tight text-[#121212] dark:text-[#F5F5F5]">
                 Iconcraft
               </span>
@@ -91,11 +87,10 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
               <span className="text-[#121212]/40 dark:text-[#F5F5F5]/40">$</span>
               <span>{installCmd}</span>
               <span
-                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors ${
-                  copiedCmd
-                    ? 'bg-[#121212] text-[#F5F5F5] dark:bg-[#F5F5F5] dark:text-[#121212]'
-                    : 'bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#121212]/70 dark:text-[#F5F5F5]/70'
-                }`}
+                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-medium transition-colors ${copiedCmd
+                  ? 'bg-[#121212] text-[#F5F5F5] dark:bg-[#F5F5F5] dark:text-[#121212]'
+                  : 'bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] text-[#121212]/70 dark:text-[#F5F5F5]/70'
+                  }`}
               >
                 {copiedCmd ? <Check size={10} strokeWidth={2} /> : <Copy size={10} strokeWidth={1.75} />}
                 <span>{copiedCmd ? 'Copied' : 'Copy'}</span>

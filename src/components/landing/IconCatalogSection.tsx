@@ -40,6 +40,20 @@ export const IconCatalogSection: React.FC = () => {
     setVisibleCount(PAGE_SIZE);
   }, [searchQuery, activeCategory]);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInputRef.current?.focus();
+        searchInputRef.current?.select();
+      } else if (e.key === 'Escape' && document.activeElement === searchInputRef.current) {
+        searchInputRef.current?.blur();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
   const filteredIcons = useMemo(() => {
     let pool = [...customIcons, ...ALL_LUCIDE_ICONS];
 

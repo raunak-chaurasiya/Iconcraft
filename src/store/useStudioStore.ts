@@ -12,12 +12,10 @@ interface StudioState {
   customIcons: IconItem[];
   selectedIcon: IconItem | null;
   inspectedIcon: IconItem | null;
-  sidebarTab: 'controls' | 'preview';
   trayIcons: IconItem[];
   isTrayOpen: boolean;
   toast: ToastState | null;
   isUploadModalOpen: boolean;
-  showStudioView: boolean;
 
   // Actions
   setTheme: (theme: ThemeMode) => void;
@@ -30,7 +28,6 @@ interface StudioState {
   resetSettings: () => void;
   setSelectedIcon: (icon: IconItem | null) => void;
   setInspectedIcon: (icon: IconItem | null) => void;
-  setSidebarTab: (tab: 'controls' | 'preview') => void;
   toggleTrayIcon: (icon: IconItem) => void;
   removeFromTray: (id: string) => void;
   clearTray: () => void;
@@ -41,7 +38,6 @@ interface StudioState {
   showToast: (title: string, codeSnippet: string) => void;
   clearToast: () => void;
   setUploadModalOpen: (open: boolean) => void;
-  setShowStudioView: (show: boolean) => void;
 }
 
 const DEFAULT_SETTINGS: CustomizerSettings = {
@@ -63,12 +59,10 @@ export const useStudioStore = create<StudioState>()(
       customIcons: [],
       selectedIcon: null,
       inspectedIcon: null,
-      sidebarTab: 'controls',
       trayIcons: [],
       isTrayOpen: true,
       toast: null,
       isUploadModalOpen: false,
-      showStudioView: false,
 
       setTheme: (theme) => set({ theme }),
       toggleTheme: () => set((state) => ({ theme: state.theme === 'dark' ? 'light' : 'dark' })),
@@ -84,10 +78,8 @@ export const useStudioStore = create<StudioState>()(
           settings: { ...state.settings, exportFormat },
         })),
       resetSettings: () => set({ settings: DEFAULT_SETTINGS }),
-      setSelectedIcon: (selectedIcon) => set({ selectedIcon, sidebarTab: 'preview' }),
+      setSelectedIcon: (selectedIcon) => set({ selectedIcon }),
       setInspectedIcon: (inspectedIcon) => set({ inspectedIcon }),
-      setSidebarTab: (sidebarTab) => set({ sidebarTab }),
-      setShowStudioView: (showStudioView) => set({ showStudioView }),
 
       toggleTrayIcon: (icon) =>
         set((state) => {
@@ -131,6 +123,7 @@ export const useStudioStore = create<StudioState>()(
     {
       name: 'iconcraft-studio-storage',
       partialize: (state) => ({
+        theme: state.theme,
         settings: state.settings,
         customIcons: state.customIcons,
         trayIcons: state.trayIcons,
@@ -153,6 +146,7 @@ export const useStudioStore = create<StudioState>()(
 
         return {
           ...currentState,
+          theme: incoming.theme === 'dark' ? 'dark' : 'light',
           settings: incoming.settings
             ? {
                 ...currentState.settings,

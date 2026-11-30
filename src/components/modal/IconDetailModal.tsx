@@ -4,7 +4,7 @@ import { X, Check, Copy, Download, Layers, RotateCcw } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { generateExportCode } from '../../engine/codegen';
 import { ContextPreview } from '../preview/ContextPreview';
-import * as LucideIcons from 'lucide-react';
+import { VectorIcon } from '../ui/VectorIcon';
 
 export const IconDetailModal: React.FC = () => {
   const {
@@ -34,8 +34,6 @@ export const IconDetailModal: React.FC = () => {
   if (!inspectedIcon) return null;
 
   const isInTray = trayIcons.some((i) => i.id === inspectedIcon.id);
-  const IconComponent =
-    (LucideIcons[inspectedIcon.componentName] as React.ElementType) || LucideIcons.HelpCircle;
   const resolvedColor =
     settings.color === 'currentColor'
       ? theme === 'dark'
@@ -134,26 +132,13 @@ export const IconDetailModal: React.FC = () => {
                   backgroundSize: '12px 12px',
                 }}
               >
-                {inspectedIcon.isCustom && inspectedIcon.rawSvg ? (
-                  <svg
-                    viewBox="0 0 24 24"
-                    width={previewSize}
-                    height={previewSize}
-                    fill="none"
-                    stroke={resolvedColor}
-                    strokeWidth={settings.strokeWidth}
-                    strokeLinecap={settings.strokeLinecap}
-                    strokeLinejoin="round"
-                    dangerouslySetInnerHTML={{ __html: inspectedIcon.rawSvg }}
-                  />
-                ) : (
-                  <IconComponent
-                    size={previewSize}
-                    strokeWidth={settings.strokeWidth}
-                    color={resolvedColor}
-                    strokeLinecap={settings.strokeLinecap}
-                  />
-                )}
+                <VectorIcon
+                  icon={inspectedIcon}
+                  size={previewSize}
+                  strokeWidth={settings.strokeWidth}
+                  strokeLinecap={settings.strokeLinecap}
+                  color={resolvedColor}
+                />
               </div>
 
               <div className="mt-2.5 flex items-center gap-1.5 text-[11px] text-[#121212]/55 dark:text-[#F5F5F5]/55 font-mono tabular-nums">

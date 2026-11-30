@@ -2,8 +2,8 @@ import React, { useState } from 'react';
 import type { IconItem } from '../../types';
 import { useStudioStore } from '../../store/useStudioStore';
 import { generateExportCode } from '../../engine/codegen';
-import * as LucideIcons from 'lucide-react';
 import { Check, Copy, Plus } from 'lucide-react';
+import { VectorIcon } from '../ui/VectorIcon';
 
 interface IconCardProps {
   icon: IconItem;
@@ -21,9 +21,6 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
     theme,
   } = useStudioStore();
   const [copied, setCopied] = useState(false);
-
-  const IconComponent =
-    (LucideIcons[icon.componentName] as React.ElementType) || LucideIcons.HelpCircle;
 
   const isSelected = selectedIcon?.id === icon.id;
   const isInTray = trayIcons.some((i) => i.id === icon.id);
@@ -108,25 +105,12 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
       >
         {copied ? (
           <Check size={22} className="text-[#121212] dark:text-[#F5F5F5]" strokeWidth={2.5} />
-        ) : icon.isCustom && icon.rawSvg ? (
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width={previewSize}
-            height={previewSize}
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth={settings.strokeWidth}
-            strokeLinecap={settings.strokeLinecap}
-            strokeLinejoin="round"
-            dangerouslySetInnerHTML={{ __html: icon.rawSvg }}
-          />
         ) : (
-          <IconComponent
+          <VectorIcon
+            icon={icon}
             size={previewSize}
             strokeWidth={settings.strokeWidth}
             strokeLinecap={settings.strokeLinecap}
-            color="currentColor"
           />
         )}
       </div>

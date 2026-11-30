@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { ALL_LUCIDE_ICONS } from '../../engine/catalog';
-import * as LucideIcons from 'lucide-react';
 import { Check, Copy, Sun, Moon } from 'lucide-react';
 import { generateExportCode } from '../../engine/codegen';
+import { VectorIcon } from '../ui/VectorIcon';
+import { copyText } from '../../lib/utils';
 import type { IconItem } from '../../types';
 
 interface ContextPreviewProps {
@@ -22,32 +23,11 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
   const isCustomColor = settings.color !== 'currentColor';
   const customColorProp = isCustomColor ? settings.color : undefined;
 
-  const IconComponent =
-    // @ts-expect-error dynamic component access
-    (LucideIcons[currentIcon.componentName] as React.ElementType) || LucideIcons.Sparkles;
-
   const renderIcon = (size: number, useCurrentColorOnly = false) => {
     const strokeColor = !useCurrentColorOnly && customColorProp ? customColorProp : 'currentColor';
-
-    if (currentIcon.isCustom && currentIcon.rawSvg) {
-      return (
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          width={size}
-          height={size}
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke={strokeColor}
-          strokeWidth={settings.strokeWidth}
-          strokeLinecap={settings.strokeLinecap}
-          strokeLinejoin="round"
-          dangerouslySetInnerHTML={{ __html: currentIcon.rawSvg }}
-        />
-      );
-    }
-
     return (
-      <IconComponent
+      <VectorIcon
+        icon={currentIcon}
         size={size}
         strokeWidth={settings.strokeWidth}
         strokeLinecap={settings.strokeLinecap}
@@ -58,16 +38,18 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
 
   const handleCopy = async () => {
     const code = generateExportCode(currentIcon, settings);
-    await navigator.clipboard.writeText(code);
-    showToast(`Copied ${currentIcon.componentName}`, code);
+    if (await copyText(code)) {
+      showToast(`Copied ${currentIcon.componentName}`, code);
+    }
   };
 
   const handleCopyButtonPattern = async () => {
     const snippet = `<button className="inline-flex items-center gap-2 rounded-lg px-3.5 py-2 text-xs font-medium">\n  <${currentIcon.componentName} size={${Math.min(settings.size, 20)}} strokeWidth={${settings.strokeWidth}} />\n  <span>${currentIcon.name}</span>\n</button>`;
-    await navigator.clipboard.writeText(snippet);
-    setCopiedPattern(true);
-    setTimeout(() => setCopiedPattern(false), 1400);
-    showToast(`Copied ${currentIcon.componentName} UI snippet`, snippet);
+    if (await copyText(snippet)) {
+      setCopiedPattern(true);
+      setTimeout(() => setCopiedPattern(false), 1400);
+      showToast(`Copied ${currentIcon.componentName} UI snippet`, snippet);
+    }
   };
 
   const isDarkSurface = previewTheme === 'dark';

@@ -52,7 +52,7 @@ const BreadcrumbLink = React.forwardRef<HTMLAnchorElement, BreadcrumbLinkProps>(
 
     if (to) {
       return (
-        <Link ref={ref} to={to} className={classes} {...(props as LinkProps)}>
+        <Link ref={ref} to={to} className={classes} {...(props as Omit<LinkProps, 'to'>)}>
           {children}
         </Link>
       );

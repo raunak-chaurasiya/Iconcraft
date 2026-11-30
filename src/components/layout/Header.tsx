@@ -21,8 +21,7 @@ const GitHubLogo: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
-  const { activeTab, setActiveTab, showStudioView, setShowStudioView, theme, setTheme } =
-    useStudioStore();
+  const { activeTab, setActiveTab, theme, setTheme } = useStudioStore();
   const headerRef = useRef<HTMLElement>(null);
   const { contextSafe } = useGSAP({ scope: headerRef });
 
@@ -37,7 +36,6 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
 
   const selectTab = (tab: ActiveTab, el?: HTMLElement) => {
     if (el) pulseButton(el);
-    setShowStudioView(false);
     if (onTabChange) onTabChange(tab);
     else setActiveTab(tab);
   };
@@ -76,7 +74,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
           className="hidden sm:flex items-center gap-1 rounded-full border border-[#121212]/10 dark:border-[#F5F5F5]/12 bg-[#121212]/[0.03] dark:bg-[#F5F5F5]/[0.05] p-1"
         >
           {navLinks.map((link) => {
-            const isActive = activeTab === link.id && !showStudioView;
+            const isActive = activeTab === link.id;
             return (
               <button
                 key={link.id}

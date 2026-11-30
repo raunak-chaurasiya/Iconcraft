@@ -9,7 +9,7 @@ interface MobileBottomNavProps {
 }
 
 export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onTabChange }) => {
-  const { activeTab, setActiveTab, showStudioView, setShowStudioView } = useStudioStore();
+  const { activeTab, setActiveTab } = useStudioStore();
   const navRef = useRef<HTMLElement>(null);
 
   const { contextSafe } = useGSAP({ scope: navRef });
@@ -27,7 +27,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onTabChange })
 
   const selectTab = (tab: ActiveTab, button?: HTMLButtonElement) => {
     if (button) animateTabTap(button);
-    setShowStudioView(false);
     if (onTabChange) onTabChange(tab);
     else setActiveTab(tab);
   };
@@ -48,7 +47,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onTabChange })
     >
       {tabs.map((tab) => {
         const Icon = tab.icon;
-        const isActive = activeTab === tab.id && !showStudioView;
+        const isActive = activeTab === tab.id;
 
         return (
           <button

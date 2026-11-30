@@ -22,6 +22,11 @@ import {
 import type { LucideIcon } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { gsap, smoothScrollToId, useGSAP } from '../../lib/motion';
+import type { ActiveTab } from '../../types';
+
+interface HeroSectionProps {
+  onTabChange?: (tab: ActiveTab) => void;
+}
 
 type FloatingIcon = {
   label: string;
@@ -59,7 +64,7 @@ const FRAME_PRESETS = [
   { depth: 0.9, rotation: 5, offsetY: 'translate-y-1.5' },
 ] as const;
 
-export const HeroSection: React.FC = () => {
+export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
   const { setActiveTab } = useStudioStore();
   const [copied, setCopied] = useState(false);
   const [floatingIcons, setFloatingIcons] = useState<FloatingIcon[]>([
@@ -278,7 +283,8 @@ export const HeroSection: React.FC = () => {
             type="button"
             onClick={(e) => {
               pulseTap(e.currentTarget);
-              setActiveTab('docs');
+              if (onTabChange) onTabChange('docs');
+              else setActiveTab('docs');
             }}
             className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#121212]/16 dark:border-[#F5F5F5]/18 bg-[#F5F5F5]/90 dark:bg-[#121212]/90 hover:bg-[#121212]/[0.07] dark:hover:bg-[#F5F5F5]/[0.09] hover:border-[#121212]/30 dark:hover:border-[#F5F5F5]/30 text-sm font-medium text-[#121212] dark:text-[#F5F5F5] transition-colors cursor-pointer"
           >

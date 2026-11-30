@@ -8,15 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../ui/breadcrumb';
-import {
-  CodeBlock,
-  CodeBlockHeader,
-  CodeBlockTitle,
-  CodeBlockActions,
-  CodeBlockCopyButton,
-  CodeBlockContent,
-  HighlightedCodeBlock,
-} from '../ui/code-block';
+import { HighlightedCodeBlock } from '../ui/code-block';
 
 export const ContributePage: React.FC = () => {
   const steps = [

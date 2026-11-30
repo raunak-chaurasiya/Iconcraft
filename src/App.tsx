@@ -3,10 +3,6 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import { Header } from './components/layout/Header';
 import { Footer } from './components/layout/Footer';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
-import { LeftSidebar } from './components/layout/LeftSidebar';
-import { RightSidebar } from './components/layout/RightSidebar';
-import { DropZone } from './components/canvas/DropZone';
-import { IconGrid } from './components/canvas/IconGrid';
 import { Toast } from './components/canvas/Toast';
 import { IconTray } from './components/tray/IconTray';
 import { CustomSvgModal } from './components/modal/CustomSvgModal';
@@ -30,15 +26,13 @@ export const App: React.FC = () => {
     activeTab,
     setActiveTab,
     settings,
-    showStudioView,
-    setShowStudioView,
     inspectedIcon,
     isUploadModalOpen,
   } = useStudioStore();
 
   useLenisSync({
     paused: Boolean(inspectedIcon || isUploadModalOpen),
-    scrollKey: `${activeTab}-${showStudioView}`,
+    scrollKey: activeTab,
   });
 
   const location = useLocation();
@@ -98,55 +92,18 @@ export const App: React.FC = () => {
       {/* 2. Main Content */}
       <main className="flex-1 flex flex-col pb-16 sm:pb-0">
         {activeTab === 'icons' && (
-          <div className="flex-1 flex flex-col">
-            {showStudioView ? (
-              /* Workbench 3-Pane View */
-              <div className="flex-1 flex overflow-hidden">
-                <LeftSidebar />
-                <div className="flex-1 overflow-y-auto p-6 pb-28">
-                  <div className="max-w-6xl mx-auto space-y-4">
-                    <div className="flex items-center justify-between pb-2 border-b border-[#121212]/10 dark:border-[#F5F5F5]/15">
-                      <span className="text-xs font-mono text-[#121212]/60 dark:text-[#F5F5F5]/60">
-                        Workbench Mode
-                      </span>
-                      <button
-                        onClick={() => setShowStudioView(false)}
-                        className="text-xs text-[#121212] dark:text-[#F5F5F5] font-medium hover:underline cursor-pointer"
-                      >
-                        ← Back to Landing Page
-                      </button>
-                    </div>
-                    <DropZone />
-                    <IconGrid />
-                  </div>
-                </div>
-                <RightSidebar />
-              </div>
-            ) : (
-              /* Landing Page */
-              <div className="flex flex-col">
-                {/* Hero Section with free-flowing GradientASCII and bottom-left content */}
-                <HeroSection />
-
-                {/* 4 Stats Cards with BorderGlow */}
-                <StatsCards />
-
-                {/* Icon Catalog Section */}
-                <IconCatalogSection />
-
-                {/* Interactive Feature Bento Grid */}
-                <FeatureBento />
-
-                {/* Quick Integration Terminal with shadcn CodeBlock */}
-                <QuickIntegration />
-              </div>
-            )}
+          <div className="flex flex-col">
+            <HeroSection onTabChange={handleTabChange} />
+            <StatsCards />
+            <IconCatalogSection />
+            <FeatureBento />
+            <QuickIntegration />
           </div>
         )}
 
         {activeTab === 'docs' && <DocsPage />}
         {activeTab === 'releases' && <ReleaseCatalogPage />}
-        {activeTab === 'faq' && <FaqPage />}
+        {activeTab === 'faq' && <FaqPage onTabChange={handleTabChange} />}
         {activeTab === 'contribute' && <ContributePage />}
       </main>
 

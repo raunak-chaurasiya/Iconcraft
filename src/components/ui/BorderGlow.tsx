@@ -81,7 +81,7 @@ const BorderGlow = ({
   animated = false,
   colors = ['#c084fc', '#f472b6', '#38bdf8'],
   fillOpacity = 0.5,
-  style,
+  style = undefined,
   ...rest
 }) => {
   const cardRef = useRef(null);

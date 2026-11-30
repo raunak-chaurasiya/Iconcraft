@@ -1,6 +1,8 @@
 import React, { useMemo, useState } from 'react';
-import { ChevronDown, HelpCircle, Search, ArrowRight } from 'lucide-react';
+import { HelpCircle, Search, ArrowRight, Sparkles, ShieldCheck, Layers, Sliders } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
+import { FaqAccordion, type FAQChatItem } from '../ui/faq-chat-accordion';
+import type { ActiveTab } from '../../types';
 import {
   Breadcrumb,
   BreadcrumbList,
@@ -47,12 +49,12 @@ const FAQS: FaqItem[] = [
   {
     category: 'Custom SVGs',
     q: 'Can I import custom icons from Figma, and are they uploaded to a server?',
-    a: 'Yes, and nothing leaves your browser. Drop any .svg file onto the Studio Workbench or paste SVG markup in the Import modal. The client-side DOMParser strips scripts/metadata, normalizes viewBox to 0 0 24 24, maps colors to currentColor, and saves locally in localStorage.',
+    a: 'Yes, and nothing leaves your browser. Open the Import Custom SVG dialog from the Custom SVG Normalizer bento card and paste SVG markup from Figma or Illustrator. The client-side DOMParser strips unsafe tags/attributes, normalizes viewBox to 0 0 24 24, maps colors to currentColor, and saves locally in localStorage.',
   },
   {
     category: 'Customization',
-    q: 'What is Studio Workbench mode and how do I open it?',
-    a: 'Click the Studio button in the top navigation bar. Workbench mode opens a 3-pane layout with category filters, drag-and-drop SVG upload, live stroke/linecap controls, and an In-UI Context Preview showing your icon inside buttons, inputs, and badges.',
+    q: 'How do I preview an icon inside real UI components?',
+    a: 'Click any icon card in the catalog to open the Icon Editor modal, then switch to the UI Preview tab. You can test your current size, stroke weight, and color across buttons, navbars, command bars, and light/dark website surfaces before copying code.',
   },
   {
     category: 'Customization',
@@ -89,21 +91,38 @@ const CATEGORIES: FaqCategory[] = [
   'Performance & License',
 ];
 
-export const FaqPage: React.FC = () => {
+const CATEGORY_ICONS: Record<Exclude<FaqCategory, 'All'>, React.ReactNode> = {
+  'Usage & Export': <Layers size={10} strokeWidth={2} />,
+  Customization: <Sliders size={10} strokeWidth={2} />,
+  'Custom SVGs': <Sparkles size={10} strokeWidth={2} />,
+  'Performance & License': <ShieldCheck size={10} strokeWidth={2} />,
+};
+
+interface FaqPageProps {
+  onTabChange?: (tab: ActiveTab) => void;
+}
+
+export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
   const { setActiveTab } = useStudioStore();
-  const [openQuestion, setOpenQuestion] = useState<string | null>(FAQS[0].q);
   const [activeCategory, setActiveCategory] = useState<FaqCategory>('All');
   const [filterQuery, setFilterQuery] = useState('');
 
-  const filteredFaqs = useMemo(() => {
+  const filteredFaqs = useMemo<FAQChatItem[]>(() => {
     const query = filterQuery.toLowerCase().trim();
-    return FAQS.filter((item) => {
+    return FAQS.map((item, idx) => ({
+      id: idx + 1,
+      category: item.category,
+      question: item.q,
+      answer: item.a,
+      icon: idx === 0 || idx === 5 ? CATEGORY_ICONS[item.category] : undefined,
+      iconPosition: idx % 2 === 0 ? ('right' as const) : ('left' as const),
+    })).filter((item) => {
       const matchesCategory = activeCategory === 'All' || item.category === activeCategory;
       const matchesQuery =
         !query ||
-        item.q.toLowerCase().includes(query) ||
-        item.a.toLowerCase().includes(query) ||
-        item.category.toLowerCase().includes(query);
+        item.question.toLowerCase().includes(query) ||
+        item.answer.toLowerCase().includes(query) ||
+        (item.category?.toLowerCase().includes(query) ?? false);
       return matchesCategory && matchesQuery;
     });
   }, [activeCategory, filterQuery]);
@@ -171,45 +190,13 @@ export const FaqPage: React.FC = () => {
         </div>
       </div>
 
-      {/* FAQ Accordion List */}
+      {/* Chat-Style FAQ Accordion */}
       {filteredFaqs.length > 0 ? (
-        <div className="space-y-3">
-          {filteredFaqs.map((faq) => {
-            const isOpen = openQuestion === faq.q;
-
-            return (
-              <div
-                key={faq.q}
-                className="rounded-2xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#F5F5F5] dark:bg-[#121212] overflow-hidden transition-colors shadow-2xs"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenQuestion(isOpen ? null : faq.q)}
-                  className="w-full px-5 py-4 flex items-center justify-between gap-3 text-left text-xs font-medium text-[#121212] dark:text-[#F5F5F5] cursor-pointer"
-                >
-                  <div className="flex flex-col gap-1">
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-[#121212]/45 dark:text-[#F5F5F5]/45">
-                      {faq.category}
-                    </span>
-                    <span className="text-xs sm:text-sm font-medium">{faq.q}</span>
-                  </div>
-                  <ChevronDown
-                    size={14}
-                    strokeWidth={2}
-                    className={`text-[#121212]/50 dark:text-[#F5F5F5]/50 transition-transform duration-200 shrink-0 ${
-                      isOpen ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                {isOpen && (
-                  <div className="px-5 pb-4 text-xs text-[#121212]/65 dark:text-[#F5F5F5]/65 leading-relaxed border-t border-[#121212]/10 dark:border-[#F5F5F5]/10 pt-3">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+        <FaqAccordion
+          data={filteredFaqs}
+          defaultValue="1"
+          timestamp={`Iconcraft v1.0.3 · ${filteredFaqs.length} answered questions`}
+        />
       ) : (
         <div className="py-14 text-center rounded-2xl border border-dashed border-[#121212]/15 dark:border-[#F5F5F5]/15 space-y-2">
           <p className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">
@@ -244,7 +231,7 @@ export const FaqPage: React.FC = () => {
         <div className="flex items-center gap-2">
           <button
             type="button"
-            onClick={() => setActiveTab('docs')}
+            onClick={() => (onTabChange ? onTabChange('docs') : setActiveTab('docs'))}
             className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-xs font-medium cursor-pointer"
           >
             <span>Read Docs</span>

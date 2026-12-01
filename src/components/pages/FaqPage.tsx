@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { HelpCircle, Search, ArrowRight, Sparkles, ShieldCheck, Layers, Sliders } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { FaqAccordion, type FAQChatItem } from '../ui/faq-chat-accordion';
@@ -229,14 +230,14 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <button
-            type="button"
+          <Link
+            to="/docs"
             onClick={() => (onTabChange ? onTabChange('docs') : setActiveTab('docs'))}
             className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-xs font-medium cursor-pointer"
           >
             <span>Read Docs</span>
             <ArrowRight size={12} />
-          </button>
+          </Link>
           <a
             href="https://github.com/raunak-chaurasiya/Iconcraft/discussions"
             target="_blank"

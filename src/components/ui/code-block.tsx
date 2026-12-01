@@ -260,7 +260,30 @@ function HighlightedCodeBlock({
   className?: string
 }) {
   const [wrap, setWrap] = React.useState(false)
-  const lines = useHighlightedCode(code, language)
+  const [shouldHighlight, setShouldHighlight] = React.useState(false)
+  const containerRef = React.useRef<HTMLDivElement>(null)
+
+  React.useEffect(() => {
+    const el = containerRef.current
+    if (!el || shouldHighlight) return
+    if (typeof IntersectionObserver === "undefined") {
+      setShouldHighlight(true)
+      return
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShouldHighlight(true)
+          observer.disconnect()
+        }
+      },
+      { rootMargin: "250px" }
+    )
+    observer.observe(el)
+    return () => observer.disconnect()
+  }, [shouldHighlight])
+
+  const lines = useHighlightedCode(code, language, shouldHighlight)
 
   const handleDownload = () => {
     const blob = new Blob([code], { type: "text/plain;charset=utf-8" })
@@ -273,7 +296,8 @@ function HighlightedCodeBlock({
   }
 
   return (
-    <CodeBlock className={className}>
+    <div ref={containerRef}>
+      <CodeBlock className={className}>
       {filename && (
         <CodeBlockHeader>
           <CodeBlockTitle>
@@ -322,7 +346,8 @@ function HighlightedCodeBlock({
           <div>{footerRight}</div>
         </CodeBlockFooter>
       )}
-    </CodeBlock>
+      </CodeBlock>
+    </div>
   )
 }
 

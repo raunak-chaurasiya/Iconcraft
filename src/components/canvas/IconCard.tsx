@@ -9,21 +9,17 @@ interface IconCardProps {
   icon: IconItem;
 }
 
-export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
-  const {
-    settings,
-    showToast,
-    setSelectedIcon,
-    selectedIcon,
-    trayIcons,
-    toggleTrayIcon,
-    setInspectedIcon,
-    theme,
-  } = useStudioStore();
+export const IconCard: React.FC<IconCardProps> = React.memo(({ icon }) => {
+  const settings = useStudioStore((s) => s.settings);
+  const showToast = useStudioStore((s) => s.showToast);
+  const setSelectedIcon = useStudioStore((s) => s.setSelectedIcon);
+  const isSelected = useStudioStore((s) => s.selectedIcon?.id === icon.id);
+  const isInTray = useStudioStore((s) => s.trayIcons.some((i) => i.id === icon.id));
+  const toggleTrayIcon = useStudioStore((s) => s.toggleTrayIcon);
+  const setInspectedIcon = useStudioStore((s) => s.setInspectedIcon);
+  const theme = useStudioStore((s) => s.theme);
   const [copied, setCopied] = useState(false);
 
-  const isSelected = selectedIcon?.id === icon.id;
-  const isInTray = trayIcons.some((i) => i.id === icon.id);
   const previewSize = Math.min(settings.size, 36);
 
   const handleClick = (e: React.MouseEvent) => {
@@ -126,4 +122,6 @@ export const IconCard: React.FC<IconCardProps> = ({ icon }) => {
       </span>
     </div>
   );
-};
+});
+
+IconCard.displayName = 'IconCard';

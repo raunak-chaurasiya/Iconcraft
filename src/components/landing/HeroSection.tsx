@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   ArrowDown,
   BookOpen,
@@ -21,7 +22,7 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
-import { gsap, smoothScrollToId, useGSAP } from '../../lib/motion';
+import { smoothScrollToId } from '../../lib/motion';
 import type { ActiveTab } from '../../types';
 
 interface HeroSectionProps {
@@ -65,7 +66,7 @@ const FRAME_PRESETS = [
 ] as const;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
-  const { setActiveTab } = useStudioStore();
+  const setActiveTab = useStudioStore((s) => s.setActiveTab);
   const [copied, setCopied] = useState(false);
   const [floatingIcons, setFloatingIcons] = useState<FloatingIcon[]>([
     FLOATING_ICON_OPTIONS[3],
@@ -73,44 +74,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
     FLOATING_ICON_OPTIONS[11],
   ]);
 
-  const sectionRef = useRef<HTMLElement>(null);
   const installCmd = 'npm i iconcraft-icons';
-
-  const { contextSafe } = useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.from('[data-hero-animate]', {
-          y: 16,
-          autoAlpha: 0,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity,visibility',
-        });
-
-        gsap.to('.hero-float-tile', {
-          y: -6,
-          duration: 2.6,
-          repeat: -1,
-          yoyo: true,
-          stagger: 0.35,
-          ease: 'sine.inOut',
-        });
-      });
-      return () => mm.revert();
-    },
-    { scope: sectionRef }
-  );
-
-  const pulseTap = contextSafe((el: HTMLElement | null) => {
-    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      el,
-      { scale: 0.96 },
-      { scale: 1, duration: 0.24, ease: 'back.out(2)', clearProps: 'transform' }
-    );
-  });
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -129,8 +93,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
     return () => window.clearInterval(intervalId);
   }, []);
 
-  const handleCopy = async (e: React.MouseEvent<HTMLButtonElement>) => {
-    pulseTap(e.currentTarget);
+  const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(installCmd);
       setCopied(true);
@@ -140,8 +103,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
     }
   };
 
-  const scrollToCatalog = (e: React.MouseEvent<HTMLButtonElement>) => {
-    pulseTap(e.currentTarget);
+  const scrollToCatalog = (e: React.MouseEvent<HTMLElement>) => {
+    e.preventDefault();
     smoothScrollToId('icon-catalog-section', -72);
   };
 
@@ -171,7 +134,6 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
 
   return (
     <section
-      ref={sectionRef}
       onPointerMove={handlePointerMove}
       onPointerLeave={resetPointerPosition}
       className="relative isolate w-full overflow-hidden bg-[linear-gradient(to_bottom,#F5F5F5,#F5F5F5_55%,rgba(18,18,18,0.07)_92%,#F5F5F5)] dark:bg-[linear-gradient(to_bottom,#121212,#121212_42%,rgba(245,245,245,0.12)_84%,#121212)] text-[#121212] dark:text-[#F5F5F5]"
@@ -213,7 +175,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
                     {label}
                   </span>
                   <div
-                    className={`hero-float-tile relative grid place-items-center border border-dashed border-[#121212]/28 bg-[#F5F5F5]/90 text-[#121212] dark:border-[#F5F5F5]/28 dark:bg-[#121212]/90 dark:text-[#F5F5F5] will-change-transform ${
+                    className={`hero-float-tile ${
+                      index === 1
+                        ? 'hero-float-tile-delayed-1'
+                        : index === 2
+                          ? 'hero-float-tile-delayed-2'
+                          : ''
+                    } relative grid place-items-center border border-dashed border-[#121212]/28 bg-[#F5F5F5]/90 text-[#121212] dark:border-[#F5F5F5]/28 dark:bg-[#121212]/90 dark:text-[#F5F5F5] ${
                       isCenter ? 'h-20 w-20 sm:h-24 sm:w-24' : 'h-16 w-16 sm:h-20 sm:w-20'
                     }`}
                   >
@@ -265,11 +233,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
         </p>
 
         {/* Highlighted 3-Button CTA Row */}
-        <div data-hero-animate className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <button
-            type="button"
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <a
+            href="#icon-catalog-section"
             onClick={scrollToCatalog}
-            className="group inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-sm font-medium shadow-sm hover:opacity-90 transition-opacity cursor-pointer"
+            className="group inline-flex items-center gap-2 h-11 px-5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-sm font-medium shadow-sm hover:opacity-90 active:scale-95 transition-all cursor-pointer"
           >
             <span>Explore 2,000+ icons</span>
             <ArrowDown
@@ -277,26 +245,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
               strokeWidth={1.9}
               className="transition-transform duration-200 group-hover:translate-y-0.5"
             />
-          </button>
+          </a>
 
-          <button
-            type="button"
-            onClick={(e) => {
-              pulseTap(e.currentTarget);
+          <Link
+            to="/docs"
+            onClick={() => {
               if (onTabChange) onTabChange('docs');
               else setActiveTab('docs');
             }}
-            className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#121212]/16 dark:border-[#F5F5F5]/18 bg-[#F5F5F5]/90 dark:bg-[#121212]/90 hover:bg-[#121212]/[0.07] dark:hover:bg-[#F5F5F5]/[0.09] hover:border-[#121212]/30 dark:hover:border-[#F5F5F5]/30 text-sm font-medium text-[#121212] dark:text-[#F5F5F5] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2 h-11 px-5 rounded-full border border-[#121212]/16 dark:border-[#F5F5F5]/18 bg-[#F5F5F5]/90 dark:bg-[#121212]/90 hover:bg-[#121212]/[0.07] dark:hover:bg-[#F5F5F5]/[0.09] hover:border-[#121212]/30 dark:hover:border-[#F5F5F5]/30 text-sm font-medium text-[#121212] dark:text-[#F5F5F5] active:scale-95 transition-all cursor-pointer"
           >
             <BookOpen size={14} strokeWidth={1.8} />
             <span>Documentation</span>
-          </button>
+          </Link>
 
           <button
             type="button"
             onClick={handleCopy}
             title="Copy install command"
-            className="inline-flex items-center gap-2.5 h-11 px-4 rounded-full border border-[#121212]/16 dark:border-[#F5F5F5]/18 bg-[#F5F5F5]/90 dark:bg-[#121212]/90 hover:border-[#121212]/35 dark:hover:border-[#F5F5F5]/35 hover:bg-[#121212]/[0.06] dark:hover:bg-[#F5F5F5]/[0.08] font-mono text-xs text-[#121212] dark:text-[#F5F5F5] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-2.5 h-11 px-4 rounded-full border border-[#121212]/16 dark:border-[#F5F5F5]/18 bg-[#F5F5F5]/90 dark:bg-[#121212]/90 hover:border-[#121212]/35 dark:hover:border-[#F5F5F5]/35 hover:bg-[#121212]/[0.06] dark:hover:bg-[#F5F5F5]/[0.08] font-mono text-xs text-[#121212] dark:text-[#F5F5F5] active:scale-95 transition-all cursor-pointer"
           >
             <span className="text-[#121212]/40 dark:text-[#F5F5F5]/40 select-none">$</span>
             <span>{installCmd}</span>

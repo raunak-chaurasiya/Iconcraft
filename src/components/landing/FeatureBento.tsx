@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import {
   ArrowRight,
   Bell,
@@ -21,10 +21,8 @@ import {
   Zap,
 } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
-import { ALL_LUCIDE_ICONS } from '../../engine/catalog';
 import { downloadIconsZip } from '../../engine/batchExport';
 import BorderGlow from '../ui/BorderGlow';
-import { gsap, useGSAP } from '../../lib/motion';
 
 const ANATOMY_ICONS = [
   { name: 'Compass', Icon: Compass },
@@ -97,29 +95,14 @@ const BentoCard: React.FC<{
 );
 
 export const FeatureBento: React.FC = () => {
-  const { settings, setUploadModalOpen, showToast, theme } = useStudioStore();
+  const settings = useStudioStore((s) => s.settings);
+  const setUploadModalOpen = useStudioStore((s) => s.setUploadModalOpen);
+  const showToast = useStudioStore((s) => s.showToast);
+  const theme = useStudioStore((s) => s.theme);
   const isDark = theme === 'dark';
-  const sectionRef = useRef<HTMLElement>(null);
-  const anatomyPreviewRef = useRef<HTMLDivElement>(null);
 
   // Card 1: Anatomy playground state
   const [anatomyIdx, setAnatomyIdx] = useState(0);
-
-  useGSAP(
-    () => {
-      if (!anatomyPreviewRef.current) return;
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          anatomyPreviewRef.current,
-          { scale: 0.9, autoAlpha: 0.5 },
-          { scale: 1, autoAlpha: 1, duration: 0.24, ease: 'back.out(1.8)', clearProps: 'transform,opacity,visibility' }
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: sectionRef, dependencies: [anatomyIdx] }
-  );
   const [anatomyStroke, setAnatomyStroke] = useState<number>(1.75);
   const [anatomyCap, setAnatomyCap] = useState<'round' | 'square'>('round');
 
@@ -151,6 +134,7 @@ export const FeatureBento: React.FC = () => {
   };
 
   const handleExportSampleZip = async () => {
+    const { ALL_LUCIDE_ICONS } = await import('../../engine/catalog');
     const items = ALL_LUCIDE_ICONS.filter((item) => selectedNames.includes(item.componentName));
     if (items.length === 0) return;
     await downloadIconsZip(items, settings);
@@ -169,7 +153,7 @@ export const FeatureBento: React.FC = () => {
   };
 
   return (
-    <section ref={sectionRef} className="py-14 px-4 sm:px-6 max-w-6xl mx-auto w-full">
+    <section className="defer-section py-14 px-4 sm:px-6 max-w-6xl mx-auto w-full">
       {/* Section Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
         <div>
@@ -231,8 +215,8 @@ export const FeatureBento: React.FC = () => {
             }}
           >
             <div
-              ref={anatomyPreviewRef}
-              className="relative flex items-center justify-center p-4 border border-dashed border-[#121212]/25 dark:border-[#F5F5F5]/25 bg-[#F5F5F5]/80 dark:bg-[#121212]/80"
+              key={anatomyIdx}
+              className="animate-pop-in relative flex items-center justify-center p-4 border border-dashed border-[#121212]/25 dark:border-[#F5F5F5]/25 bg-[#F5F5F5]/80 dark:bg-[#121212]/80"
             >
               <ActiveAnatomyIcon
                 size={52}

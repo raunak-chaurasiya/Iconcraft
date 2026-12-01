@@ -1,28 +1,9 @@
-import React, { useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { FileCode } from 'lucide-react';
 import { HighlightedCodeBlock } from '../ui/code-block';
-import { gsap, useGSAP } from '../../lib/motion';
 
 export const QuickIntegration: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'React' | 'Script' | 'Tailwind' | 'SVG'>('React');
-  const sectionRef = useRef<HTMLElement>(null);
-  const codePanelRef = useRef<HTMLDivElement>(null);
-
-  useGSAP(
-    () => {
-      if (!codePanelRef.current) return;
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        gsap.fromTo(
-          codePanelRef.current,
-          { y: 6, autoAlpha: 0.7 },
-          { y: 0, autoAlpha: 1, duration: 0.22, ease: 'power2.out', clearProps: 'transform,opacity,visibility' }
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: sectionRef, dependencies: [activeTab] }
-  );
 
   const snippets = {
     React: {
@@ -78,7 +59,7 @@ export default function Button() {
   const current = snippets[activeTab];
 
   return (
-    <section ref={sectionRef} className="py-12 px-4 sm:px-6 max-w-5xl mx-auto w-full">
+    <section className="defer-section py-12 px-4 sm:px-6 max-w-5xl mx-auto w-full">
       {/* Header & Framework Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
@@ -109,7 +90,7 @@ export default function Button() {
       </div>
 
       {/* Official Shadcn UI CodeBlock with Shiki light & dark syntax highlighting */}
-      <div ref={codePanelRef} className="will-change-transform">
+      <div key={activeTab} className="animate-panel-in">
         <HighlightedCodeBlock
           key={activeTab}
           code={current.code}

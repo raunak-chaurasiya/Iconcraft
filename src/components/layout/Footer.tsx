@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { ArrowUp, ArrowUpRight, Check, Copy } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { scrollToTop, smoothScrollToId } from '../../lib/motion';
@@ -106,31 +107,31 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
               </h4>
               <ul className="space-y-2.5 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
                 <li>
-                  <button
-                    type="button"
+                  <Link
+                    to="/#icon-catalog-section"
                     onClick={scrollToCatalog}
                     className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                   >
                     Icon Catalog
-                  </button>
+                  </Link>
                 </li>
                 <li>
-                  <button
-                    type="button"
+                  <Link
+                    to="/docs"
                     onClick={() => selectTab('docs')}
                     className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                   >
                     Documentation
-                  </button>
+                  </Link>
                 </li>
                 <li>
-                  <button
-                    type="button"
+                  <Link
+                    to="/releases"
                     onClick={() => selectTab('releases')}
                     className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                   >
                     Changelog
-                  </button>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -141,22 +142,22 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
               </h4>
               <ul className="space-y-2.5 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
                 <li>
-                  <button
-                    type="button"
+                  <Link
+                    to="/faq"
                     onClick={() => selectTab('faq')}
                     className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                   >
                     FAQ
-                  </button>
+                  </Link>
                 </li>
                 <li>
-                  <button
-                    type="button"
+                  <Link
+                    to="/contribute"
                     onClick={() => selectTab('contribute')}
                     className="hover:text-[#121212] dark:hover:text-[#F5F5F5] transition-colors cursor-pointer"
                   >
                     Contribute
-                  </button>
+                  </Link>
                 </li>
                 <li>
                   <a

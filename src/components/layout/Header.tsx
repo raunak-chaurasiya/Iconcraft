@@ -1,8 +1,8 @@
-import React, { useRef } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import { useStudioStore } from '../../store/useStudioStore';
 import EyeTracker from '../ui/EyeTracker';
 import { AnimatedThemeToggler } from '../ui/animated-theme-toggler';
-import { gsap, useGSAP } from '../../lib/motion';
 import type { ActiveTab } from '../../types';
 
 interface HeaderProps {
@@ -21,36 +21,26 @@ const GitHubLogo: React.FC<{ className?: string }> = ({ className }) => (
 );
 
 export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
-  const { activeTab, setActiveTab, theme, setTheme } = useStudioStore();
-  const headerRef = useRef<HTMLElement>(null);
-  const { contextSafe } = useGSAP({ scope: headerRef });
+  const activeTab = useStudioStore((s) => s.activeTab);
+  const setActiveTab = useStudioStore((s) => s.setActiveTab);
+  const theme = useStudioStore((s) => s.theme);
+  const setTheme = useStudioStore((s) => s.setTheme);
 
-  const pulseButton = contextSafe((el: HTMLElement) => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    gsap.fromTo(
-      el,
-      { scale: 0.94 },
-      { scale: 1, duration: 0.22, ease: 'back.out(2)', clearProps: 'transform' }
-    );
-  });
-
-  const selectTab = (tab: ActiveTab, el?: HTMLElement) => {
-    if (el) pulseButton(el);
+  const selectTab = (tab: ActiveTab) => {
     if (onTabChange) onTabChange(tab);
     else setActiveTab(tab);
   };
 
-  const navLinks: { id: ActiveTab; label: string }[] = [
-    { id: 'icons', label: 'Icons' },
-    { id: 'docs', label: 'Docs' },
-    { id: 'releases', label: 'Releases' },
-    { id: 'faq', label: 'FAQ' },
-    { id: 'contribute', label: 'Contribute' },
+  const navLinks: { id: ActiveTab; label: string; to: string }[] = [
+    { id: 'icons', label: 'Icons', to: '/' },
+    { id: 'docs', label: 'Docs', to: '/docs' },
+    { id: 'releases', label: 'Releases', to: '/releases' },
+    { id: 'faq', label: 'FAQ', to: '/faq' },
+    { id: 'contribute', label: 'Contribute', to: '/contribute' },
   ];
 
   return (
     <header
-      ref={headerRef}
       className="sticky top-0 z-40 w-full border-b border-[#121212]/10 bg-[#F5F5F5]/80 backdrop-blur-xl select-none transition-colors dark:border-[#F5F5F5]/12 dark:bg-[#121212]/80"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 h-16 flex sm:grid sm:grid-cols-[1fr_auto_1fr] items-center justify-between gap-4">
@@ -59,13 +49,13 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
           <div className="logo-test relative flex items-center justify-center">
             <EyeTracker size={30} shape="Cube" eyes="Slant" within="body" />
           </div>
-          <button
-            type="button"
+          <Link
+            to="/"
             onClick={() => selectTab('icons')}
             className="font-medium text-base tracking-tight text-[#121212] dark:text-[#F5F5F5] cursor-pointer hover:opacity-75 transition-opacity"
           >
             Iconcraft
-          </button>
+          </Link>
         </div>
 
         {/* 2. Center: Segmented Pill Navigation (Desktop & Tablet) */}
@@ -76,17 +66,18 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
           {navLinks.map((link) => {
             const isActive = activeTab === link.id;
             return (
-              <button
+              <Link
                 key={link.id}
-                type="button"
-                onClick={(e) => selectTab(link.id, e.currentTarget)}
-                className={`h-7 px-3.5 rounded-full text-xs transition-colors cursor-pointer ${isActive
+                to={link.to}
+                aria-current={isActive ? 'page' : undefined}
+                onClick={() => selectTab(link.id)}
+                className={`inline-flex items-center h-7 px-3.5 rounded-full text-xs transition-all active:scale-95 cursor-pointer ${isActive
                   ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] font-medium'
                   : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5] font-normal'
                   }`}
               >
                 {link.label}
-              </button>
+              </Link>
             );
           })}
         </nav>

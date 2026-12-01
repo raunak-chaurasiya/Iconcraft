@@ -1,7 +1,11 @@
 import * as React from "react"
 import { loadHighlighter } from "../lib/highlighter"
 
-export function useHighlightedCode(value: string, language: string = "tsx"): React.ReactNode[][] {
+export function useHighlightedCode(
+  value: string,
+  language: string = "tsx",
+  enabled: boolean = true
+): React.ReactNode[][] {
   const code = value.endsWith("\n") ? value.slice(0, -1) : value
   const [loaded, setLoaded] = React.useState<{
     language: string
@@ -11,6 +15,7 @@ export function useHighlightedCode(value: string, language: string = "tsx"): Rea
   const highlighter = loaded?.language === language ? loaded.highlighter : null
 
   React.useEffect(() => {
+    if (!enabled) return
     let cancelled = false
 
     loadHighlighter(language)
@@ -26,11 +31,11 @@ export function useHighlightedCode(value: string, language: string = "tsx"): Rea
     return () => {
       cancelled = true
     }
-  }, [language])
+  }, [language, enabled])
 
   return React.useMemo(() => {
     if (!highlighter) {
-      // Fallback plain lines while shiki initializes
+      // Fallback plain lines while shiki initializes or before entering viewport
       return code.split("\n").map((line) => [<span key={0}>{line || "\n"}</span>])
     }
 

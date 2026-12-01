@@ -1,0 +1,5 @@
+# Placeholder domain: replace https://iconcraft.example.com with your production domain
+User-agent: *
+Allow: /
+
+Sitemap: https://iconcraft.example.com/sitemap.xml

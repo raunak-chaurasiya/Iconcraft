@@ -4,17 +4,16 @@ import { ALL_LUCIDE_ICONS, CATEGORIES } from '../../engine/catalog';
 import { IconCard } from '../canvas/IconCard';
 import { Search, ChevronDown, ChevronLeft, ChevronRight, Sparkles, ArrowUpRight } from 'lucide-react';
 
-const PAGE_SIZE = 96;
+const getInitialPageSize = () =>
+  typeof window !== 'undefined' && window.innerWidth < 640 ? 48 : 96;
 
 export const IconCatalogSection: React.FC = () => {
-  const {
-    searchQuery,
-    setSearchQuery,
-    activeCategory,
-    setActiveCategory,
-    customIcons,
-  } = useStudioStore();
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const searchQuery = useStudioStore((s) => s.searchQuery);
+  const setSearchQuery = useStudioStore((s) => s.setSearchQuery);
+  const activeCategory = useStudioStore((s) => s.activeCategory);
+  const setActiveCategory = useStudioStore((s) => s.setActiveCategory);
+  const customIcons = useStudioStore((s) => s.customIcons);
+  const [visibleCount, setVisibleCount] = useState(getInitialPageSize);
   const [canScrollLeft, setCanScrollLeft] = useState(false);
   const [canScrollRight, setCanScrollRight] = useState(false);
   const searchInputRef = useRef<HTMLInputElement>(null);
@@ -37,7 +36,7 @@ export const IconCatalogSection: React.FC = () => {
   }, []);
 
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
+    setVisibleCount(getInitialPageSize());
   }, [searchQuery, activeCategory]);
 
   useEffect(() => {
@@ -187,7 +186,7 @@ export const IconCatalogSection: React.FC = () => {
           {hasMore && (
             <div className="pt-8 pb-4 flex justify-center">
               <button
-                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                onClick={() => setVisibleCount((prev) => prev + 64)}
                 className="h-10 px-6 rounded-full bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.08] hover:bg-[#121212]/10 dark:hover:bg-[#F5F5F5]/15 border border-[#121212]/12 dark:border-[#F5F5F5]/14 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] transition-colors flex items-center gap-2 cursor-pointer shadow-2xs"
               >
                 <span className="tabular-nums">Load more ({filteredIcons.length - visibleCount} remaining)</span>

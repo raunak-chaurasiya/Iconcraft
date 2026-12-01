@@ -1,4 +1,3 @@
-import JSZip from 'jszip';
 import type { IconItem, CustomizerSettings } from '../types';
 import { generateExportCode } from './codegen';
 import { sanitizeFileStem, sanitizeIdentifier } from './normalizer';
@@ -51,6 +50,7 @@ export async function downloadIconsZip(
   icons: IconItem[],
   settings: CustomizerSettings
 ): Promise<void> {
+  const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const folder = zip.folder('iconcraft-bundle') || zip;
 

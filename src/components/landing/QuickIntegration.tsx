@@ -63,24 +63,25 @@ export default function Button() {
       {/* Header & Framework Tabs */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
+          <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-foreground">
             Quick Integration
           </h2>
-          <p className="mt-1 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
+          <p className="mt-1 text-xs text-foreground/60">
             Drop into your stack with zero configuration
           </p>
         </div>
 
         {/* Framework Tabs */}
-        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-[#121212]/[0.05] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14 self-start sm:self-auto">
+        <div className="inline-flex items-center gap-1 p-1 rounded-full bg-foreground/[0.05] border border-border self-start sm:self-auto">
           {(['React', 'Script', 'Tailwind', 'SVG'] as const).map((tab) => (
             <button
               key={tab}
+              type="button"
               onClick={() => setActiveTab(tab)}
               className={`h-7 px-3.5 rounded-full text-xs font-medium transition-all cursor-pointer ${
                 activeTab === tab
-                  ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] shadow-xs'
-                  : 'text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
+                  ? 'bg-primary text-primary-foreground shadow-xs'
+                  : 'text-foreground/60 hover:text-foreground'
               }`}
             >
               {tab}
@@ -100,12 +101,12 @@ export default function Button() {
           lineNumbers={true}
           highlightLine={current.highlightLine}
           footerLeft={
-            <span className="font-mono text-xs text-[#121212]/65 dark:text-[#F5F5F5]/65">
+            <span className="font-mono text-xs text-foreground/65">
               {activeTab} Component
             </span>
           }
           footerRight={
-            <span className="font-mono text-[11px] text-[#121212]/50 dark:text-[#F5F5F5]/50">
+            <span className="font-mono text-[11px] text-foreground/50">
               100% Tree-Shakeable
             </span>
           }

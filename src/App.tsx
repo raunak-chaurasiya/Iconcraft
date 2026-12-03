@@ -257,11 +257,7 @@ export const App: React.FC = () => {
 
   return (
     <div
-      className={`min-h-screen flex flex-col font-sans transition-colors duration-150 ${
-        theme === 'light'
-          ? 'light bg-[#F5F5F5] text-[#121212]'
-          : 'dark bg-[#121212] text-[#F5F5F5]'
-      }`}
+      className={`min-h-screen flex flex-col font-sans transition-colors duration-150 ${theme} bg-background text-foreground`}
       style={
         {
           '--icon-stroke': `${settings.strokeWidth}px`,

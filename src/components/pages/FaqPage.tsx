@@ -144,15 +144,15 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
       </Breadcrumb>
 
       {/* Title */}
-      <div className="border-b border-[#121212]/12 dark:border-[#F5F5F5]/14 pb-6 mb-8 text-center">
-        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55 mb-2">
+      <div className="border-b border-border pb-6 mb-8 text-center">
+        <div className="inline-flex items-center gap-1.5 text-xs font-mono text-foreground/55 mb-2">
           <HelpCircle size={13} strokeWidth={1.5} />
           <span>Frequently asked questions</span>
         </div>
-        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5]">
+        <h1 className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground">
           Common questions
         </h1>
-        <p className="mt-2 text-xs sm:text-sm text-[#121212]/65 dark:text-[#F5F5F5]/65">
+        <p className="mt-2 text-xs sm:text-sm text-foreground/65">
           Everything about installation, live customization, custom Figma SVGs, tree-shaking, and licensing.
         </p>
 
@@ -161,14 +161,14 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
           <Search
             size={14}
             strokeWidth={1.75}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-[#121212]/45 dark:text-[#F5F5F5]/45"
+            className="absolute left-3 top-1/2 -translate-y-1/2 text-foreground/45"
           />
           <input
             type="text"
             value={filterQuery}
             onChange={(e) => setFilterQuery(e.target.value)}
             placeholder="Search questions (e.g. Figma, ZIP, Next.js)..."
-            className="w-full h-9 bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14 rounded-lg pl-9 pr-3 text-xs text-[#121212] dark:text-[#F5F5F5] placeholder-[#121212]/40 dark:placeholder-[#F5F5F5]/40 focus:outline-none focus:border-[#121212]/40 dark:focus:border-[#F5F5F5]/40 transition-colors shadow-2xs"
+            className="w-full h-9 bg-foreground/[0.04] border border-border rounded-lg pl-9 pr-3 text-xs text-foreground placeholder-foreground/40 focus:outline-none focus:border-foreground/40 transition-colors shadow-2xs"
           />
         </div>
 
@@ -181,8 +181,8 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
               onClick={() => setActiveCategory(category)}
               className={`h-7 px-3 rounded-full text-[11px] font-medium border transition-colors cursor-pointer ${
                 activeCategory === category
-                  ? 'bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] border-[#121212] dark:border-[#F5F5F5]'
-                  : 'border-[#121212]/12 dark:border-[#F5F5F5]/14 text-[#121212]/60 dark:text-[#F5F5F5]/60 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
+                  ? 'bg-primary text-primary-foreground border-primary'
+                  : 'border-border text-foreground/60 hover:text-foreground'
               }`}
             >
               {category}
@@ -199,11 +199,11 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
           timestamp={`Iconcraft v1.0.3 · ${filteredFaqs.length} answered questions`}
         />
       ) : (
-        <div className="py-14 text-center rounded-2xl border border-dashed border-[#121212]/15 dark:border-[#F5F5F5]/15 space-y-2">
-          <p className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">
+        <div className="py-14 text-center rounded-2xl border border-dashed border-foreground/15 space-y-2">
+          <p className="text-xs font-medium text-foreground">
             No matching questions found
           </p>
-          <p className="text-xs text-[#121212]/55 dark:text-[#F5F5F5]/55">
+          <p className="text-xs text-foreground/55">
             Try clearing your search or switching category.
           </p>
           <button
@@ -212,7 +212,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
               setFilterQuery('');
               setActiveCategory('All');
             }}
-            className="mt-2 h-7 px-3 rounded-full border border-[#121212]/15 dark:border-[#F5F5F5]/15 text-[11px] font-medium text-[#121212] dark:text-[#F5F5F5] cursor-pointer"
+            className="mt-2 h-7 px-3 rounded-full border border-border text-[11px] font-medium text-foreground cursor-pointer"
           >
             Reset filters
           </button>
@@ -220,12 +220,12 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
       )}
 
       {/* Helpful Footer CTA */}
-      <div className="mt-10 p-5 rounded-2xl border border-[#121212]/12 dark:border-[#F5F5F5]/14 bg-[#121212]/[0.02] dark:bg-[#F5F5F5]/[0.03] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="mt-10 p-5 rounded-2xl border border-border bg-foreground/[0.02] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h2 className="text-sm font-medium text-[#121212] dark:text-[#F5F5F5]">
+          <h2 className="text-sm font-medium text-foreground">
             Still need help?
           </h2>
-          <p className="mt-0.5 text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60">
+          <p className="mt-0.5 text-xs text-foreground/60">
             Check the full API guide or ask in GitHub Discussions.
           </p>
         </div>
@@ -233,7 +233,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
           <Link
             to="/docs"
             onClick={() => (onTabChange ? onTabChange('docs') : setActiveTab('docs'))}
-            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-[#121212] dark:bg-[#F5F5F5] text-[#F5F5F5] dark:text-[#121212] text-xs font-medium cursor-pointer"
+            className="inline-flex items-center gap-1.5 h-8 px-3.5 rounded-full bg-primary text-primary-foreground text-xs font-medium cursor-pointer"
           >
             <span>Read Docs</span>
             <ArrowRight size={12} />
@@ -242,7 +242,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
             href="https://github.com/raunak-chaurasiya/Iconcraft/discussions"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center h-8 px-3.5 rounded-full border border-[#121212]/15 dark:border-[#F5F5F5]/15 text-xs font-medium text-[#121212] dark:text-[#F5F5F5] hover:bg-[#121212]/[0.05] dark:hover:bg-[#F5F5F5]/[0.08] transition-colors"
+            className="inline-flex items-center h-8 px-3.5 rounded-full border border-border text-xs font-medium text-foreground hover:bg-foreground/[0.05] transition-colors"
           >
             GitHub Discussions
           </a>

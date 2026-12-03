@@ -28,7 +28,7 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onTabChange })
   return (
     <nav
       aria-label="Mobile navigation"
-      className="sm:hidden fixed bottom-0 left-0 right-0 h-16 bg-[#F5F5F5]/90 dark:bg-[#121212]/90 backdrop-blur-md border-t border-[#121212]/12 dark:border-[#F5F5F5]/14 px-2 flex items-center justify-around z-40 select-none transition-colors"
+      className="sm:hidden fixed bottom-0 left-0 right-0 h-16 bg-background/90 backdrop-blur-md border-t border-border px-2 flex items-center justify-around z-40 select-none transition-colors"
     >
       {tabs.map((tab) => {
         const Icon = tab.icon;
@@ -42,8 +42,8 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onTabChange })
             aria-current={isActive ? 'page' : undefined}
             className={`group flex flex-col items-center justify-center gap-1 flex-1 min-w-0 py-1 transition-colors cursor-pointer ${
               isActive
-                ? 'text-[#121212] dark:text-[#F5F5F5] font-medium'
-                : 'text-[#121212]/45 dark:text-[#F5F5F5]/45 hover:text-[#121212] dark:hover:text-[#F5F5F5] font-normal'
+                ? 'text-foreground font-medium'
+                : 'text-foreground/45 hover:text-foreground font-normal'
             }`}
           >
             <span className="inline-flex transition-transform duration-150 group-active:scale-90">

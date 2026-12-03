@@ -53,24 +53,21 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
   };
 
   const isDarkSurface = previewTheme === 'dark';
-  const surfaceBg = isDarkSurface
-    ? 'bg-[#121212] border-[#F5F5F5]/15 text-[#F5F5F5]'
-    : 'bg-[#F5F5F5] border-[#121212]/15 text-[#121212]';
-  const subtleBox = isDarkSurface
-    ? 'bg-[#F5F5F5]/[0.04] border-[#F5F5F5]/12'
-    : 'bg-[#121212]/[0.03] border-[#121212]/12';
+  const surfaceClass = isDarkSurface ? 'dark' : 'light';
+  const surfaceBg = `${surfaceClass} bg-background border-foreground/15 text-foreground`;
+  const subtleBox = 'bg-foreground/[0.04] border-foreground/12';
 
   return (
     <div className={`${compact ? 'space-y-3' : 'space-y-5'} select-none`}>
       {!compact && (
-        <div className="flex items-center justify-between p-3 rounded-xl bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14">
+        <div className="flex items-center justify-between p-3 rounded-xl bg-foreground/[0.04] border border-border">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] border border-[#121212]/15 dark:border-[#F5F5F5]/15 flex items-center justify-center text-[#121212] dark:text-[#F5F5F5]">
+            <div className="w-10 h-10 rounded-lg bg-foreground/[0.06] border border-foreground/15 flex items-center justify-center text-foreground">
               {renderIcon(22)}
             </div>
             <div>
-              <h4 className="text-xs font-medium text-[#121212] dark:text-[#F5F5F5]">{currentIcon.name}</h4>
-              <span className="text-[10px] font-mono text-[#121212]/55 dark:text-[#F5F5F5]/55">
+              <h4 className="text-xs font-medium text-foreground">{currentIcon.name}</h4>
+              <span className="text-[10px] font-mono text-foreground/55">
                 &lt;{currentIcon.componentName} /&gt;
               </span>
             </div>
@@ -79,7 +76,7 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
           <button
             type="button"
             onClick={handleCopy}
-            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#121212] dark:bg-[#F5F5F5] hover:opacity-85 text-[#F5F5F5] dark:text-[#121212] text-xs font-medium transition-opacity cursor-pointer"
+            className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-primary hover:opacity-85 text-primary-foreground text-xs font-medium transition-opacity cursor-pointer"
             title="Copy component code"
           >
             <Copy size={12} />
@@ -90,17 +87,17 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
 
       {/* Surface Theme Toggle & Pattern Copy */}
       <div className="flex items-center justify-between gap-2">
-        <span className="text-[11px] font-medium text-[#121212]/65 dark:text-[#F5F5F5]/65">
+        <span className="text-[11px] font-medium text-foreground/65">
           Website Surface
         </span>
         <div className="flex items-center gap-1.5">
-          <div className="flex items-center bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14 rounded-lg p-0.5 text-[11px]">
+          <div className="flex items-center bg-foreground/[0.04] border border-border rounded-lg p-0.5 text-[11px]">
             <button
               type="button"
               onClick={() => setSurfaceOverride('light')}
               className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition-all cursor-pointer ${!isDarkSurface
-                  ? 'bg-[#F5F5F5] text-[#121212] border border-[#121212]/15 font-medium'
-                  : 'text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
+                  ? 'bg-background text-foreground border border-foreground/15 font-medium'
+                  : 'text-foreground/55 hover:text-foreground'
                 }`}
             >
               <Sun size={11} />
@@ -110,8 +107,8 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
               type="button"
               onClick={() => setSurfaceOverride('dark')}
               className={`flex items-center gap-1 px-2 py-0.5 rounded-md transition-all cursor-pointer ${isDarkSurface
-                  ? 'bg-[#121212] text-[#F5F5F5] border border-[#F5F5F5]/15 font-medium'
-                  : 'text-[#121212]/55 dark:text-[#F5F5F5]/55 hover:text-[#121212] dark:hover:text-[#F5F5F5]'
+                  ? 'bg-background text-foreground border border-foreground/15 font-medium'
+                  : 'text-foreground/55 hover:text-foreground'
                 }`}
             >
               <Moon size={11} />
@@ -126,10 +123,7 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
         {/* 1. Mini Website Navbar */}
         <div className={`flex items-center justify-between px-3 py-2 rounded-lg border ${subtleBox}`}>
           <div className="flex items-center gap-2 min-w-0">
-            <span
-              className={`w-6 h-6 rounded-md flex items-center justify-center shrink-0 ${isDarkSurface ? 'bg-[#F5F5F5] text-[#121212]' : 'bg-[#121212] text-[#F5F5F5]'
-                }`}
-            >
+            <span className="w-6 h-6 rounded-md flex items-center justify-center shrink-0 bg-primary text-primary-foreground">
               {renderIcon(13, !isCustomColor)}
             </span>
             <span className="text-[11px] font-medium truncate">acme.app</span>
@@ -158,29 +152,18 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
             </button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium ${isDarkSurface ? 'bg-[#F5F5F5] text-[#121212]' : 'bg-[#121212] text-[#F5F5F5]'
-                }`}
-            >
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium bg-primary text-primary-foreground">
               {renderIcon(14, !isCustomColor)}
               <span>Primary</span>
             </span>
 
-            <span
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium border ${isDarkSurface
-                  ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06]'
-                  : 'border-[#121212]/20 bg-[#121212]/[0.04]'
-                }`}
-            >
+            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[11px] font-medium border border-foreground/20 bg-foreground/[0.05]">
               <span>Explore</span>
               {renderIcon(13)}
             </span>
 
             <span
-              className={`inline-flex items-center justify-center w-8 h-8 rounded-lg border ${isDarkSurface
-                  ? 'border-[#F5F5F5]/20 bg-[#F5F5F5]/[0.06]'
-                  : 'border-[#121212]/20 bg-[#121212]/[0.04]'
-                }`}
+              className="inline-flex items-center justify-center w-8 h-8 rounded-lg border border-foreground/20 bg-foreground/[0.05]"
               aria-hidden="true"
             >
               {renderIcon(15)}
@@ -194,18 +177,12 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
             Search & Command Row
           </div>
           <div className={`rounded-lg border overflow-hidden ${subtleBox}`}>
-            <div
-              className={`flex items-center justify-between gap-2 px-3 py-2 border-b text-[11px] ${isDarkSurface ? 'border-[#F5F5F5]/10' : 'border-[#121212]/10'
-                }`}
-            >
+            <div className="flex items-center justify-between gap-2 px-3 py-2 border-b border-foreground/10 text-[11px]">
               <div className="flex items-center gap-2 min-w-0">
                 <span className="opacity-70 shrink-0">{renderIcon(14)}</span>
                 <span className="opacity-50 truncate">Search {currentIcon.name} actions...</span>
               </div>
-              <kbd
-                className={`text-[9px] font-mono px-1.5 py-0.5 rounded border shrink-0 opacity-65 ${isDarkSurface ? 'border-[#F5F5F5]/15' : 'border-[#121212]/15'
-                  }`}
-              >
+              <kbd className="text-[9px] font-mono px-1.5 py-0.5 rounded border border-foreground/15 shrink-0 opacity-65">
                 ⌘K
               </kbd>
             </div>
@@ -214,10 +191,7 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
                 {renderIcon(15)}
                 <span className="font-medium">{currentIcon.componentName}</span>
               </div>
-              <span
-                className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-medium ${isDarkSurface ? 'bg-[#F5F5F5] text-[#121212]' : 'bg-[#121212] text-[#F5F5F5]'
-                  }`}
-              >
+              <span className="text-[9px] font-mono px-1.5 py-0.5 rounded font-medium bg-primary text-primary-foreground">
                 Active
               </span>
             </div>
@@ -234,19 +208,19 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
       </div>
 
       {/* Optical Size Scale */}
-      <div className="space-y-1.5 px-3.5 py-2.5 rounded-xl bg-[#121212]/[0.04] dark:bg-[#F5F5F5]/[0.06] border border-[#121212]/12 dark:border-[#F5F5F5]/14">
-        <div className="flex items-center justify-between text-[11px] font-medium text-[#121212]/75 dark:text-[#F5F5F5]/75">
+      <div className="space-y-1.5 px-3.5 py-2.5 rounded-xl bg-foreground/[0.04] border border-border">
+        <div className="flex items-center justify-between text-[11px] font-medium text-foreground/75">
           <span>Optical Size Scale</span>
-          <span className="text-[10px] font-mono text-[#121212]/50 dark:text-[#F5F5F5]/50">14px – 32px</span>
+          <span className="text-[10px] font-mono text-foreground/50">14px – 32px</span>
         </div>
-        <div className="flex items-end justify-between pt-1 px-1 text-[#121212] dark:text-[#F5F5F5]">
+        <div className="flex items-end justify-between pt-1 px-1 text-foreground">
           {[14, 16, 20, 24, 32].map((sz) => (
             <div key={sz} className="flex flex-col items-center gap-1">
               {renderIcon(sz)}
               <span
                 className={`text-[10px] font-mono tabular-nums ${sz === 24
-                    ? 'text-[#121212] dark:text-[#F5F5F5] font-medium'
-                    : 'text-[#121212]/50 dark:text-[#F5F5F5]/50'
+                    ? 'text-foreground font-medium'
+                    : 'text-foreground/50'
                   }`}
               >
                 {sz}

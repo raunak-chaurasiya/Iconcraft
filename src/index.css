@@ -4,11 +4,58 @@
   --font-sans: 'Inter Variable', 'InterVariable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
 
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-graph-accent: var(--graph-accent);
+  --color-graph-accent-2: var(--graph-accent-2);
+  --color-graph-accent-3: var(--graph-accent-3);
+  --color-graph-frame: var(--graph-frame);
+  --color-graph-muted: var(--graph-muted);
+  --color-graph-faint: var(--graph-faint);
+  --color-contrast-14: var(--contrast-14);
+  --color-contrast-23: var(--contrast-23);
+  --color-contrast-45: var(--contrast-45);
+  --color-contrast-70: var(--contrast-70);
+}
+
+@utility graph-frame {
+  background-image: repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
+    repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
+  background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+  background-position: 0 0, 100% 0, 0 100%, 0 0;
+  background-size: 100% 1px, 1px 100%, 100% 1px, 1px 100%;
+}
+
+@utility graph-rule {
+  height: 1px;
+  background-image: repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px);
+}
+
+@utility graph-rule-y {
+  width: 1px;
+  background-image: repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
+}
+
 @custom-variant light (&:where(.light, .light *));
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
-  :root {
+  :root,
+  .light {
     /* Monochrome Light Theme (#F5F5F5 + #121212) */
     --surface-deep: #F5F5F5;
     --surface-page: #F5F5F5;
@@ -22,6 +69,30 @@
     --icon-stroke: 2px;
     --icon-size: 24px;
     --icon-color: currentColor;
+    --background: var(--surface-page);
+    --foreground: #121212;
+    --card: #F5F5F5;
+    --card-foreground: #121212;
+    --primary: #121212;
+    --primary-foreground: #F5F5F5;
+    --secondary: rgba(18, 18, 18, 0.05);
+    --secondary-foreground: #121212;
+    --muted: rgba(18, 18, 18, 0.05);
+    --muted-foreground: rgba(18, 18, 18, 0.65);
+    --border: rgba(18, 18, 18, 0.12);
+    --input: rgba(18, 18, 18, 0.14);
+    --ring: rgba(18, 18, 18, 0.35);
+    --graph-surface: var(--surface-page);
+    --graph-accent: #121212;
+    --graph-accent-2: oklch(0.58 0.14 70);
+    --graph-accent-3: oklch(0.5 0.12 165);
+    --graph-frame: oklch(0.205 0 0 / 0.28);
+    --graph-muted: oklch(0.52 0 0);
+    --graph-faint: oklch(0.82 0 0);
+    --contrast-14: oklch(0.88 0 0);
+    --contrast-23: oklch(0.76 0 0);
+    --contrast-45: oklch(0.48 0 0);
+    --contrast-70: oklch(0.28 0 0);
   }
 
   .dark {
@@ -35,12 +106,37 @@
     --text-secondary: rgba(245, 245, 245, 0.68);
     --text-muted: rgba(245, 245, 245, 0.48);
     --accent: #F5F5F5;
+    --background: var(--surface-page);
+    --foreground: #F5F5F5;
+    --card: #121212;
+    --card-foreground: #F5F5F5;
+    --primary: #F5F5F5;
+    --primary-foreground: #121212;
+    --secondary: rgba(245, 245, 245, 0.06);
+    --secondary-foreground: #F5F5F5;
+    --muted: rgba(245, 245, 245, 0.06);
+    --muted-foreground: rgba(245, 245, 245, 0.68);
+    --border: rgba(245, 245, 245, 0.14);
+    --input: rgba(245, 245, 245, 0.15);
+    --ring: rgba(245, 245, 245, 0.35);
+    --graph-surface: var(--surface-page);
+    --graph-accent: #F5F5F5;
+    --graph-accent-2: oklch(0.78 0.12 70);
+    --graph-accent-3: oklch(0.78 0.1 165);
+    --graph-frame: oklch(0.48 0 0);
+    --graph-muted: oklch(0.6 0 0);
+    --graph-faint: oklch(0.28 0 0);
+    --contrast-14: oklch(0.22 0 0);
+    --contrast-23: oklch(0.34 0 0);
+    --contrast-45: oklch(0.62 0 0);
+    --contrast-70: oklch(0.84 0 0);
   }
 
   body {
     background-color: var(--surface-page);
     color: var(--text-primary);
-    font-family: 'Inter Variable', 'InterVariable', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    /* fixmyslop-ignore[ui/default-font] Intentional self-hosted Inter Variable design system font paired with monospace for code */
+    font-family: var(--font-sans);
     font-weight: 400;
     font-synthesis-weight: none;
     overflow-x: hidden;
@@ -233,6 +329,78 @@ pre[data-numbered] [data-slot="code-block-line"]::before {
 
 @keyframes pet-caret {
   50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyt-caret { animation: none; }
+}
+
+/* Monochrome Hero & Footer Surface Geometries */
+.hero-backdrop {
+  background: linear-gradient(
+    to bottom,
+    var(--background),
+    var(--background) 55%,
+    color-mix(in oklab, var(--foreground) 7%, transparent) 92%,
+    var(--background)
+  );
+}
+.dark .hero-backdrop {
+  background: linear-gradient(
+    to bottom,
+    var(--background),
+    var(--background) 42%,
+    color-mix(in oklab, var(--foreground) 12%, transparent) 84%,
+    var(--background)
+  );
+}
+
+.hero-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 7%, transparent) 1px, transparent 1px);
+  background-size: 5rem 4rem;
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, #000 70%, transparent 110%);
+}
+
+.hero-sphere {
+  background-color: var(--background);
+  background-image: radial-gradient(
+    closest-side,
+    var(--background) 82%,
+    color-mix(in oklab, var(--foreground) 38%, transparent)
+  );
+}
+.dark .hero-sphere {
+  background-image: radial-gradient(
+    closest-side,
+    var(--background) 82%,
+    color-mix(in oklab, var(--foreground) 75%, transparent)
+  );
+}
+
+.footer-sphere {
+  background-color: var(--background);
+  background-image: radial-gradient(
+    closest-side,
+    var(--background) 86%,
+    color-mix(in oklab, var(--foreground) 12%, transparent)
+  );
+}
+.dark .footer-sphere {
+  background-image: radial-gradient(
+    closest-side,
+    var(--background) 86%,
+    color-mix(in oklab, var(--foreground) 28%, transparent)
+  );
+}
+
+.footer-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--foreground) 6%, transparent) 1px, transparent 1px);
+  background-size: 4.5rem 4rem;
+  mask-image: radial-gradient(ellipse 78% 75% at 50% 15%, #000 45%, transparent 100%);
 }
 
 /* Magic UI AnimatedThemeToggler View Transitions */

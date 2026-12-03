@@ -54,17 +54,17 @@ export const StatsCards: React.FC = () => {
             >
               <div className="p-5 sm:p-6 flex flex-col justify-between h-full min-h-[160px]">
                 {/* Circular Icon Pill */}
-                <div className="w-8 h-8 rounded-full bg-[#121212]/[0.06] dark:bg-[#F5F5F5]/[0.08] flex items-center justify-center text-[#121212] dark:text-[#F5F5F5] mb-4">
+                <div className="w-8 h-8 rounded-full bg-foreground/[0.06] flex items-center justify-center text-foreground mb-4">
                   <Icon size={16} strokeWidth={1.75} />
                 </div>
 
                 <div>
                   {/* Figure */}
-                  <div className="text-2xl sm:text-3xl font-medium tracking-tight text-[#121212] dark:text-[#F5F5F5] tabular-nums">
+                  <div className="text-2xl sm:text-3xl font-medium tracking-tight text-foreground tabular-nums">
                     {card.value}
                   </div>
                   {/* Description */}
-                  <p className="mt-2 text-[11px] sm:text-xs text-[#121212]/60 dark:text-[#F5F5F5]/60 leading-relaxed">
+                  <p className="mt-2 text-[11px] sm:text-xs text-foreground/60 leading-relaxed">
                     {card.label}
                   </p>
                 </div>

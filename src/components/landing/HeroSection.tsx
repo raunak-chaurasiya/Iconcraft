@@ -201,7 +201,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onTabChange }) => {
           data-hero-animate
           className="mb-5 inline-flex items-center gap-2 rounded-full border border-border bg-background/85 px-3 py-1 font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-foreground/65"
         >
-          <span>v1.0.3</span>
+          <span>v1.0.4</span>
           <span className="opacity-40">·</span>
           <span>Open source</span>
           <span className="opacity-40">·</span>

@@ -71,7 +71,7 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
                 Iconcraft
               </span>
               <span className="font-mono text-[10px] px-2 py-0.5 rounded-full border border-border bg-foreground/[0.03] text-foreground/60">
-                v1.0.3 · MIT
+                v1.0.4 · MIT
               </span>
             </div>
 

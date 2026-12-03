@@ -196,7 +196,7 @@ export const FaqPage: React.FC<FaqPageProps> = ({ onTabChange }) => {
         <FaqAccordion
           data={filteredFaqs}
           defaultValue="1"
-          timestamp={`Iconcraft v1.0.3 · ${filteredFaqs.length} answered questions`}
+          timestamp={`Iconcraft v1.0.4 · ${filteredFaqs.length} answered questions`}
         />
       ) : (
         <div className="py-14 text-center rounded-2xl border border-dashed border-foreground/15 space-y-2">

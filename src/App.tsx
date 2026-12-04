@@ -1,5 +1,6 @@
 import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { Analytics } from '@vercel/analytics/react';
 import { Header } from './components/layout/Header';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
 import { Toast } from './components/canvas/Toast';
@@ -334,6 +335,7 @@ export const App: React.FC = () => {
           <IconDetailModal />
         </Suspense>
       )}
+      <Analytics route={location.pathname} path={location.pathname} />
     </div>
   );
 };

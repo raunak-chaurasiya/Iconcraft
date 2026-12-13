@@ -197,15 +197,29 @@ npm install
 npm run dev
 ```
 
+### Site URL and SEO output
+
+Set your production origin once, then every route ships correct canonical, Open Graph,
+Twitter, and JSON-LD tags plus `sitemap.xml` and `robots.txt`:
+
+```json
+// site.config.json
+{ "siteUrl": "https://your-domain.example" }
+```
+
+`VITE_SITE_URL` overrides the config file in CI. If both are empty, canonical URLs stay
+relative and `sitemap.xml` is skipped, so no placeholder domain is ever published.
+
 ### Available scripts
 
 | Command | Description |
 | --- | --- |
 | `npm run dev` | Start the Vite development server. |
-| `npm run build` | Build the studio and the React icon library. |
-| `npm test` | Run the SVG normalizer tests. |
+| `npm run build` | Build the studio (with SEO output) and the React icon library. |
+| `npm test` | Run the test suite. |
 | `npm run lint` | Run Oxlint checks. |
-| `npm run preview` | Preview the production Vite build. |
+| `npm run typecheck` | Type-check the app, library, and build configs. |
+| `npm run preview` | Build the studio and serve it with Wrangler. |
 
 ## Package and project links
 
@@ -227,7 +241,12 @@ For bugs or missing icons, you can also [open an issue](https://github.com/rauna
 
 ## License
 
-IconCraft is open source under the MIT License, as declared in [`package.json`](./package.json).
+IconCraft is open source under the MIT License, as declared in [`package.json`](./package.json)
+and [`LICENSE`](./LICENSE).
+
+Icon artwork is derived from [Lucide](https://lucide.dev) (ISC License) and Feather
+(MIT License). Their copyright notices must be preserved when redistributing the icons;
+see [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md).
 
 ---
 

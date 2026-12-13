@@ -1,13 +1,18 @@
-import React, { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import React, { Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { Analytics } from '@vercel/analytics/react';
+import { ReactLenis, type LenisRef } from 'lenis/react';
 import { Header } from './components/layout/Header';
 import { MobileBottomNav } from './components/layout/MobileBottomNav';
+import { ConsentBanner } from './components/layout/ConsentBanner';
 import { Toast } from './components/canvas/Toast';
 import { HeroSection } from './components/landing/HeroSection';
 import { StatsCards } from './components/landing/StatsCards';
+import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import ClickSpark from './components/ui/ClickSpark';
 import { useStudioStore } from './store/useStudioStore';
-import { useLenisSync } from './lib/motion';
+import { gsap, prefersReducedMotion, useLenisSync } from './lib/motion';
+import { ROUTE_SEO } from './seo/routes';
 import type { ActiveTab } from './types';
 
 const IconCatalogSection = lazy(() =>
@@ -59,39 +64,11 @@ const IconDetailModal = lazy(() =>
     default: m.IconDetailModal,
   }))
 );
-
-const ROUTE_SEO: Record<ActiveTab, { title: string; description: string; path: string }> = {
-  icons: {
-    title: 'Iconcraft — SVG Icon Library & Customizer',
-    description:
-      'Browse 2,000+ MIT-licensed SVG icons on a uniform 24x24 grid. Customize stroke weight, size, and color live, then copy React TSX, Tailwind JSX, or clean SVG.',
-    path: '/',
-  },
-  docs: {
-    title: 'Documentation — Iconcraft',
-    description:
-      'Learn how to install iconcraft-icons, customize SVG props, tree-shake icons in React, Next.js, and Tailwind CSS, or build custom icons with createIcon.',
-    path: '/docs',
-  },
-  releases: {
-    title: 'Releases & Changelog — Iconcraft',
-    description:
-      'Explore Iconcraft release notes, version history, new icon additions, and studio performance updates.',
-    path: '/releases',
-  },
-  faq: {
-    title: 'FAQ — Iconcraft',
-    description:
-      'Answers to common questions about Iconcraft licensing, tree-shaking, React 19 & Next.js support, batch ZIP exports, and custom SVG normalization.',
-    path: '/faq',
-  },
-  contribute: {
-    title: 'Contribute — Iconcraft',
-    description:
-      'Read the Iconcraft contributor guide: 24x24 grid specifications, stroke rules, local setup, and pull request workflow.',
-    path: '/contribute',
-  },
-};
+const ShortcutsModal = lazy(() =>
+  import('./components/modal/ShortcutsModal').then((m) => ({
+    default: m.ShortcutsModal,
+  }))
+);
 
 const CatalogPlaceholder: React.FC = () => (
   <section
@@ -122,7 +99,8 @@ const DeferredMount: React.FC<{
   children: React.ReactNode;
   rootMargin?: string;
   forceLoadOnShortcut?: boolean;
-}> = ({ fallback, children, rootMargin = '120px', forceLoadOnShortcut = false }) => {
+  sectionName?: string;
+}> = ({ fallback, children, rootMargin = '120px', forceLoadOnShortcut = false, sectionName }) => {
   const [shouldLoad, setShouldLoad] = useState(false);
   const sentinelRef = useRef<HTMLDivElement>(null);
 
@@ -177,7 +155,11 @@ const DeferredMount: React.FC<{
     return <div ref={sentinelRef}>{fallback}</div>;
   }
 
-  return <Suspense fallback={fallback}>{children}</Suspense>;
+  return (
+    <ErrorBoundary sectionName={sectionName}>
+      <Suspense fallback={fallback}>{children}</Suspense>
+    </ErrorBoundary>
+  );
 };
 
 const PageFallback: React.FC = () => (
@@ -194,7 +176,52 @@ export const App: React.FC = () => {
   const settings = useStudioStore((s) => s.settings);
   const inspectedIcon = useStudioStore((s) => s.inspectedIcon);
   const isUploadModalOpen = useStudioStore((s) => s.isUploadModalOpen);
+  const isShortcutsOpen = useStudioStore((s) => s.isShortcutsOpen);
+  const setShortcutsOpen = useStudioStore((s) => s.setShortcutsOpen);
+  const analyticsConsent = useStudioStore((s) => s.analyticsConsent);
   const hasTrayIcons = useStudioStore((s) => s.trayIcons.length > 0);
+  const lenisRef = useRef<LenisRef>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditing =
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable);
+      if (!isEditing && e.key === '?' && !e.metaKey && !e.ctrlKey && !e.altKey) {
+        e.preventDefault();
+        setShortcutsOpen(!isShortcutsOpen);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isShortcutsOpen, setShortcutsOpen]);
+
+  const lenisOptions = useMemo(
+    () => ({
+      autoRaf: false,
+      lerp: 0.1,
+      smoothWheel: !prefersReducedMotion(),
+    }),
+    []
+  );
+
+  // Drive Lenis via GSAP's ticker so future GSAP ScrollTrigger / text animations stay in sync
+  useEffect(() => {
+    function update(time: number) {
+      lenisRef.current?.lenis?.raf(time * 1000);
+    }
+
+    gsap.ticker.add(update);
+    gsap.ticker.lagSmoothing(0);
+
+    return () => {
+      gsap.ticker.remove(update);
+    };
+  }, []);
 
   useLenisSync({
     paused: Boolean(inspectedIcon || isUploadModalOpen),
@@ -214,23 +241,64 @@ export const App: React.FC = () => {
     else if ((path === '' || path === 'icons') && activeTab !== 'icons') setActiveTab('icons');
   }, [location.pathname, activeTab, setActiveTab]);
 
-  // Keep document title, description, and canonical tag synced per route
+  // Keep document title, description, canonical, Open Graph, Twitter, and JSON-LD synced per route
   useEffect(() => {
     const meta = ROUTE_SEO[activeTab];
     document.title = meta.title;
 
-    const descEl = document.querySelector('meta[name="description"]');
-    if (descEl) {
-      descEl.setAttribute('content', meta.description);
+    const configuredSiteUrl =
+      typeof import.meta.env.VITE_SITE_URL === 'string'
+        ? import.meta.env.VITE_SITE_URL.trim().replace(/\/+$/, '')
+        : '';
+    // Prefer the canonical origin baked in at build time so runtime meta matches prerendered HTML.
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    let buildOrigin = '';
+    try {
+      const canonicalHref = canonicalEl?.getAttribute('href') ?? '';
+      buildOrigin = canonicalHref ? new URL(canonicalHref, window.location.href).origin : '';
+    } catch {
+      buildOrigin = '';
+    }
+    const origin = configuredSiteUrl || buildOrigin || window.location.origin;
+    const pageUrl = `${origin}${meta.path}`;
+    const imageUrl = `${origin}/favicon.svg`;
+
+    const setMetaContent = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+
+    setMetaContent('meta[name="description"]', meta.description);
+    setMetaContent('meta[property="og:title"]', meta.title);
+    setMetaContent('meta[property="og:description"]', meta.description);
+    setMetaContent('meta[property="og:url"]', pageUrl);
+    setMetaContent('meta[property="og:image"]', imageUrl);
+    setMetaContent('meta[name="twitter:title"]', meta.title);
+    setMetaContent('meta[name="twitter:description"]', meta.description);
+    setMetaContent('meta[name="twitter:image"]', imageUrl);
+
+    const canonicalLink = document.querySelector('link[rel="canonical"]');
+    if (canonicalLink) {
+      canonicalLink.setAttribute('href', pageUrl);
     }
 
-    const canonicalEl = document.querySelector('link[rel="canonical"]');
-    if (canonicalEl) {
-      const origin =
-        window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
-          ? 'https://iconcraft.example.com'
-          : window.location.origin;
-      canonicalEl.setAttribute('href', `${origin}${meta.path}`);
+    const ldJsonEl = document.querySelector('script[type="application/ld+json"]');
+    if (ldJsonEl) {
+      ldJsonEl.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Iconcraft',
+        applicationCategory: 'DeveloperApplication',
+        operatingSystem: 'Web',
+        license: 'https://opensource.org/licenses/MIT',
+        url: pageUrl,
+        description: meta.description,
+        offers: {
+          '@type': 'Offer',
+          price: '0',
+          priceCurrency: 'USD',
+        },
+      });
     }
   }, [activeTab]);
 
@@ -257,16 +325,25 @@ export const App: React.FC = () => {
   }, [theme]);
 
   return (
-    <div
-      className={`min-h-screen flex flex-col font-sans transition-colors duration-150 ${theme} bg-background text-foreground`}
-      style={
-        {
-          '--icon-stroke': `${settings.strokeWidth}px`,
-          '--icon-size': `${settings.size}px`,
-          '--icon-color': settings.color,
-        } as React.CSSProperties
-      }
+    <ClickSpark
+      sparkColor={theme === 'dark' ? '#F5F5F5' : '#121212'}
+      shape="line"
+      sparkCount={8}
+      sparkSize={12}
+      sparkRadius={26}
+      duration={450}
     >
+      <div
+        className={`min-h-screen flex flex-col font-sans transition-colors duration-150 ${theme} bg-background text-foreground`}
+        style={
+          {
+            '--icon-stroke': `${settings.strokeWidth}px`,
+            '--icon-size': `${settings.size}px`,
+            '--icon-color': settings.color,
+          } as React.CSSProperties
+        }
+      >
+      <ReactLenis root ref={lenisRef} options={lenisOptions} />
       {/* 1. Header */}
       <Header onTabChange={handleTabChange} />
 
@@ -276,67 +353,108 @@ export const App: React.FC = () => {
           <div className="flex flex-col">
             <HeroSection onTabChange={handleTabChange} />
             <StatsCards />
-            <DeferredMount fallback={<CatalogPlaceholder />} forceLoadOnShortcut>
+            <DeferredMount
+              fallback={<CatalogPlaceholder />}
+              forceLoadOnShortcut
+              sectionName="Icon Catalog"
+            >
               <IconCatalogSection />
             </DeferredMount>
-            <DeferredMount fallback={<div className="min-h-[520px]" />} rootMargin="200px">
+            <DeferredMount
+              fallback={<div className="min-h-[520px]" />}
+              rootMargin="200px"
+              sectionName="Feature Bento"
+            >
               <FeatureBento />
             </DeferredMount>
-            <DeferredMount fallback={<div className="min-h-[320px]" />} rootMargin="200px">
+            <DeferredMount
+              fallback={<div className="min-h-[320px]" />}
+              rootMargin="200px"
+              sectionName="Quick Integration"
+            >
               <QuickIntegration />
             </DeferredMount>
           </div>
         )}
 
         {activeTab === 'docs' && (
-          <Suspense fallback={<PageFallback />}>
-            <DocsPage />
-          </Suspense>
+          <ErrorBoundary sectionName="Docs">
+            <Suspense fallback={<PageFallback />}>
+              <DocsPage />
+            </Suspense>
+          </ErrorBoundary>
         )}
         {activeTab === 'releases' && (
-          <Suspense fallback={<PageFallback />}>
-            <ReleaseCatalogPage />
-          </Suspense>
+          <ErrorBoundary sectionName="Releases">
+            <Suspense fallback={<PageFallback />}>
+              <ReleaseCatalogPage />
+            </Suspense>
+          </ErrorBoundary>
         )}
         {activeTab === 'faq' && (
-          <Suspense fallback={<PageFallback />}>
-            <FaqPage onTabChange={handleTabChange} />
-          </Suspense>
+          <ErrorBoundary sectionName="FAQ">
+            <Suspense fallback={<PageFallback />}>
+              <FaqPage onTabChange={handleTabChange} />
+            </Suspense>
+          </ErrorBoundary>
         )}
         {activeTab === 'contribute' && (
-          <Suspense fallback={<PageFallback />}>
-            <ContributePage />
-          </Suspense>
+          <ErrorBoundary sectionName="Contribute">
+            <Suspense fallback={<PageFallback />}>
+              <ContributePage />
+            </Suspense>
+          </ErrorBoundary>
         )}
       </main>
 
       {/* 3. Footer */}
-      <DeferredMount fallback={<div className="min-h-[320px]" />} rootMargin="200px">
+      <DeferredMount
+        fallback={<div className="min-h-[320px]" />}
+        rootMargin="200px"
+        sectionName="Footer"
+      >
         <Footer onTabChange={handleTabChange} />
       </DeferredMount>
 
       {/* 4. Mobile Bottom Navigation Dock */}
       <MobileBottomNav onTabChange={handleTabChange} />
 
-      {/* 5. Floating Tray, Modals & Toast */}
+      {/* 5. Floating Tray, Modals, Consent & Toast */}
       {hasTrayIcons && (
-        <Suspense fallback={null}>
-          <IconTray />
-        </Suspense>
+        <ErrorBoundary sectionName="Tray">
+          <Suspense fallback={null}>
+            <IconTray />
+          </Suspense>
+        </ErrorBoundary>
       )}
       <Toast />
+      <ConsentBanner />
       {isUploadModalOpen && (
-        <Suspense fallback={null}>
-          <CustomSvgModal />
-        </Suspense>
+        <ErrorBoundary sectionName="Upload Modal">
+          <Suspense fallback={null}>
+            <CustomSvgModal />
+          </Suspense>
+        </ErrorBoundary>
       )}
       {inspectedIcon && (
-        <Suspense fallback={null}>
-          <IconDetailModal />
-        </Suspense>
+        <ErrorBoundary sectionName="Icon Detail Modal">
+          <Suspense fallback={null}>
+            <IconDetailModal />
+          </Suspense>
+        </ErrorBoundary>
       )}
-      <Analytics route={location.pathname} path={location.pathname} />
-    </div>
+      {isShortcutsOpen && (
+        <ErrorBoundary sectionName="Shortcuts Modal">
+          <Suspense fallback={null}>
+            <ShortcutsModal />
+          </Suspense>
+        </ErrorBoundary>
+      )}
+      {analyticsConsent === 'granted' && (
+        <Analytics route={location.pathname} path={location.pathname} />
+      )}
+      </div>
+    </ClickSpark>
   );
 };
 

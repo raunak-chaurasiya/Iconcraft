@@ -1,0 +1,28 @@
+name: Validate Contributed Icons
+
+on:
+  pull_request:
+    paths:
+      - 'icons/**/*.svg'
+
+jobs:
+  validate-svg:
+    name: Validate Changed SVG Contributions
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Validate changed SVG files
+        run: |
+          CHANGED=$(git diff --name-only --diff-filter=ACMR origin/${{ github.base_ref }}...HEAD -- 'icons/*.svg' 'icons/**/*.svg')
+          if [ -n "$CHANGED" ]; then
+            node scripts/validate-icons.mjs $CHANGED
+          else
+            echo "No added or modified icon SVG files to validate."
+          fi

@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { useStudioStore } from '../../store/useStudioStore';
-import { ALL_LUCIDE_ICONS } from '../../engine/catalog';
+import { DEFAULT_PREVIEW_ICON } from '../../engine/catalog';
 import { Check, Copy, Sun, Moon } from 'lucide-react';
 import { generateExportCode } from '../../engine/codegen';
 import { VectorIcon } from '../ui/VectorIcon';
@@ -19,7 +19,7 @@ export const ContextPreview: React.FC<ContextPreviewProps> = ({ icon, compact = 
 
   const previewTheme = surfaceOverride ?? theme;
 
-  const currentIcon = icon || selectedIcon || ALL_LUCIDE_ICONS[0];
+  const currentIcon = icon || selectedIcon || DEFAULT_PREVIEW_ICON;
   const isCustomColor = settings.color !== 'currentColor';
   const customColorProp = isCustomColor ? settings.color : undefined;
 

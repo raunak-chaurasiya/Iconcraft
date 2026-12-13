@@ -1,10 +1,25 @@
-import { icons } from 'lucide-react';
-import type { IconItem } from '../types';
+import manifest from '../data/catalog/manifest.json';
+import type { LucideNode, StandardIconItem } from '../types';
 
 export interface Category {
   id: string;
   name: string;
   iconName: string;
+}
+
+interface CatalogJsonEntry {
+  id: string;
+  name: string;
+  componentName: string;
+  category: string;
+  tags: string[];
+  nodes: unknown[];
+}
+
+interface CatalogManifest {
+  total: number;
+  categories: Record<string, number>;
+  defaultIcon: CatalogJsonEntry;
 }
 
 export const CATEGORIES: Category[] = [
@@ -21,172 +36,161 @@ export const CATEGORIES: Category[] = [
   { id: 'general', name: 'General & Others', iconName: 'Shapes' },
 ];
 
-function formatName(name: string): string {
-  return name.replace(/([a-z0-9])([A-Z])/g, '$1 $2');
+export const LUCIDE_CATEGORY_IDS = [
+  'navigation',
+  'arrows',
+  'commerce',
+  'media',
+  'system',
+  'communication',
+  'devices',
+  'design',
+  'general',
+] as const;
+
+const typedManifest: CatalogManifest = manifest;
+
+export const TOTAL_LUCIDE_ICON_COUNT = typedManifest.total;
+export const CATEGORY_COUNTS: Readonly<Record<string, number>> = typedManifest.categories;
+
+function toLucideNodes(rawNodes: unknown[]): LucideNode[] {
+  const result: LucideNode[] = [];
+  for (const node of rawNodes) {
+    if (!Array.isArray(node) || node.length < 2) continue;
+    const [tag, rawAttrs] = node;
+    if (typeof tag !== 'string' || !rawAttrs || typeof rawAttrs !== 'object') continue;
+    const attrs: Record<string, string | number> = {};
+    for (const [k, v] of Object.entries(rawAttrs as Record<string, unknown>)) {
+      if (typeof v === 'string' || typeof v === 'number') {
+        attrs[k] = v;
+      }
+    }
+    result.push([tag, attrs]);
+  }
+  return result;
 }
 
-function toKebabCase(name: string): string {
-  return name
-    .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-    .toLowerCase();
-}
-
-function inferCategory(name: string): string {
-  const lower = name.toLowerCase();
-  if (
-    lower.includes('arrow') ||
-    lower.includes('chevron') ||
-    lower.includes('move') ||
-    lower.includes('corner') ||
-    lower.includes('rotate') ||
-    lower.includes('redo') ||
-    lower.includes('undo') ||
-    lower.includes('refresh')
-  ) {
-    return 'arrows';
-  }
-  if (
-    lower.includes('map') ||
-    lower.includes('compass') ||
-    lower.includes('pin') ||
-    lower.includes('navigation') ||
-    lower.includes('route') ||
-    lower.includes('globe') ||
-    lower.includes('home') ||
-    lower.includes('menu') ||
-    lower.includes('search') ||
-    lower.includes('filter') ||
-    lower.includes('location')
-  ) {
-    return 'navigation';
-  }
-  if (
-    lower.includes('cart') ||
-    lower.includes('bag') ||
-    lower.includes('shop') ||
-    lower.includes('dollar') ||
-    lower.includes('credit') ||
-    lower.includes('card') ||
-    lower.includes('wallet') ||
-    lower.includes('receipt') ||
-    lower.includes('coin') ||
-    lower.includes('tag') ||
-    lower.includes('percent') ||
-    lower.includes('bank') ||
-    lower.includes('currency')
-  ) {
-    return 'commerce';
-  }
-  if (
-    lower.includes('play') ||
-    lower.includes('pause') ||
-    lower.includes('music') ||
-    lower.includes('audio') ||
-    lower.includes('video') ||
-    lower.includes('camera') ||
-    lower.includes('mic') ||
-    lower.includes('speaker') ||
-    lower.includes('volume') ||
-    lower.includes('radio') ||
-    lower.includes('film') ||
-    lower.includes('disc') ||
-    lower.includes('podcast')
-  ) {
-    return 'media';
-  }
-  if (
-    lower.includes('shield') ||
-    lower.includes('lock') ||
-    lower.includes('key') ||
-    lower.includes('security') ||
-    lower.includes('user') ||
-    lower.includes('database') ||
-    lower.includes('server') ||
-    lower.includes('cpu') ||
-    lower.includes('terminal') ||
-    lower.includes('code') ||
-    lower.includes('bug') ||
-    lower.includes('settings') ||
-    lower.includes('cloud') ||
-    lower.includes('file') ||
-    lower.includes('folder')
-  ) {
-    return 'system';
-  }
-  if (
-    lower.includes('mail') ||
-    lower.includes('message') ||
-    lower.includes('phone') ||
-    lower.includes('bell') ||
-    lower.includes('send') ||
-    lower.includes('at') ||
-    lower.includes('chat') ||
-    lower.includes('inbox') ||
-    lower.includes('notification') ||
-    lower.includes('share')
-  ) {
-    return 'communication';
-  }
-  if (
-    lower.includes('monitor') ||
-    lower.includes('smartphone') ||
-    lower.includes('tablet') ||
-    lower.includes('laptop') ||
-    lower.includes('device') ||
-    lower.includes('watch') ||
-    lower.includes('wifi') ||
-    lower.includes('bluetooth') ||
-    lower.includes('battery') ||
-    lower.includes('tv') ||
-    lower.includes('printer') ||
-    lower.includes('hard')
-  ) {
-    return 'devices';
-  }
-  if (
-    lower.includes('palette') ||
-    lower.includes('brush') ||
-    lower.includes('pen') ||
-    lower.includes('pencil') ||
-    lower.includes('edit') ||
-    lower.includes('crop') ||
-    lower.includes('shapes') ||
-    lower.includes('sparkle') ||
-    lower.includes('wand') ||
-    lower.includes('layout') ||
-    lower.includes('layers') ||
-    lower.includes('color') ||
-    lower.includes('scissors')
-  ) {
-    return 'design';
-  }
-  return 'general';
-}
-
-type LucideNode = [string, Record<string, string | number>];
-
-// shortcut: reads Lucide forwardRef icon node array at runtime; relies on lucide-react v1 internal render output
-export function getLucideIconNodes(componentName: string): LucideNode[] {
-  const IconComp = icons[componentName as keyof typeof icons] as unknown as {
-    render?: (props: Record<string, unknown>, ref: unknown) => {
-      props?: { icon?: { node?: LucideNode[] } };
-    };
-  };
-  if (!IconComp?.render) return [];
-  return IconComp.render({}, null)?.props?.icon?.node ?? [];
-}
-
-// Automatically transform all 2,089+ Lucide icons into our catalog structure
-export const ALL_LUCIDE_ICONS: IconItem[] = Object.keys(icons).map((componentName) => {
-  const formatted = formatName(componentName);
-  const words = formatted.toLowerCase().split(' ');
-  const category = inferCategory(componentName);
-
+function toStandardIconItem(entry: CatalogJsonEntry): StandardIconItem {
   return {
-    id: toKebabCase(componentName),
-    name: formatted,
-    componentName,
-    category,
-    tags: Array.from(new Set([componentName.toLowerCase(), ...words])),
+    id: entry.id,
+    name: entry.name,
+    componentName: entry.componentName,
+    category: entry.category,
+    tags: entry.tags,
+    isCustom: false,
+    nodes: toLucideNodes(entry.nodes),
   };
-});
+}
+
+export const DEFAULT_PREVIEW_ICON: StandardIconItem = toStandardIconItem(typedManifest.defaultIcon);
+
+const CATEGORY_LOADERS: Record<string, () => Promise<CatalogJsonEntry[]>> = {
+  navigation: () =>
+    import('../data/catalog/navigation.json').then((m) => m.default as CatalogJsonEntry[]),
+  arrows: () => import('../data/catalog/arrows.json').then((m) => m.default as CatalogJsonEntry[]),
+  commerce: () =>
+    import('../data/catalog/commerce.json').then((m) => m.default as CatalogJsonEntry[]),
+  media: () => import('../data/catalog/media.json').then((m) => m.default as CatalogJsonEntry[]),
+  system: () => import('../data/catalog/system.json').then((m) => m.default as CatalogJsonEntry[]),
+  communication: () =>
+    import('../data/catalog/communication.json').then((m) => m.default as CatalogJsonEntry[]),
+  devices: () =>
+    import('../data/catalog/devices.json').then((m) => m.default as CatalogJsonEntry[]),
+  design: () => import('../data/catalog/design.json').then((m) => m.default as CatalogJsonEntry[]),
+  general: () =>
+    import('../data/catalog/general.json').then((m) => m.default as CatalogJsonEntry[]),
+};
+
+const loadedCategories = new Map<string, StandardIconItem[]>();
+const pendingCategoryLoads = new Map<string, Promise<StandardIconItem[]>>();
+const nodesByComponentName = new Map<string, LucideNode[]>([
+  [DEFAULT_PREVIEW_ICON.componentName, DEFAULT_PREVIEW_ICON.nodes ?? []],
+]);
+const nodesById = new Map<string, LucideNode[]>([
+  [DEFAULT_PREVIEW_ICON.id, DEFAULT_PREVIEW_ICON.nodes ?? []],
+]);
+
+function indexLoadedIcons(items: StandardIconItem[]): void {
+  for (const item of items) {
+    if (item.nodes) {
+      nodesByComponentName.set(item.componentName, item.nodes);
+      nodesById.set(item.id, item.nodes);
+    }
+  }
+}
+
+export function isCategoryLoaded(categoryId: string): boolean {
+  return loadedCategories.has(categoryId);
+}
+
+export function getLoadedCategoryIcons(categoryId: string): StandardIconItem[] {
+  return loadedCategories.get(categoryId) ?? [];
+}
+
+export function getLoadedCatalogIcons(): StandardIconItem[] {
+  const combined: StandardIconItem[] = [];
+  for (const catId of LUCIDE_CATEGORY_IDS) {
+    const items = loadedCategories.get(catId);
+    if (items) combined.push(...items);
+  }
+  return combined;
+}
+
+export async function loadCategoryIcons(categoryId: string): Promise<StandardIconItem[]> {
+  const cached = loadedCategories.get(categoryId);
+  if (cached) return cached;
+
+  const inflight = pendingCategoryLoads.get(categoryId);
+  if (inflight) return inflight;
+
+  const loader = CATEGORY_LOADERS[categoryId];
+  if (!loader) return [];
+
+  const promise = loader()
+    .then((entries) => {
+      const items = entries.map(toStandardIconItem);
+      loadedCategories.set(categoryId, items);
+      indexLoadedIcons(items);
+      pendingCategoryLoads.delete(categoryId);
+      return items;
+    })
+    .catch((err) => {
+      pendingCategoryLoads.delete(categoryId);
+      throw err;
+    });
+
+  pendingCategoryLoads.set(categoryId, promise);
+  return promise;
+}
+
+export async function loadCategories(categoryIds: readonly string[]): Promise<StandardIconItem[]> {
+  const results = await Promise.all(categoryIds.map((id) => loadCategoryIcons(id)));
+  return results.flat();
+}
+
+export async function loadAllCatalogIcons(): Promise<StandardIconItem[]> {
+  return loadCategories(LUCIDE_CATEGORY_IDS);
+}
+
+export function getLucideIconNodes(componentName: string): LucideNode[] {
+  return nodesByComponentName.get(componentName) ?? [];
+}
+
+export function getCachedLucideNodesById(id: string): LucideNode[] | undefined {
+  return nodesById.get(id);
+}
+
+export async function resolveLucideNodesById(id: string): Promise<LucideNode[]> {
+  const cached = nodesById.get(id);
+  if (cached) return cached;
+
+  // Load remaining category chunks sequentially until found so persisted tray icons render without full eager bundle
+  for (const catId of LUCIDE_CATEGORY_IDS) {
+    if (!loadedCategories.has(catId)) {
+      await loadCategoryIcons(catId);
+      const found = nodesById.get(id);
+      if (found) return found;
+    }
+  }
+  return [];
+}

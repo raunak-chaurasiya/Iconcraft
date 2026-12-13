@@ -105,6 +105,7 @@ export const IconCard: React.FC<IconCardProps> = React.memo(({ icon }) => {
         type="button"
         onClick={handleTrayToggle}
         aria-label={isInTray ? `Remove ${icon.name} from tray` : `Add ${icon.name} to batch tray`}
+        aria-pressed={isInTray}
         title={isInTray ? 'Remove from tray' : 'Add to batch tray'}
         className={`absolute top-2 left-2 w-5 h-5 rounded-full flex items-center justify-center transition-all cursor-pointer ${isInTray
           ? 'bg-primary text-primary-foreground opacity-100'
@@ -118,12 +119,15 @@ export const IconCard: React.FC<IconCardProps> = React.memo(({ icon }) => {
       <button
         type="button"
         onClick={handleQuickCopy}
-        aria-label={`Copy ${icon.name} code`}
+        aria-label={copied ? `${icon.name} code copied` : `Copy ${icon.name} code`}
         title="Quick copy snippet"
         className="absolute top-2 right-2 w-5 h-5 rounded-full bg-foreground/[0.06] text-foreground/55 hover:text-foreground flex items-center justify-center opacity-0 group-hover:opacity-100 focus-visible:opacity-100 transition-opacity cursor-pointer"
       >
         {copied ? <Check size={9} strokeWidth={2.5} /> : <Copy size={9} strokeWidth={2} />}
       </button>
+      <span className="sr-only" aria-live="polite">
+        {copied ? `${icon.name} code copied to clipboard` : ''}
+      </span>
     </div>
   );
 });

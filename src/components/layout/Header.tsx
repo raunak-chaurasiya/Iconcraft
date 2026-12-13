@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useStudioStore } from '../../store/useStudioStore';
+import { useTranslation } from '../../i18n';
 import EyeTracker from '../ui/EyeTracker';
 import { AnimatedThemeToggler } from '../ui/animated-theme-toggler';
 import type { ActiveTab } from '../../types';
@@ -8,6 +9,21 @@ import type { ActiveTab } from '../../types';
 interface HeaderProps {
   onTabChange?: (tab: ActiveTab) => void;
 }
+
+const NpmLogo: React.FC<{ className?: string }> = ({ className }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+    className={className}
+  >
+    <path
+      fillRule="evenodd"
+      clipRule="evenodd"
+      d="M2 2H22V22H2V2ZM6 6V18H10.5V9.5H13.5V18H18V6H6Z"
+    />
+  </svg>
+);
 
 const GitHubLogo: React.FC<{ className?: string }> = ({ className }) => (
   <svg
@@ -25,6 +41,7 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
   const setActiveTab = useStudioStore((s) => s.setActiveTab);
   const theme = useStudioStore((s) => s.theme);
   const setTheme = useStudioStore((s) => s.setTheme);
+  const { t } = useTranslation();
 
   const selectTab = (tab: ActiveTab) => {
     if (onTabChange) onTabChange(tab);
@@ -32,11 +49,11 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
   };
 
   const navLinks: { id: ActiveTab; label: string; to: string }[] = [
-    { id: 'icons', label: 'Icons', to: '/' },
-    { id: 'docs', label: 'Docs', to: '/docs' },
-    { id: 'releases', label: 'Releases', to: '/releases' },
-    { id: 'faq', label: 'FAQ', to: '/faq' },
-    { id: 'contribute', label: 'Contribute', to: '/contribute' },
+    { id: 'icons', label: t('nav.icons'), to: '/' },
+    { id: 'docs', label: t('nav.docs'), to: '/docs' },
+    { id: 'releases', label: t('nav.releases'), to: '/releases' },
+    { id: 'faq', label: t('nav.faq'), to: '/faq' },
+    { id: 'contribute', label: t('nav.contribute'), to: '/contribute' },
   ];
 
   return (
@@ -80,8 +97,18 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
           })}
         </nav>
 
-        {/* 3. Right: Studio Toggle, GitHub Repo Link & Theme Toggle */}
+        {/* 3. Right: npm Package, GitHub Repo Link & Theme Toggle */}
         <div className="flex items-center gap-2 justify-self-end">
+          <a
+            href="https://www.npmjs.com/package/iconcraft-icons"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="iconcraft-icons on npm"
+            title="iconcraft-icons on npm"
+            className="w-8 h-8 rounded border border-border bg-foreground/[0.04] text-foreground/75 hover:text-foreground hover:bg-foreground/[0.09] flex items-center justify-center transition-colors"
+          >
+            <NpmLogo className="w-3.5 h-3.5 shrink-0" />
+          </a>
 
           <a
             href="https://github.com/raunak-chaurasiya/Iconcraft"

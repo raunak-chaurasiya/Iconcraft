@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Copy, Download, Layers, RotateCcw } from 'lucide-react';
 import { useStudioStore } from '../../store/useStudioStore';
 import { generateExportCode } from '../../engine/codegen';
 import { ContextPreview } from '../preview/ContextPreview';
 import { VectorIcon } from '../ui/VectorIcon';
+import { useFocusTrap } from '../../hooks/useFocusTrap';
 
 export const IconDetailModal: React.FC = () => {
   const {
@@ -19,17 +20,13 @@ export const IconDetailModal: React.FC = () => {
   } = useStudioStore();
   const [activeCodeTab, setActiveCodeTab] = useState<'tsx' | 'jsx' | 'svg' | 'import' | 'preview'>('tsx');
   const [copied, setCopied] = useState(false);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
-  // Close on Escape key
-  useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setInspectedIcon(null);
-    };
-    if (inspectedIcon) {
-      window.addEventListener('keydown', handleKeyDown);
-    }
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [inspectedIcon, setInspectedIcon]);
+  const handleClose = useCallback(() => {
+    setInspectedIcon(null);
+  }, [setInspectedIcon]);
+
+  useFocusTrap(Boolean(inspectedIcon), dialogRef, handleClose);
 
   if (!inspectedIcon) return null;
 
@@ -93,17 +90,22 @@ export const IconDetailModal: React.FC = () => {
 
         {/* Dialog */}
         <motion.div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="icon-detail-modal-title"
+          tabIndex={-1}
           data-lenis-prevent
           initial={{ opacity: 0, scale: 0.98, y: 4 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.98, y: 4 }}
           transition={{ duration: 0.15, ease: 'easeOut' }}
-          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-card border border-border rounded-xl shadow-xl z-10 flex flex-col text-card-foreground"
+          className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto bg-card border border-border rounded-xl shadow-xl z-10 flex flex-col text-card-foreground focus:outline-none"
         >
           {/* Header */}
           <div className="flex items-center justify-between px-5 h-12 border-b border-border bg-foreground/[0.03]">
             <div className="flex items-center gap-2.5">
-              <span className="font-medium text-sm tracking-tight">
+              <span id="icon-detail-modal-title" className="font-medium text-sm tracking-tight">
                 {inspectedIcon.componentName}
               </span>
               <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-foreground/[0.06] text-foreground/65">
@@ -150,10 +152,13 @@ export const IconDetailModal: React.FC = () => {
 
               {/* Edit Controls */}
               <div className="mt-3 w-full space-y-2.5 border-t border-border pt-3">
-                <label className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="text-foreground/65 font-medium">Size</span>
+                <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <label htmlFor="icon-detail-size" className="text-foreground/65 font-medium">
+                    Size
+                  </label>
                   <div className="flex items-center gap-2">
                     <input
+                      id="icon-detail-size"
                       type="range"
                       min={14}
                       max={64}
@@ -166,12 +171,15 @@ export const IconDetailModal: React.FC = () => {
                       {settings.size}px
                     </span>
                   </div>
-                </label>
+                </div>
 
-                <label className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="text-foreground/65 font-medium">Stroke</span>
+                <div className="flex items-center justify-between gap-2 text-[11px]">
+                  <label htmlFor="icon-detail-stroke" className="text-foreground/65 font-medium">
+                    Stroke
+                  </label>
                   <div className="flex items-center gap-2">
                     <input
+                      id="icon-detail-stroke"
                       type="range"
                       min={0.75}
                       max={3}
@@ -184,23 +192,25 @@ export const IconDetailModal: React.FC = () => {
                       {settings.strokeWidth}px
                     </span>
                   </div>
-                </label>
+                </div>
 
                 <div className="flex items-center justify-between gap-2 text-[11px]">
-                  <span className="text-foreground/65 font-medium">Color</span>
+                  <label htmlFor="icon-detail-color" className="text-foreground/65 font-medium">
+                    Color
+                  </label>
                   <div className="flex items-center gap-1.5">
-                    <label className="inline-flex items-center gap-1.5 h-6 px-2 rounded border border-border bg-background cursor-pointer">
+                    <div className="inline-flex items-center gap-1.5 h-6 px-2 rounded border border-border bg-background">
                       <input
+                        id="icon-detail-color"
                         type="color"
                         value={resolvedColor}
                         onChange={(e) => updateSettings({ color: e.target.value })}
-                        aria-label="Icon color"
                         className="w-3.5 h-3.5 rounded border-0 bg-transparent p-0 cursor-pointer"
                       />
                       <span className="font-mono text-[10px] text-foreground">
                         {settings.color === 'currentColor' ? 'Auto' : settings.color}
                       </span>
-                    </label>
+                    </div>
                     {settings.color !== 'currentColor' && (
                       <button
                         type="button"
@@ -252,11 +262,17 @@ export const IconDetailModal: React.FC = () => {
 
             {/* Right: Code & UI Preview Tabs */}
             <div className="md:col-span-3 flex flex-col min-w-0">
-              <div className="flex items-center gap-1 bg-foreground/[0.04] p-1 rounded-md border border-border text-xs mb-3">
+              <div
+                role="tablist"
+                aria-label="Export format and preview"
+                className="flex items-center gap-1 bg-foreground/[0.04] p-1 rounded-md border border-border text-xs mb-3"
+              >
                 {(['tsx', 'jsx', 'svg', 'import', 'preview'] as const).map((tab) => (
                   <button
                     key={tab}
                     type="button"
+                    role="tab"
+                    aria-selected={activeCodeTab === tab}
                     onClick={() => setActiveCodeTab(tab)}
                     className={`flex-1 h-7 px-1.5 rounded text-[11px] font-medium whitespace-nowrap transition-colors cursor-pointer ${activeCodeTab === tab
                       ? 'bg-primary text-primary-foreground'

@@ -1,5 +1,9 @@
 import type { IconItem, CustomizerSettings } from '../types';
-import { generateExportCode } from './codegen';
+import {
+  generateExportCode,
+  generateImportStatement,
+  generateJsxUsage,
+} from './codegen';
 import { sanitizeFileStem, sanitizeIdentifier } from './normalizer';
 
 /**
@@ -16,12 +20,12 @@ export function generateConsolidatedImport(icons: IconItem[]): string {
   const lines: string[] = [];
 
   if (standardIcons.length > 0) {
-    lines.push(`import { ${Array.from(new Set(standardIcons)).join(', ')} } from 'iconcraft-icons';`);
+    lines.push(generateImportStatement(standardIcons, 'iconcraft-icons'));
   }
 
   if (customIcons.length > 0) {
-    customIcons.forEach((name) => {
-      lines.push(`import { ${name} } from './icons/${name}';`);
+    Array.from(new Set(customIcons)).forEach((name) => {
+      lines.push(generateImportStatement([name], `./icons/${name}`));
     });
   }
 
@@ -32,15 +36,7 @@ export function generateConsolidatedImport(icons: IconItem[]): string {
  * Generates a batch JSX block for all selected icons
  */
 export function generateConsolidatedJsx(icons: IconItem[], settings: CustomizerSettings): string {
-  return icons
-    .map((icon) => {
-      const name = sanitizeIdentifier(icon.componentName);
-      if (settings.exportFormat === 'jsx') {
-        return `<${name} className="w-[${settings.size}px] h-[${settings.size}px] ${settings.color === 'currentColor' ? 'text-current' : ''}" strokeWidth={${settings.strokeWidth}} />`;
-      }
-      return `<${name} size={${settings.size}} strokeWidth={${settings.strokeWidth}} />`;
-    })
-    .join('\n');
+  return icons.map((icon) => generateJsxUsage(icon, settings)).join('\n');
 }
 
 /**
@@ -53,10 +49,10 @@ export async function downloadIconsZip(
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip();
   const folder = zip.folder('iconcraft-bundle') || zip;
+  const ext = settings.exportFormat === 'svg' ? 'svg' : 'tsx';
 
   icons.forEach((icon, index) => {
     const code = generateExportCode(icon, settings);
-    const ext = settings.exportFormat === 'svg' ? 'svg' : 'tsx';
     const filename = `${sanitizeFileStem(icon.id, `icon-${index + 1}`)}.${ext}`;
     folder.file(filename, code);
   });

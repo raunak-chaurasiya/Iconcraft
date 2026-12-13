@@ -1,8 +1,12 @@
 export type ExportFormat = 'tsx' | 'svg' | 'jsx';
 
+export type AnalyticsConsent = 'unset' | 'granted' | 'denied';
+
 export type ThemeMode = 'dark' | 'light';
 
 export type ActiveTab = 'icons' | 'docs' | 'faq' | 'contribute' | 'releases';
+
+export type LucideNode = [string, Record<string, string | number>];
 
 export interface CustomizerSettings {
   strokeWidth: number;
@@ -12,15 +16,27 @@ export interface CustomizerSettings {
   exportFormat: ExportFormat;
 }
 
-export interface IconItem {
+export interface BaseIconItem {
   id: string;
   name: string;
   category: string;
   tags: string[];
   componentName: string;
-  isCustom?: boolean;
-  rawSvg?: string; // For uploaded custom SVGs
 }
+
+export interface StandardIconItem extends BaseIconItem {
+  isCustom: false;
+  nodes?: LucideNode[];
+}
+
+export interface CustomIconItem extends BaseIconItem {
+  isCustom: true;
+  rawSvg: string; // For uploaded custom SVGs
+  /** 'filled' avoids painting an outline over logo-style artwork. */
+  fillMode?: 'outline' | 'filled';
+}
+
+export type IconItem = StandardIconItem | CustomIconItem;
 
 export interface ToastState {
   id: string;

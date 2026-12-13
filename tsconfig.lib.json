@@ -1,15 +1,18 @@
 {
+  "extends": "./tsconfig.base.json",
   "compilerOptions": {
     "target": "ES2022",
     "lib": ["ES2022", "DOM"],
     "module": "ESNext",
     "moduleResolution": "bundler",
-    "skipLibCheck": true,
     "declaration": true,
     "emitDeclarationOnly": true,
     "rootDir": "./src/lib",
-    "outDir": "./dist-lib/types",
-    "jsx": "react-jsx"
+    "outDir": "./dist-lib/types"
   },
-  "include": ["src/lib"]
+  "files": [
+    "src/lib/index.tsx",
+    "src/lib/createIcon.tsx",
+    "src/lib/types.ts"
+  ]
 }

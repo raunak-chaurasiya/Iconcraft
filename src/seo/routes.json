@@ -1,0 +1,37 @@
+{
+  "icons": {
+    "path": "/",
+    "title": "Iconcraft — SVG Icon Library & Customizer",
+    "description": "Browse 2,000+ MIT-licensed SVG icons on a uniform 24x24 grid. Customize stroke weight, size, and color live, then copy React TSX, Tailwind JSX, or clean SVG.",
+    "changefreq": "weekly",
+    "priority": "1.0"
+  },
+  "docs": {
+    "path": "/docs",
+    "title": "Documentation — Iconcraft",
+    "description": "Learn how to install iconcraft-icons, customize SVG props, tree-shake icons in React, Next.js, and Tailwind CSS, or build custom icons with createIcon.",
+    "changefreq": "weekly",
+    "priority": "0.9"
+  },
+  "releases": {
+    "path": "/releases",
+    "title": "Releases & Changelog — Iconcraft",
+    "description": "Explore Iconcraft release notes, version history, new icon additions, and studio performance updates.",
+    "changefreq": "weekly",
+    "priority": "0.7"
+  },
+  "faq": {
+    "path": "/faq",
+    "title": "FAQ — Iconcraft",
+    "description": "Answers to common questions about Iconcraft licensing, tree-shaking, React 19 & Next.js support, batch ZIP exports, and custom SVG normalization.",
+    "changefreq": "monthly",
+    "priority": "0.7"
+  },
+  "contribute": {
+    "path": "/contribute",
+    "title": "Contribute — Iconcraft",
+    "description": "Read the Iconcraft contributor guide: 24x24 grid specifications, stroke rules, local setup, and pull request workflow.",
+    "changefreq": "monthly",
+    "priority": "0.6"
+  }
+}

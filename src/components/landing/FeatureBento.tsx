@@ -134,8 +134,9 @@ export const FeatureBento: React.FC = () => {
   };
 
   const handleExportSampleZip = async () => {
-    const { ALL_LUCIDE_ICONS } = await import('../../engine/catalog');
-    const items = ALL_LUCIDE_ICONS.filter((item) => selectedNames.includes(item.componentName));
+    const { loadAllCatalogIcons } = await import('../../engine/catalog');
+    const allIcons = await loadAllCatalogIcons();
+    const items = allIcons.filter((item) => selectedNames.includes(item.componentName));
     if (items.length === 0) return;
     await downloadIconsZip(items, settings);
     showToast('Downloaded ZIP', `Exported ${items.length} icons`);

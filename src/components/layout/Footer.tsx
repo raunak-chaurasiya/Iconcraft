@@ -190,26 +190,26 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
                   </a>
                 </li>
                 <li>
-                  <a
-                    href="https://github.com/raunak-chaurasiya/Iconcraft/discussions"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+                  <span
+                    aria-disabled="true"
+                    className="inline-flex items-center gap-2 text-foreground/45 cursor-default"
                   >
                     <span>Discussions</span>
-                    <ArrowUpRight size={11} />
-                  </a>
+                    <span className="font-mono text-[9px] leading-none px-1.5 py-0.5 rounded-full border border-border bg-foreground/[0.03] text-foreground/55">
+                      Coming soon
+                    </span>
+                  </span>
                 </li>
                 <li>
-                  <a
-                    href="https://www.figma.com/@raunak"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:text-foreground transition-colors"
+                  <span
+                    aria-disabled="true"
+                    className="inline-flex items-center gap-2 text-foreground/45 cursor-default"
                   >
                     <span>Figma Library</span>
-                    <ArrowUpRight size={11} />
-                  </a>
+                    <span className="font-mono text-[9px] leading-none px-1.5 py-0.5 rounded-full border border-border bg-foreground/[0.03] text-foreground/55">
+                      Coming soon
+                    </span>
+                  </span>
                 </li>
               </ul>
             </div>

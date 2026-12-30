@@ -29,8 +29,8 @@ export const StatsCards: React.FC = () => {
     },
     {
       icon: Heart,
-      value: '513k',
-      label: 'Active developer downloads every month.',
+      value: '1.2k',
+      label: 'Developers Downloaded till now.',
     },
   ];
 

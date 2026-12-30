@@ -26,12 +26,5 @@
     "description": "Answers to common questions about Iconcraft licensing, tree-shaking, React 19 & Next.js support, batch ZIP exports, and custom SVG normalization.",
     "changefreq": "monthly",
     "priority": "0.7"
-  },
-  "contribute": {
-    "path": "/contribute",
-    "title": "Contribute — Iconcraft",
-    "description": "Read the Iconcraft contributor guide: 24x24 grid specifications, stroke rules, local setup, and pull request workflow.",
-    "changefreq": "monthly",
-    "priority": "0.6"
   }
 }

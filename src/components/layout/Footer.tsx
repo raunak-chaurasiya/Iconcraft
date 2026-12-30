@@ -151,15 +151,6 @@ export const Footer: React.FC<FooterProps> = ({ onTabChange }) => {
                   </Link>
                 </li>
                 <li>
-                  <Link
-                    to="/contribute"
-                    onClick={() => selectTab('contribute')}
-                    className="hover:text-foreground transition-colors cursor-pointer"
-                  >
-                    Contribute
-                  </Link>
-                </li>
-                <li>
                   <a
                     href="https://github.com/raunak-chaurasiya/Iconcraft/issues"
                     target="_blank"

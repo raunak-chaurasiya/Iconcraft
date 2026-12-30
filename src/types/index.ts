@@ -4,7 +4,7 @@ export type AnalyticsConsent = 'unset' | 'granted' | 'denied';
 
 export type ThemeMode = 'dark' | 'light';
 
-export type ActiveTab = 'icons' | 'docs' | 'faq' | 'contribute' | 'releases';
+export type ActiveTab = 'icons' | 'docs' | 'faq' | 'releases';
 
 export type LucideNode = [string, Record<string, string | number>];
 

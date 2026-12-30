@@ -5,7 +5,6 @@ export const en = {
   'nav.docs': 'Docs',
   'nav.releases': 'Releases',
   'nav.faq': 'FAQ',
-  'nav.contribute': 'Contribute',
   'nav.shortcuts': 'Keyboard shortcuts',
   'catalog.title': 'Icon Catalog',
   'catalog.subtitle': 'Click any icon to edit size, stroke, color, or copy code',

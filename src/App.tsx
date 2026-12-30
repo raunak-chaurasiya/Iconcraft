@@ -46,11 +46,6 @@ const ReleaseCatalogPage = lazy(() =>
 const FaqPage = lazy(() =>
   import('./components/pages/FaqPage').then((m) => ({ default: m.FaqPage }))
 );
-const ContributePage = lazy(() =>
-  import('./components/pages/ContributePage').then((m) => ({
-    default: m.ContributePage,
-  }))
-);
 const IconTray = lazy(() =>
   import('./components/tray/IconTray').then((m) => ({ default: m.IconTray }))
 );
@@ -237,7 +232,6 @@ export const App: React.FC = () => {
     if ((path === 'docs' || path.startsWith('docs/')) && activeTab !== 'docs') setActiveTab('docs');
     else if (path === 'releases' && activeTab !== 'releases') setActiveTab('releases');
     else if (path === 'faq' && activeTab !== 'faq') setActiveTab('faq');
-    else if (path === 'contribute' && activeTab !== 'contribute') setActiveTab('contribute');
     else if ((path === '' || path === 'icons') && activeTab !== 'icons') setActiveTab('icons');
   }, [location.pathname, activeTab, setActiveTab]);
 
@@ -395,13 +389,6 @@ export const App: React.FC = () => {
           <ErrorBoundary sectionName="FAQ">
             <Suspense fallback={<PageFallback />}>
               <FaqPage onTabChange={handleTabChange} />
-            </Suspense>
-          </ErrorBoundary>
-        )}
-        {activeTab === 'contribute' && (
-          <ErrorBoundary sectionName="Contribute">
-            <Suspense fallback={<PageFallback />}>
-              <ContributePage />
             </Suspense>
           </ErrorBoundary>
         )}

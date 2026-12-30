@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useStudioStore } from '../../store/useStudioStore';
-import { Layers, BookOpen, CheckCircle2, HelpCircle, GitPullRequest } from 'lucide-react';
+import { Layers, BookOpen, CheckCircle2, HelpCircle } from 'lucide-react';
 import type { ActiveTab } from '../../types';
 
 interface MobileBottomNavProps {
@@ -22,7 +22,6 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({ onTabChange })
     { id: 'docs', label: 'Docs', to: '/docs', icon: BookOpen },
     { id: 'releases', label: 'Releases', to: '/releases', icon: CheckCircle2 },
     { id: 'faq', label: 'FAQ', to: '/faq', icon: HelpCircle },
-    { id: 'contribute', label: 'Contribute', to: '/contribute', icon: GitPullRequest },
   ];
 
   return (

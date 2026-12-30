@@ -53,7 +53,6 @@ export const Header: React.FC<HeaderProps> = ({ onTabChange }) => {
     { id: 'docs', label: t('nav.docs'), to: '/docs' },
     { id: 'releases', label: t('nav.releases'), to: '/releases' },
     { id: 'faq', label: t('nav.faq'), to: '/faq' },
-    { id: 'contribute', label: t('nav.contribute'), to: '/contribute' },
   ];
 
   return (

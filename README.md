@@ -196,20 +196,6 @@ cd Iconcraft
 npm install
 npm run dev
 ```
-
-### Site URL and SEO output
-
-Set your production origin once, then every route ships correct canonical, Open Graph,
-Twitter, and JSON-LD tags plus `sitemap.xml` and `robots.txt`:
-
-```json
-// site.config.json
-{ "siteUrl": "https://your-domain.example" }
-```
-
-`VITE_SITE_URL` overrides the config file in CI. If both are empty, canonical URLs stay
-relative and `sitemap.xml` is skipped, so no placeholder domain is ever published.
-
 ### Available scripts
 
 | Command | Description |
